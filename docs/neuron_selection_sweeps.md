@@ -3,6 +3,81 @@
 Chronological execution log for `research/neuron-selection`.  Synthesis
 lives in [`neuron_selection_notes.md`](neuron_selection_notes.md).
 
+## Phase NS-2 — one-shot pool and prune (registered follow-up)
+
+**Question.** Does residual-directed pooling followed by one OBS pruning
+stage beat both matched random proposals and a plain, fit-time-budgeted
+random layer? This is a fixed-protocol follow-up on previously exposed
+benchmarks, not fresh test-set confirmation. NS-1 results and the
+one-shot validation probe informed the design; Paper I's comparator cell
+was ranked on these official test sets. The paired uncertainty is
+conditional on these datasets, not sampling uncertainty across unseen
+datasets or independent test sets.
+
+**Grid.** Fashion-MNIST and CIFAR-10, flat `div255`, held-out 10,000
+training examples per seed, official test set, seeds 10–19 (not used by
+NS-1 or Probe 4). Each seed uses identical fit and validation partitions
+across all arms. Global hypersphere and receptive-field patch families,
+final widths 1000 and 5000, joint pool widths 4000 and 10000, one or
+three rounds. Each directed arm has a random-proposal control with
+identical initial bank, gain and center streams, OBS schedule, and
+patch support draws (where applicable). The overall candidate counts
+are 4000 and 10000 for width 1000, and 10000 and 20000 for width 5000.
+One versus three rounds compares full procedures, not refresh at fixed
+candidate budget, and there is no 12-round reference in this panel.
+Include unpruned random layers at the final and joint pool widths.
+
+**Fit and evaluation.** Compute residuals on the fit split with a
+refitted decoder at trace-scaled alpha 0.001. Within an OBS stage,
+hold the joint-pool ridge strength fixed while greedily removing 10%
+of the live bank at each step (up to the target width); use a new
+trace-scaled solve on the retained bank before the next proposal.
+Only after the last round, choose the final trace alpha on validation
+from `{1e-5, 1e-4, 1e-3, 1e-2}` (higher alpha resolves accuracy ties).
+The MLP is the fixed Paper I recipe: two 1024-unit ReLU hidden layers,
+Adam at `1e-3` with `1e-4` weight decay, cosine schedule, batch 128,
+up to 50 epochs, patience five; retain the first highest-validation
+checkpoint. Both methods score test once per completed fit, after all
+its choices are fixed. Row logs omit accuracy and calibration files
+do not record accuracy or evaluate test. Each one- or three-round
+fit is timed from scratch, including model construction, all selection
+and validation; exclude shared loading/splitting, final test scoring,
+and artifact writes for both methods.
+
+**Budget control.** For each dataset use separate seeds 100–102 to
+calibrate CPU fit time. Measure the finalist and unpruned receptive-field
+widths 1000, 3000, 5000, 8000, 10000 on the same host, affinity and
+thread count with no concurrent panel cells. Select the largest ladder
+width whose median time is no greater than the finalist's. We call the
+calibration time matched only if the selected control uses at least 80%
+of the budget; otherwise it is the under-budget control with a bounded
+ladder, not a time match. Report the realized paired median time ratio
+on the evaluation seeds. If no width qualifies or a required cell
+fails (including OOM), the panel remains incomplete: no replacement
+widths, dropping seeds, or reported pass. Restart only with the same
+protocol and pinned inputs. Report pHd eigensolver convergence.
+
+**Joint gate.** Finalist: width 5000, pool 10000, one round; global
+on Fashion-MNIST and patch on CIFAR-10. For each dataset, compute the
+paired seed difference in test accuracy against (a) same-family matched
+random proposals with OBS and (b) the calibrated unpruned patch layer.
+The single joint claim passes only if all four one-sided 95% paired
+Student-t lower bounds exceed zero (intersection–union test). This
+does not authorize four independent significance claims. A positive
+proposal contrast without budget-control success does not establish a
+practical advantage. Other cells and the paired MLP comparison are
+descriptive; there is no registered MLP noninferiority margin. Report
+test accuracy, end-to-end fit time, dense inference tensor scalars and
+bytes (including stored zeros, excluding training statistics), and
+peak RSS. Byte counts are not latency or portable artifact sizes.
+
+**Execution.** Run sequentially under pinned code and data using
+`benchmarks/neuron_selection/run_ns2.sh`. Calibration and evaluation
+rows are flushed independently; the final summary is only written
+after verifying the exact registered result keys, code/data identity,
+and split pairing. Use one worker and at most eight logical CPUs on
+the 12-logical-CPU host, with headroom for the quadratic OBS matrices.
+
 ## Phase NS-1 — pruning and directed-growth panels
 
 ### Pre-registration (written before any confirmatory result exists)
