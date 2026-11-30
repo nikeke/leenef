@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import resource
@@ -48,6 +49,8 @@ STREAMS = {
     "eval_subset": "fixed pruning fit-accuracy subset",
     "retain": "uniform random survivor subset",
     "eig": "initial search basis for global pHd subspace iteration",
+    "mlp_init": "MLP weight initialization",
+    "mlp_shuffle": "MLP epoch shuffling",
 }
 
 
@@ -72,6 +75,7 @@ class Split:
     y_val: Tensor
     x_test: Tensor
     y_test: Tensor
+    index_sha256: str | None = None
 
     def evaluation(self, fit_subset: Tensor | None = None) -> tuple[tuple[Tensor, Tensor], ...]:
         fit = (self.x_fit, self.y_fit)
@@ -81,7 +85,12 @@ class Split:
 
 
 def make_split(
-    bundle: DatasetBundle, seed: int, *, val_size: int = 10000, fit_limit: int | None = None
+    bundle: DatasetBundle,
+    seed: int,
+    *,
+    val_size: int = 10000,
+    fit_limit: int | None = None,
+    fingerprint: bool = False,
 ) -> Split:
     if not 0 < val_size < len(bundle.x_train) or (fit_limit is not None and fit_limit < 1):
         raise ValueError("validation and fit splits must both be nonempty")
@@ -99,6 +108,9 @@ def make_split(
         bundle.y_train[val],
         bundle.x_test,
         bundle.y_test,
+        hashlib.sha256(val.numpy().tobytes() + fit.numpy().tobytes()).hexdigest()
+        if fingerprint
+        else None,
     )
 
 
@@ -258,9 +270,17 @@ def read_results(path: Path) -> dict:
 
 
 class Results:
-    def __init__(self, path: Path, panel: str, bundle: DatasetBundle):
+    def __init__(
+        self,
+        path: Path,
+        panel: str,
+        bundle: DatasetBundle,
+        *,
+        primary_metric: str = "test_accuracy",
+    ):
         self.path = path
         self.panel = panel
+        self.primary_metric = primary_metric
         self.dataset = bundle.metadata()
         self.identity = panel_identity()
         if self.identity is None:
@@ -280,7 +300,9 @@ class Results:
             row["key"] for row in current_rows(self.payload, self.identity) if "key" in row
         }
 
-    def add(self, factors: dict, seed: int, details: dict, *, rss_reset: bool) -> None:
+    def add(
+        self, factors: dict, seed: int, details: dict, *, rss_reset: bool, show_metric: bool = True
+    ) -> None:
         rss, rss_source = peak_rss(rss_reset)
         key = row_key(factors, seed)
         row = {
@@ -288,7 +310,7 @@ class Results:
                 config=factors,
                 seed=seed,
                 experiment=f"neuron_selection_{self.panel}",
-                primary_metric="test_accuracy",
+                primary_metric=self.primary_metric,
             ),
             **factors,
             **details,
@@ -305,7 +327,8 @@ class Results:
         self.payload["rows"].append(row)
         atomic_write(self.path, self.payload)
         self.completed.add(key)
-        print(f"{key}: test={row['test_accuracy']:.4f} ({row['wall_time_s']:.2f}s)", flush=True)
+        metric = f": {row[self.primary_metric]:.4f}" if show_metric else ""
+        print(f"{key}{metric} ({row['wall_time_s']:.2f}s)", flush=True)
 
 
 def current_rows(payload: dict, identity: str) -> list[dict]:

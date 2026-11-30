@@ -8,7 +8,14 @@ from dataclasses import replace
 import pytest
 import torch
 
-from benchmarks.neuron_selection import analyze, common, growth_panel, prune_panel
+from benchmarks.neuron_selection import (
+    analyze,
+    analyze_pool_prune,
+    common,
+    growth_panel,
+    pool_prune_panel,
+    prune_panel,
+)
 from benchmarks.neuron_selection.common import (
     LOOP_ALPHA,
     accumulate,
@@ -22,6 +29,7 @@ from benchmarks.neuron_selection.common import (
     select_alpha,
     stats,
 )
+from benchmarks.sl_clean.baselines import mlp
 from benchmarks.sl_clean.datasets import DatasetBundle
 from leenef import NEFLayer, make_encoders, solve_from_normal_equations
 
@@ -60,6 +68,144 @@ def _metrics(result):
         for key, value in result.items()
         if key.startswith("alpha") or "accuracy" in key or "mse" in key
     }
+
+
+@pytest.mark.parametrize("family", ["global", "patch"])
+def test_pool_prune_fit_is_paired_and_does_not_read_test(bundle, family):
+    split = make_split(bundle, 5, val_size=200)
+    options = dict(
+        family=family,
+        method="residual",
+        width=16,
+        pool_width=48,
+        rounds=3,
+        seed=5,
+        image_shape=(8, 8),
+        chunk_size=128,
+    )
+    layer, meta = pool_prune_panel.fit_nef(split, **options)
+    blinded = replace(split, x_test=torch.empty(0), y_test=torch.empty(0))
+    repeated, repeated_meta = pool_prune_panel.fit_nef(blinded, **options)
+    torch.testing.assert_close(layer(blinded.x_val), repeated(blinded.x_val), rtol=0, atol=0)
+    assert layer.n_neurons == 16
+    assert meta["previous_survivors"] == repeated_meta["previous_survivors"]
+    assert len(meta["previous_survivors"]) == 3
+    assert meta["val_accuracy"] == pool_prune_panel.accuracy(layer, split.x_val, split.y_val, 128)
+    assert pool_prune_panel.serving_size(layer)["inference_tensor_bytes"] == 4 * (64 + 2 + 4) * 16
+
+
+def test_presplit_mlp_restores_first_best_checkpoint(bundle, monkeypatch):
+    split = make_split(bundle, 5, val_size=200)
+    cfg = replace(pool_prune_panel.MLP_CONFIG, width=8, epochs=3, patience=2)
+    snapshots = []
+
+    def validation(model, x, y):
+        assert x is split.x_val and y is split.y_val
+        snapshots.append(model(x[:5]).detach().clone())
+        return 0.5
+
+    monkeypatch.setattr(mlp, "_accuracy", validation)
+    model, metrics = pool_prune_panel.fit_mlp(split, seed=5, config=cfg)
+    assert metrics["best_epoch"] == 1 and metrics["epochs_run"] == 3
+    torch.testing.assert_close(model(split.x_val[:5]), snapshots[0])
+    assert not torch.equal(snapshots[0], snapshots[-1])
+
+
+def test_ns2_calibration_resumes_without_test_scoring(bundle, tmp_path, monkeypatch):
+    p = pool_prune_panel
+    dataset = "FashionMNIST"
+    monkeypatch.setitem(p.IMAGE_SHAPES, dataset, (8, 8))
+    monkeypatch.setattr(p, "accuracy", lambda *_args: pytest.fail("calibration scored test"))
+    out = tmp_path / "calibrate.json"
+    cell = p.Cell.unpruned("patch", 12)
+    manifest = {
+        "dataset": dataset,
+        "dataset_metadata": bundle.metadata(),
+        "identity": common.panel_identity(),
+        "threads": 2,
+        "val_size": 200,
+        "chunk_size": 128,
+        "seeds": [100],
+        "stage": "calibrate",
+    }
+    p.run_panel(bundle, out, stage="calibrate", cells=[cell], manifest=manifest)
+    rows = read_results(out)["rows"]
+    assert len(rows) == 1
+    assert "test_accuracy" not in rows[0] and "val_accuracy" not in rows[0]
+    monkeypatch.setattr(p, "fit_nef", lambda *_args, **_kw: pytest.fail("refitted complete row"))
+    p.run_panel(bundle, out, stage="calibrate", cells=[cell], manifest=manifest)
+    with pytest.raises(ValueError, match="manifest differs"):
+        p.run_panel(
+            bundle, out, stage="calibrate", cells=[cell], manifest={**manifest, "threads": 3}
+        )
+
+
+def test_ns2_budget_uses_calibration_time_and_analysis_requires_exact_pairs(tmp_path):
+    p = pool_prune_panel
+    dataset = "FashionMNIST"
+    shared = {
+        "dataset": dataset,
+        "dataset_metadata": {"raw_hashes": {"data": "raw"}},
+        "identity": "pinned",
+        "threads": 8,
+        "affinity": list(range(8)),
+        "val_size": p.VAL_SIZE,
+        "chunk_size": p.CHUNK_SIZE,
+    }
+
+    def payload(manifest, cells):
+        rows = []
+        for cell in cells:
+            factors = p._factors(dataset, cell, p.VAL_SIZE, p.CHUNK_SIZE)
+            for seed in manifest["seeds"]:
+                fit_time = cell.width / 1000 if cell.method == "random_width" else 8.5
+                rows.append(
+                    dict(
+                        key=row_key(factors, seed),
+                        seed=seed,
+                        factors=factors,
+                        code_identity="pinned",
+                        dataset_metadata=shared["dataset_metadata"],
+                        torch_threads=8,
+                        split_sha256=f"{seed:064x}",
+                        wall_time_s=fit_time,
+                        test_accuracy=0.9 if cell.method == "residual" else 0.8,
+                        val_accuracy=0.85,
+                        peak_rss_mb=10,
+                        inference_tensor_bytes=100,
+                        inference_scalars=25,
+                        eigensolves=(
+                            [{"converged": seed != 10}] * cell.rounds
+                            if cell.family == "global" and cell.method == "residual"
+                            else []
+                        ),
+                    )
+                )
+        return {"meta": {"ns2_manifest": manifest}, "rows": rows}
+
+    calibration = tmp_path / "calibration.json"
+    calib_manifest = {**shared, "stage": "calibrate", "seeds": list(p.CALIBRATION_SEEDS)}
+    atomic_write(calibration, payload(calib_manifest, p.calibration_cells(dataset)))
+    budget = p.budget_control(calibration, shared)
+    assert budget["width"] == 8000 and budget["matched"]
+    run = tmp_path / "run.json"
+    run_manifest = {
+        **shared,
+        "stage": "run",
+        "seeds": list(p.EVALUATION_SEEDS),
+        "calibration_sha256": budget["calibration_sha256"],
+    }
+    results = payload(run_manifest, p.evaluation_cells(budget["width"]))
+    results["meta"]["budget_control"] = budget
+    atomic_write(run, results)
+    report = analyze_pool_prune.summarize_dataset(run, calibration)
+    assert report["primary"]["budget"]["lower_95"] == pytest.approx(0.1)
+    assert report["pHd_subspace_solves"] == 80
+    assert report["pHd_subspace_not_converged"] == 8
+    results["rows"].pop()
+    atomic_write(run, results)
+    with pytest.raises(ValueError, match="missing 1 required rows"):
+        analyze_pool_prune.summarize_dataset(run, calibration)
 
 
 def _assert_row(row):
