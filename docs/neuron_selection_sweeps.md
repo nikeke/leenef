@@ -78,6 +78,35 @@ after verifying the exact registered result keys, code/data identity,
 and split pairing. Use one worker and at most eight logical CPUs on
 the 12-logical-CPU host, with headroom for the quadratic OBS matrices.
 
+### Results (2026-12-01)
+
+**Joint gate: fail.** All 36 calibration and 500 evaluation rows ran
+from `afa5b8e`, content identity `8baaa93ed8b272512e643fca6cd86489d9525454`,
+on one 8-thread worker (CPU affinity 0–7). Dataset hashes match NS-1,
+all 160 recorded global subspace solves converged, and peak RSS was
+about 5.8 GiB. The run completed at 02:22 UTC. Run archive: `893acf5`
+on `run/ns-2`; [`summary.json`](../results/neuron_selection/ns2/summary.json)
+and the underlying rows are also preserved on the research branch.
+
+| Dataset | Finalist minus comparator | Test difference (pp) | One-sided 95% lower bound (pp) | Median paired fit-time ratio |
+|---|---|---:|---:|---:|
+| Fashion-MNIST | Matched random proposals | +0.672 | +0.521 | 1.28 |
+| Fashion-MNIST | Under-budget unpruned patch | −0.371 | −0.502 | 1.44 |
+| Fashion-MNIST | Paper I MLP (descriptive) | +0.014 | −0.243 | 1.05 |
+| CIFAR-10 | Matched random proposals | −0.020 | −0.273 | 1.81 |
+| CIFAR-10 | Under-budget unpruned patch | −0.690 | −0.910 | 1.99 |
+| CIFAR-10 | Paper I MLP (descriptive) | +2.995 | +2.549 | 0.44 |
+
+Both unpruned patch controls reached the calibration ladder ceiling
+of 10000 neurons at less than 80% of the budget. Neither was time
+matched. Both scored higher at lower fit time than the finalist, but
+stored twice as many dense inference tensor bytes. The CIFAR-10
+finalist's accuracy and fit-time advantage over the MLP did not
+isolate a benefit of directed proposals: the matched random-pool
+control reached 56.18% versus 56.16% for the finalist and used about
+52 versus 94 seconds (median). Neither finalist was smaller than
+the corresponding MLP in stored dense inference tensor bytes.
+
 ## Phase NS-1 — pruning and directed-growth panels
 
 ### Pre-registration (written before any confirmatory result exists)
