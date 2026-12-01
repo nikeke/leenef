@@ -1,0 +1,1596 @@
+{
+  "meta": {
+    "panel": "ns2_calibrate",
+    "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+    "alphas": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "loop_alpha": [
+      0.001,
+      "trace"
+    ],
+    "rng_streams": {
+      "split": "validation/fit permutation",
+      "pool": "initial encoders, gains, and centers",
+      "center": "new neurons' gains and centers",
+      "proposal": "candidate encoders/directions",
+      "subsample": "fixed AGOP fit subset",
+      "shuffle": "fresh residual row permutation each generation",
+      "eval_subset": "fixed pruning fit-accuracy subset",
+      "retain": "uniform random survivor subset",
+      "eig": "initial search basis for global pHd subspace iteration",
+      "mlp_init": "MLP weight initialization",
+      "mlp_shuffle": "MLP epoch shuffling"
+    },
+    "rng_seed": "(seed * 2000003 + ((generation << 4) | role_id) * 2654435761 + 1009) % 2**32",
+    "ns2_manifest": {
+      "dataset": "CIFAR10",
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "threads": 8,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "stage": "calibrate",
+      "seeds": [
+        100,
+        101,
+        102
+      ]
+    },
+    "budget_control": null
+  },
+  "rows": [
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 1000,
+      "pool_width": 1000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 1.267104535999806,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 3084000,
+      "inference_tensor_bytes": 12336000,
+      "split_sha256": "abe10e3a4007b71cf681255487abec987df8c962f2f47fe4d2e021ddac5996cc",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=1000:rounds=0:val_size=10000:width=1000:seed=100",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2021.125,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 3000,
+      "pool_width": 3000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 6.053718482000022,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 9252000,
+      "inference_tensor_bytes": 37008000,
+      "split_sha256": "abe10e3a4007b71cf681255487abec987df8c962f2f47fe4d2e021ddac5996cc",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=3000:rounds=0:val_size=10000:width=3000:seed=100",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2303.01171875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "residual",
+      "width": 5000,
+      "pool_width": 10000,
+      "rounds": 1,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 97.35517833499989,
+      "previous_survivors": [
+        2030
+      ],
+      "eigensolves": [],
+      "inference_scalars": 15420000,
+      "inference_tensor_bytes": 61680000,
+      "split_sha256": "abe10e3a4007b71cf681255487abec987df8c962f2f47fe4d2e021ddac5996cc",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=residual:pool_width=10000:rounds=1:val_size=10000:width=5000:seed=100",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 5755.23046875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 5000,
+      "pool_width": 5000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 14.160610523999821,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 15420000,
+      "inference_tensor_bytes": 61680000,
+      "split_sha256": "abe10e3a4007b71cf681255487abec987df8c962f2f47fe4d2e021ddac5996cc",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=5000:rounds=0:val_size=10000:width=5000:seed=100",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2952.484375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 8000,
+      "pool_width": 8000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 32.439480872999866,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 24672000,
+      "inference_tensor_bytes": 98688000,
+      "split_sha256": "abe10e3a4007b71cf681255487abec987df8c962f2f47fe4d2e021ddac5996cc",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=8000:rounds=0:val_size=10000:width=8000:seed=100",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4177.73046875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 10000,
+      "pool_width": 10000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 48.32501970700014,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 30840000,
+      "inference_tensor_bytes": 123360000,
+      "split_sha256": "abe10e3a4007b71cf681255487abec987df8c962f2f47fe4d2e021ddac5996cc",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=10000:rounds=0:val_size=10000:width=10000:seed=100",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 5299.83984375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 3000,
+      "pool_width": 3000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 6.421574965000218,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 9252000,
+      "inference_tensor_bytes": 37008000,
+      "split_sha256": "35b5df7d9646d4e6bf3980604720e824fd814ffbb8131fad2aff37fa00b0369e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=3000:rounds=0:val_size=10000:width=3000:seed=101",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2440.75,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "residual",
+      "width": 5000,
+      "pool_width": 10000,
+      "rounds": 1,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 98.22906638199993,
+      "previous_survivors": [
+        1969
+      ],
+      "eigensolves": [],
+      "inference_scalars": 15420000,
+      "inference_tensor_bytes": 61680000,
+      "split_sha256": "35b5df7d9646d4e6bf3980604720e824fd814ffbb8131fad2aff37fa00b0369e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=residual:pool_width=10000:rounds=1:val_size=10000:width=5000:seed=101",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 5755.2421875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 5000,
+      "pool_width": 5000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 14.042259825000201,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 15420000,
+      "inference_tensor_bytes": 61680000,
+      "split_sha256": "35b5df7d9646d4e6bf3980604720e824fd814ffbb8131fad2aff37fa00b0369e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=5000:rounds=0:val_size=10000:width=5000:seed=101",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2952.39453125,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 8000,
+      "pool_width": 8000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 33.642129429000306,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 24672000,
+      "inference_tensor_bytes": 98688000,
+      "split_sha256": "35b5df7d9646d4e6bf3980604720e824fd814ffbb8131fad2aff37fa00b0369e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=8000:rounds=0:val_size=10000:width=8000:seed=101",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4177.84375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 10000,
+      "pool_width": 10000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 48.57998094499999,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 30840000,
+      "inference_tensor_bytes": 123360000,
+      "split_sha256": "35b5df7d9646d4e6bf3980604720e824fd814ffbb8131fad2aff37fa00b0369e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=10000:rounds=0:val_size=10000:width=10000:seed=101",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 5299.875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 1000,
+      "pool_width": 1000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 1.2848120990001917,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 3084000,
+      "inference_tensor_bytes": 12336000,
+      "split_sha256": "35b5df7d9646d4e6bf3980604720e824fd814ffbb8131fad2aff37fa00b0369e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=1000:rounds=0:val_size=10000:width=1000:seed=101",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2131.43359375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "residual",
+      "width": 5000,
+      "pool_width": 10000,
+      "rounds": 1,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 96.34730998199984,
+      "previous_survivors": [
+        2045
+      ],
+      "eigensolves": [],
+      "inference_scalars": 15420000,
+      "inference_tensor_bytes": 61680000,
+      "split_sha256": "532385558f65499e006695e7959cf678d89338a12aa3f9df1d69f30aa909b83f",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=residual:pool_width=10000:rounds=1:val_size=10000:width=5000:seed=102",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 5755.24609375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 5000,
+      "pool_width": 5000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 14.0053522850003,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 15420000,
+      "inference_tensor_bytes": 61680000,
+      "split_sha256": "532385558f65499e006695e7959cf678d89338a12aa3f9df1d69f30aa909b83f",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=5000:rounds=0:val_size=10000:width=5000:seed=102",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2952.4921875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 8000,
+      "pool_width": 8000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 32.871403342999656,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 24672000,
+      "inference_tensor_bytes": 98688000,
+      "split_sha256": "532385558f65499e006695e7959cf678d89338a12aa3f9df1d69f30aa909b83f",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=8000:rounds=0:val_size=10000:width=8000:seed=102",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4177.734375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 10000,
+      "pool_width": 10000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 48.82470810800032,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 30840000,
+      "inference_tensor_bytes": 123360000,
+      "split_sha256": "532385558f65499e006695e7959cf678d89338a12aa3f9df1d69f30aa909b83f",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=10000:rounds=0:val_size=10000:width=10000:seed=102",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 5299.84375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 1000,
+      "pool_width": 1000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 1.3975948130000688,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 3084000,
+      "inference_tensor_bytes": 12336000,
+      "split_sha256": "532385558f65499e006695e7959cf678d89338a12aa3f9df1d69f30aa909b83f",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=1000:rounds=0:val_size=10000:width=1000:seed=102",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2131.43359375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "CIFAR10",
+      "family": "patch",
+      "method": "random_width",
+      "width": 3000,
+      "pool_width": 3000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.01,
+      "wall_time_s": 6.032047077999778,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 9252000,
+      "inference_tensor_bytes": 37008000,
+      "split_sha256": "532385558f65499e006695e7959cf678d89338a12aa3f9df1d69f30aa909b83f",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=CIFAR10:family=patch:method=random_width:pool_width=3000:rounds=0:val_size=10000:width=3000:seed=102",
+      "factors": {
+        "dataset": "CIFAR10",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "CIFAR10",
+        "n_train": 50000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+          "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+          "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+          "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+          "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+          "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+        },
+        "processed_hashes": {
+          "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+          "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+          "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+          "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+        },
+        "d_in": 3072
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 2440.7578125,
+      "peak_rss_source": "VmHWM"
+    }
+  ]
+}

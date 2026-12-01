@@ -1,0 +1,1576 @@
+{
+  "meta": {
+    "panel": "ns2_calibrate",
+    "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+    "alphas": [
+      1e-05,
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "loop_alpha": [
+      0.001,
+      "trace"
+    ],
+    "rng_streams": {
+      "split": "validation/fit permutation",
+      "pool": "initial encoders, gains, and centers",
+      "center": "new neurons' gains and centers",
+      "proposal": "candidate encoders/directions",
+      "subsample": "fixed AGOP fit subset",
+      "shuffle": "fresh residual row permutation each generation",
+      "eval_subset": "fixed pruning fit-accuracy subset",
+      "retain": "uniform random survivor subset",
+      "eig": "initial search basis for global pHd subspace iteration",
+      "mlp_init": "MLP weight initialization",
+      "mlp_shuffle": "MLP epoch shuffling"
+    },
+    "rng_seed": "(seed * 2000003 + ((generation << 4) | role_id) * 2654435761 + 1009) % 2**32",
+    "ns2_manifest": {
+      "dataset": "FashionMNIST",
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "threads": 8,
+      "affinity": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "stage": "calibrate",
+      "seeds": [
+        100,
+        101,
+        102
+      ]
+    },
+    "budget_control": null
+  },
+  "rows": [
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 1000,
+      "pool_width": 1000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 1e-05,
+      "wall_time_s": 0.7834088649999558,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 796000,
+      "inference_tensor_bytes": 3184000,
+      "split_sha256": "374d57dbee17855cfe88a63dc6c8d950e7eb0d8bffcdcfe375d635c07f388f8b",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=1000:rounds=0:val_size=10000:width=1000:seed=100",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1019.390625,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 3000,
+      "pool_width": 3000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 4.843691134999972,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 2388000,
+      "inference_tensor_bytes": 9552000,
+      "split_sha256": "374d57dbee17855cfe88a63dc6c8d950e7eb0d8bffcdcfe375d635c07f388f8b",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=3000:rounds=0:val_size=10000:width=3000:seed=100",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1301.19140625,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "global",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "global",
+      "method": "residual",
+      "width": 5000,
+      "pool_width": 10000,
+      "rounds": 1,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.0001,
+      "wall_time_s": 71.3351838420001,
+      "previous_survivors": [
+        1649
+      ],
+      "eigensolves": [
+        {
+          "iterations": 30,
+          "worst_relative_change": 2.9337304407425333e-08,
+          "converged": true
+        }
+      ],
+      "inference_scalars": 3980000,
+      "inference_tensor_bytes": 15920000,
+      "split_sha256": "374d57dbee17855cfe88a63dc6c8d950e7eb0d8bffcdcfe375d635c07f388f8b",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=global:method=residual:pool_width=10000:rounds=1:val_size=10000:width=5000:seed=100",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "global",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4640.74609375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 5000,
+      "pool_width": 5000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.0001,
+      "wall_time_s": 12.525699748999841,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 3980000,
+      "inference_tensor_bytes": 15920000,
+      "split_sha256": "374d57dbee17855cfe88a63dc6c8d950e7eb0d8bffcdcfe375d635c07f388f8b",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=5000:rounds=0:val_size=10000:width=5000:seed=100",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1901.734375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 8000,
+      "pool_width": 8000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 31.60574647699991,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 6368000,
+      "inference_tensor_bytes": 25472000,
+      "split_sha256": "374d57dbee17855cfe88a63dc6c8d950e7eb0d8bffcdcfe375d635c07f388f8b",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=8000:rounds=0:val_size=10000:width=8000:seed=100",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 3067.4609375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 100,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 10000,
+      "pool_width": 10000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 49.517162838999866,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 7960000,
+      "inference_tensor_bytes": 31840000,
+      "split_sha256": "374d57dbee17855cfe88a63dc6c8d950e7eb0d8bffcdcfe375d635c07f388f8b",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=10000:rounds=0:val_size=10000:width=10000:seed=100",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4172.02734375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 3000,
+      "pool_width": 3000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 1e-05,
+      "wall_time_s": 5.035306652000145,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 2388000,
+      "inference_tensor_bytes": 9552000,
+      "split_sha256": "b9a920cd129a7ba219e0e0e1ad2c9ddfad1d8fc40e92c40264966d495f09108e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=3000:rounds=0:val_size=10000:width=3000:seed=101",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1394.921875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "global",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "global",
+      "method": "residual",
+      "width": 5000,
+      "pool_width": 10000,
+      "rounds": 1,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 1e-05,
+      "wall_time_s": 71.16299015100003,
+      "previous_survivors": [
+        1663
+      ],
+      "eigensolves": [
+        {
+          "iterations": 30,
+          "worst_relative_change": 6.940443274522015e-09,
+          "converged": true
+        }
+      ],
+      "inference_scalars": 3980000,
+      "inference_tensor_bytes": 15920000,
+      "split_sha256": "b9a920cd129a7ba219e0e0e1ad2c9ddfad1d8fc40e92c40264966d495f09108e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=global:method=residual:pool_width=10000:rounds=1:val_size=10000:width=5000:seed=101",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "global",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4613.4765625,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 5000,
+      "pool_width": 5000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 1e-05,
+      "wall_time_s": 12.666165945999865,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 3980000,
+      "inference_tensor_bytes": 15920000,
+      "split_sha256": "b9a920cd129a7ba219e0e0e1ad2c9ddfad1d8fc40e92c40264966d495f09108e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=5000:rounds=0:val_size=10000:width=5000:seed=101",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1899.2265625,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 8000,
+      "pool_width": 8000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 31.880443820999744,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 6368000,
+      "inference_tensor_bytes": 25472000,
+      "split_sha256": "b9a920cd129a7ba219e0e0e1ad2c9ddfad1d8fc40e92c40264966d495f09108e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=8000:rounds=0:val_size=10000:width=8000:seed=101",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 3073.40625,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 10000,
+      "pool_width": 10000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 49.261754189000385,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 7960000,
+      "inference_tensor_bytes": 31840000,
+      "split_sha256": "b9a920cd129a7ba219e0e0e1ad2c9ddfad1d8fc40e92c40264966d495f09108e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=10000:rounds=0:val_size=10000:width=10000:seed=101",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4172.078125,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 101,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 1000,
+      "pool_width": 1000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 1e-05,
+      "wall_time_s": 0.7491189449997364,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 796000,
+      "inference_tensor_bytes": 3184000,
+      "split_sha256": "b9a920cd129a7ba219e0e0e1ad2c9ddfad1d8fc40e92c40264966d495f09108e",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=1000:rounds=0:val_size=10000:width=1000:seed=101",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1136.3984375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "global",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "global",
+      "method": "residual",
+      "width": 5000,
+      "pool_width": 10000,
+      "rounds": 1,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 71.09366180300003,
+      "previous_survivors": [
+        1687
+      ],
+      "eigensolves": [
+        {
+          "iterations": 30,
+          "worst_relative_change": 1.1161339187015735e-08,
+          "converged": true
+        }
+      ],
+      "inference_scalars": 3980000,
+      "inference_tensor_bytes": 15920000,
+      "split_sha256": "74a19c7396f992ad97479abe1f6cac7bdee5291f2145e4f01d5cdec6147332bd",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=global:method=residual:pool_width=10000:rounds=1:val_size=10000:width=5000:seed=102",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "global",
+        "method": "residual",
+        "width": 5000,
+        "pool_width": 10000,
+        "rounds": 1,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4598.625,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 5000,
+      "pool_width": 5000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 1e-05,
+      "wall_time_s": 12.605756430999918,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 3980000,
+      "inference_tensor_bytes": 15920000,
+      "split_sha256": "74a19c7396f992ad97479abe1f6cac7bdee5291f2145e4f01d5cdec6147332bd",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=5000:rounds=0:val_size=10000:width=5000:seed=102",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 5000,
+        "pool_width": 5000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1901.76953125,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 8000,
+      "pool_width": 8000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 32.5002973820001,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 6368000,
+      "inference_tensor_bytes": 25472000,
+      "split_sha256": "74a19c7396f992ad97479abe1f6cac7bdee5291f2145e4f01d5cdec6147332bd",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=8000:rounds=0:val_size=10000:width=8000:seed=102",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 8000,
+        "pool_width": 8000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 3067.4921875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 10000,
+      "pool_width": 10000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.001,
+      "wall_time_s": 49.97279742699993,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 7960000,
+      "inference_tensor_bytes": 31840000,
+      "split_sha256": "74a19c7396f992ad97479abe1f6cac7bdee5291f2145e4f01d5cdec6147332bd",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=10000:rounds=0:val_size=10000:width=10000:seed=102",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 10000,
+        "pool_width": 10000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 4172.05859375,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 1000,
+      "pool_width": 1000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.0001,
+      "wall_time_s": 0.7550831339999604,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 796000,
+      "inference_tensor_bytes": 3184000,
+      "split_sha256": "74a19c7396f992ad97479abe1f6cac7bdee5291f2145e4f01d5cdec6147332bd",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=1000:rounds=0:val_size=10000:width=1000:seed=102",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 1000,
+        "pool_width": 1000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1129.76171875,
+      "peak_rss_source": "VmHWM"
+    },
+    {
+      "result_namespace": "neuron_selection",
+      "runner_version": "sl-clean-v1",
+      "experiment": "neuron_selection_ns2_calibrate",
+      "config": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "seed": 102,
+      "seed_policy": {
+        "main_seed": "per-run user-visible seed",
+        "torch_seed": "torch.manual_seed(seed)",
+        "numpy_seed": "np.random.seed(seed)",
+        "python_seed": "random.seed(seed)",
+        "data_split_seed": "derived deterministically from seed inside the experiment"
+      },
+      "code_identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+      "run_context": {},
+      "primary_metric": "wall_time_s",
+      "higher_is_better": true,
+      "hardware": {
+        "torch_version": "2.10.0+cu128",
+        "cuda_available": false,
+        "cpu_count": 12
+      },
+      "dataset": "FashionMNIST",
+      "family": "patch",
+      "method": "random_width",
+      "width": 3000,
+      "pool_width": 3000,
+      "rounds": 0,
+      "val_size": 10000,
+      "chunk_size": 4096,
+      "alpha": 0.0001,
+      "wall_time_s": 5.022288031000244,
+      "previous_survivors": [],
+      "eigensolves": [],
+      "inference_scalars": 2388000,
+      "inference_tensor_bytes": 9552000,
+      "split_sha256": "74a19c7396f992ad97479abe1f6cac7bdee5291f2145e4f01d5cdec6147332bd",
+      "panel": "ns2_calibrate",
+      "key": "chunk_size=4096:dataset=FashionMNIST:family=patch:method=random_width:pool_width=3000:rounds=0:val_size=10000:width=3000:seed=102",
+      "factors": {
+        "dataset": "FashionMNIST",
+        "family": "patch",
+        "method": "random_width",
+        "width": 3000,
+        "pool_width": 3000,
+        "rounds": 0,
+        "val_size": 10000,
+        "chunk_size": 4096
+      },
+      "dataset_metadata": {
+        "dataset": "FashionMNIST",
+        "n_train": 60000,
+        "n_test": 10000,
+        "n_classes": 10,
+        "preprocessing": "div255_flat",
+        "raw_hashes": {
+          "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+          "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+          "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+          "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+        },
+        "processed_hashes": {
+          "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+          "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+          "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+          "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+        },
+        "d_in": 784
+      },
+      "torch_threads": 8,
+      "peak_rss_mb": 1403.84375,
+      "peak_rss_source": "VmHWM"
+    }
+  ]
+}
