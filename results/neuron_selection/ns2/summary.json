@@ -1,0 +1,3061 @@
+{
+  "gate_passed": false,
+  "panels": [
+    {
+      "dataset": "FashionMNIST",
+      "manifest": {
+        "dataset": "FashionMNIST",
+        "dataset_metadata": {
+          "dataset": "FashionMNIST",
+          "n_train": 60000,
+          "n_test": 10000,
+          "n_classes": 10,
+          "preprocessing": "div255_flat",
+          "raw_hashes": {
+            "train_images": "c59f468a2f672dc815687fe0f83887768d799fd8a3f3276145d20f83aa44d888",
+            "train_labels": "bad3541b69d912435c50bb6ba87bec294ff4f6a2e1246121d8633921760443d9",
+            "test_images": "5b4141f0afbad91edebe8549f8fcffe087ea10ca49f1dbef5c9a5cd8815ce37b",
+            "test_labels": "0402a96d92fd2663957122ceb108a494c5af83dab82d92729df917d7dec38c34"
+          },
+          "processed_hashes": {
+            "x_train": "c8e7985e4e6a3382c3c25c81a43502a695894fef5d797f4c58a637801efb1612",
+            "y_train": "e3245b63f7c40d1c8b652835f19744d970c1613b40ddac6bcfc87b9c46e16a0b",
+            "x_test": "0c0f08b9d95e81a9c662a7e200cbb82a22e7669e3a79c4e861585d1dbf736efd",
+            "y_test": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae"
+          },
+          "d_in": 784
+        },
+        "identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+        "threads": 8,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "val_size": 10000,
+        "chunk_size": 4096,
+        "stage": "run",
+        "seeds": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "calibration_sha256": "2552041649097be8d341eee75f6c0a33b87c79736b60379fca7adbd45297e839"
+      },
+      "budget": {
+        "width": 10000,
+        "budget_s": 71.16299015100003,
+        "control_s": 49.517162838999866,
+        "matched": false,
+        "ladder_s": {
+          "1000": 0.7550831339999604,
+          "3000": 5.022288031000244,
+          "5000": 12.605756430999918,
+          "8000": 31.880443820999744,
+          "10000": 49.517162838999866
+        },
+        "calibration_sha256": "2552041649097be8d341eee75f6c0a33b87c79736b60379fca7adbd45297e839"
+      },
+      "row_count": 250,
+      "pHd_subspace_solves": 80,
+      "pHd_subspace_not_converged": 0,
+      "primary": {
+        "proposal": {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.006720000000000015,
+          "se": 0.0008210832952738582,
+          "t": 8.184309726772208,
+          "p_one_sided": 9.221820703327685e-06,
+          "lower_95": 0.005214861592645506,
+          "median_fit_time_ratio": 1.2818634886817972
+        },
+        "budget": {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.0037100000000000024,
+          "se": 0.0007143684079116564,
+          "t": -5.1933987546364255,
+          "p_one_sided": 0.9997154722920143,
+          "lower_95": -0.005019517967223906,
+          "median_fit_time_ratio": 1.443645476360198
+        }
+      },
+      "mlp": {
+        "lhs": {
+          "family": "global",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1
+        },
+        "rhs": {
+          "family": "mlp",
+          "method": "mlp",
+          "width": 1024,
+          "pool_width": 0,
+          "rounds": 0
+        },
+        "n": 10,
+        "mean": 0.00013999999999999568,
+        "se": 0.0014005713120009199,
+        "t": 0.09995920864606694,
+        "p_one_sided": 0.46128396483969497,
+        "lower_95": -0.0024274053851362043,
+        "median_fit_time_ratio": 1.0479068470566686
+      },
+      "cells": [
+        {
+          "family": "mlp",
+          "method": "mlp",
+          "width": 1024,
+          "pool_width": 0,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8887600000000001,
+            "se": 0.001585433694608511
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.89726,
+            "se": 0.0016291920287880965
+          },
+          "median_fit_time_s": 69.10586345000047,
+          "max_peak_rss_mb": 1286.31640625,
+          "inference_tensor_bytes": [
+            7454760
+          ],
+          "inference_scalars": [
+            1863690
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 1000,
+          "pool_width": 1000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.84906,
+            "se": 0.0007115241855809765
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.85853,
+            "se": 0.0015472592255698807
+          },
+          "median_fit_time_s": 0.7660356109990971,
+          "max_peak_rss_mb": 1286.31640625,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 4000,
+          "pool_width": 4000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8735799999999999,
+            "se": 0.00043685746467749117
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8836700000000001,
+            "se": 0.0016862219440051363
+          },
+          "median_fit_time_s": 8.262635970000701,
+          "max_peak_rss_mb": 1773.82421875,
+          "inference_tensor_bytes": [
+            12736000
+          ],
+          "inference_scalars": [
+            3184000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.86008,
+            "se": 0.0005176442364747837
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8692500000000001,
+            "se": 0.0016147411213222004
+          },
+          "median_fit_time_s": 8.650392712499979,
+          "max_peak_rss_mb": 1838.96875,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.87233,
+            "se": 0.00032525203902341237
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.88214,
+            "se": 0.0012327205684987948
+          },
+          "median_fit_time_s": 12.194270503000553,
+          "max_peak_rss_mb": 1838.96875,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.86273,
+            "se": 0.0004932995483926988
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8739699999999999,
+            "se": 0.001681272666100822
+          },
+          "median_fit_time_s": 25.81752754199988,
+          "max_peak_rss_mb": 1838.97265625,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.87804,
+            "se": 0.0005825613939987585
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.88777,
+            "se": 0.0014982248755703496
+          },
+          "median_fit_time_s": 35.11799677149975,
+          "max_peak_rss_mb": 1838.97265625,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 5000,
+          "pool_width": 5000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8766999999999999,
+            "se": 0.00042972859651955005
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.88684,
+            "se": 0.0014238601679159983
+          },
+          "median_fit_time_s": 12.53360276850026,
+          "max_peak_rss_mb": 2070.9765625,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 10000,
+          "pool_width": 10000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8851800000000001,
+            "se": 0.0005828664798505143
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8944000000000001,
+            "se": 0.0013559744343706042
+          },
+          "median_fit_time_s": 49.415402427499885,
+          "max_peak_rss_mb": 4370.91796875,
+          "inference_tensor_bytes": [
+            31840000
+          ],
+          "inference_scalars": [
+            7960000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.88218,
+            "se": 0.0005043808085167381
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8916600000000001,
+            "se": 0.0013687950905814936
+          },
+          "median_fit_time_s": 55.31663465949987,
+          "max_peak_rss_mb": 4752.76171875,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8888999999999999,
+            "se": 0.00045215533220835185
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.89808,
+            "se": 0.0013046753534032033
+          },
+          "median_fit_time_s": 71.09713880399931,
+          "max_peak_rss_mb": 4757.94921875,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.88338,
+            "se": 0.0005632840215103701
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.89369,
+            "se": 0.0012546314199795893
+          },
+          "median_fit_time_s": 160.1654459320007,
+          "max_peak_rss_mb": 4797.26953125,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.89185,
+            "se": 0.0005540256712864922
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.9008900000000001,
+            "se": 0.0014400192899942526
+          },
+          "median_fit_time_s": 187.58020085600037,
+          "max_peak_rss_mb": 4797.37890625,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 1000,
+          "pool_width": 1000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.85269,
+            "se": 0.0005694929518635182
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.86068,
+            "se": 0.0013401326634164031
+          },
+          "median_fit_time_s": 0.7545130985004107,
+          "max_peak_rss_mb": 1277.16015625,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 4000,
+          "pool_width": 4000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8815799999999999,
+            "se": 0.0004165466493816885
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8897299999999999,
+            "se": 0.0016841780058994844
+          },
+          "median_fit_time_s": 8.385302140000476,
+          "max_peak_rss_mb": 1764.6640625,
+          "inference_tensor_bytes": [
+            12736000
+          ],
+          "inference_scalars": [
+            3184000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.86757,
+            "se": 0.0004695269487000222
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.87766,
+            "se": 0.0011893228699091287
+          },
+          "median_fit_time_s": 8.679738821499996,
+          "max_peak_rss_mb": 1827.703125,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8721399999999999,
+            "se": 0.00041745259211875904
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8819699999999999,
+            "se": 0.001454651542848366
+          },
+          "median_fit_time_s": 11.808944438999333,
+          "max_peak_rss_mb": 1883.41796875,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.87302,
+            "se": 0.000626240990176932
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.88181,
+            "se": 0.001384874643344217
+          },
+          "median_fit_time_s": 25.5380130034996,
+          "max_peak_rss_mb": 1855.38671875,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.87828,
+            "se": 0.000538887743412296
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.88669,
+            "se": 0.0014767419092944684
+          },
+          "median_fit_time_s": 33.842678566500126,
+          "max_peak_rss_mb": 1886.41015625,
+          "inference_tensor_bytes": [
+            3184000
+          ],
+          "inference_scalars": [
+            796000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 5000,
+          "pool_width": 5000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.88473,
+            "se": 0.0004597221383014393
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.8919499999999999,
+            "se": 0.001595427494087052
+          },
+          "median_fit_time_s": 12.579164589999891,
+          "max_peak_rss_mb": 2061.53125,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 10000,
+          "pool_width": 10000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.89261,
+            "se": 0.000566558813265574
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.90022,
+            "se": 0.0014820256408038309
+          },
+          "median_fit_time_s": 49.11028846249974,
+          "max_peak_rss_mb": 4311.32421875,
+          "inference_tensor_bytes": [
+            31840000
+          ],
+          "inference_scalars": [
+            7960000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.89068,
+            "se": 0.000356152277045146
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.89807,
+            "se": 0.0015434485198196051
+          },
+          "median_fit_time_s": 54.355604252000376,
+          "max_peak_rss_mb": 4752.77734375,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.89204,
+            "se": 0.0005796934055554276
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.89931,
+            "se": 0.0012897415761823452
+          },
+          "median_fit_time_s": 69.3131456670003,
+          "max_peak_rss_mb": 4793.73046875,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8938600000000001,
+            "se": 0.00036184711320297867
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.9009,
+            "se": 0.001410279720087076
+          },
+          "median_fit_time_s": 159.37711093299959,
+          "max_peak_rss_mb": 4752.77734375,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.8951,
+            "se": 0.0004253103442063089
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.9032899999999999,
+            "se": 0.0013801328438475342
+          },
+          "median_fit_time_s": 183.98392959799912,
+          "max_peak_rss_mb": 4793.73046875,
+          "inference_tensor_bytes": [
+            15920000
+          ],
+          "inference_scalars": [
+            3980000
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.012250000000000028,
+          "se": 0.0006075908711186064,
+          "z": 20.161593240278844,
+          "median_fit_time_ratio": 1.4085947391111846
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.023270000000000023,
+          "se": 0.0007484873635094533,
+          "z": 31.08936921913195,
+          "median_fit_time_ratio": 15.94728319250827
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.0012499999999999844,
+          "se": 0.0006116008138937984,
+          "z": -2.043816770029742,
+          "median_fit_time_ratio": 1.4736059862618713
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.01642999999999998,
+          "se": 0.0017002646852769673,
+          "z": -9.663201348749762,
+          "median_fit_time_ratio": 0.17736406861397955
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.01531,
+          "se": 0.0006875802983409774,
+          "z": 22.266490236763055,
+          "median_fit_time_ratio": 1.3623032069667642
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.028979999999999995,
+          "se": 0.001081747557324618,
+          "z": 26.789984228550917,
+          "median_fit_time_ratio": 45.89562915326002
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.0044599999999999865,
+          "se": 0.0006451873113032096,
+          "z": 6.9127211925344,
+          "median_fit_time_ratio": 4.247341415999811
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.010720000000000007,
+          "se": 0.0018310773999054262,
+          "z": -5.854476714394316,
+          "median_fit_time_ratio": 0.5106345867168637
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.00570999999999997,
+          "se": 0.0006715570630176492,
+          "z": 8.502628167354866,
+          "median_fit_time_ratio": 2.87913258578073
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.006720000000000015,
+          "se": 0.0008210832952738582,
+          "z": 8.184309726772208,
+          "median_fit_time_ratio": 1.2818634886817972
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.012199999999999989,
+          "se": 0.0008204334897547187,
+          "z": 14.870187714603613,
+          "median_fit_time_ratio": 5.596980918964297
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.0037200000000000124,
+          "se": 0.0007305705532892319,
+          "z": 5.09191067618526,
+          "median_fit_time_ratio": 1.427652994246102
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.00013999999999999568,
+          "se": 0.0014005713120009199,
+          "z": 0.09995920864606694,
+          "median_fit_time_ratio": 1.0479068470566686
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.00847000000000001,
+          "se": 0.0007143061901827107,
+          "z": 11.85766008528288,
+          "median_fit_time_ratio": 1.164292563403364
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.015150000000000007,
+          "se": 0.0008475127006586876,
+          "z": 17.875838306877778,
+          "median_fit_time_ratio": 14.757577016943806
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.006670000000000032,
+          "se": 0.0007153942192168501,
+          "z": 9.323530748265975,
+          "median_fit_time_ratio": 3.7753356195063743
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.003090000000000015,
+          "se": 0.0013747282559756176,
+          "z": 2.2477169481084847,
+          "median_fit_time_ratio": 2.742117913880456
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.0029500000000000194,
+          "se": 0.0005715962055701749,
+          "z": 5.160985974456137,
+          "median_fit_time_ratio": 2.631845618279854
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.004570000000000007,
+          "se": 0.0007876900123497516,
+          "z": 5.801774718924362,
+          "median_fit_time_ratio": 1.3665653391102235
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.019450000000000002,
+          "se": 0.0006860919925361508,
+          "z": 28.34896808531862,
+          "median_fit_time_ratio": 15.678461695641625
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.009439999999999994,
+          "se": 0.0005842754297228183,
+          "z": -16.15676360800993,
+          "median_fit_time_ratio": 1.4281432949123842
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.016620000000000003,
+          "se": 0.0017785012416826338,
+          "z": -9.344947088299966,
+          "median_fit_time_ratio": 0.174068037730354
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.005259999999999987,
+          "se": 0.0005959492894161012,
+          "z": 8.826254336427896,
+          "median_fit_time_ratio": 1.3207441853847826
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.02558999999999999,
+          "se": 0.0009976026819887318,
+          "z": 25.651494790477155,
+          "median_fit_time_ratio": 45.08038225443585
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.003300000000000003,
+          "se": 0.0006475595210738025,
+          "z": -5.0960566443804955,
+          "median_fit_time_ratio": 4.095016308208723
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.010480000000000012,
+          "se": 0.0018010367384740733,
+          "z": -5.818870751564559,
+          "median_fit_time_ratio": 0.5027215059994683
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.00613999999999999,
+          "se": 0.0005756542171979478,
+          "z": 10.666125282443044,
+          "median_fit_time_ratio": 2.870203322572702
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.0013600000000000057,
+          "se": 0.0006532312845471451,
+          "z": 2.0819578488847648,
+          "median_fit_time_ratio": 1.2761203802220282
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.0073099999999999945,
+          "se": 0.0005913167979649799,
+          "z": 12.362239708321157,
+          "median_fit_time_ratio": 5.546412052874473
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.0005700000000000039,
+          "se": 0.0008070591331770294,
+          "z": -0.706267950597585,
+          "median_fit_time_ratio": 1.4178704385379566
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.003279999999999994,
+          "se": 0.001731332178153895,
+          "z": 1.894494910559238,
+          "median_fit_time_ratio": 1.0132090731530825
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.0012399999999999744,
+          "se": 0.0007054076835419276,
+          "z": 1.7578487290835867,
+          "median_fit_time_ratio": 1.155653698493797
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.01036999999999999,
+          "se": 0.0007099373994311827,
+          "z": 14.606921692403668,
+          "median_fit_time_ratio": 14.678436277615447
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.0024899999999999922,
+          "se": 0.0005186413875587854,
+          "z": 4.8010052026898125,
+          "median_fit_time_ratio": 3.753909163849211
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.00633999999999999,
+          "se": 0.00152644831043977,
+          "z": 4.153432485488771,
+          "median_fit_time_ratio": 2.688059397042079
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.003059999999999996,
+          "se": 0.000667532770731146,
+          "z": 4.584044610496635,
+          "median_fit_time_ratio": 2.6408286325868264
+        }
+      ]
+    },
+    {
+      "dataset": "CIFAR10",
+      "manifest": {
+        "dataset": "CIFAR10",
+        "dataset_metadata": {
+          "dataset": "CIFAR10",
+          "n_train": 50000,
+          "n_test": 10000,
+          "n_classes": 10,
+          "preprocessing": "div255_flat",
+          "raw_hashes": {
+            "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+            "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+            "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+            "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+            "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+            "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+          },
+          "processed_hashes": {
+            "x_train": "591697577562d9c59ef241082a0bf0fa0ac024361551fbc90f83bb600f0937f2",
+            "y_train": "f5cfe00b0f00968c0cc5ff3b1d2de51b10e33efa277c2986f4e0fa63e58c9f4f",
+            "x_test": "53e7254b7fbf84fd84d2bedbff142db6cd7d44c6b4c353b4836b2bd1fa851c7d",
+            "y_test": "cbb7365de8ed11f05cc4c3a1e7f78144127c5e851efd83762fb18202461230bb"
+          },
+          "d_in": 3072
+        },
+        "identity": "8baaa93ed8b272512e643fca6cd86489d9525454",
+        "threads": 8,
+        "affinity": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "val_size": 10000,
+        "chunk_size": 4096,
+        "stage": "run",
+        "seeds": [
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "calibration_sha256": "f6d9e440341cc7ac0ba4b504f8f71e5669e9277faf0e317374e634342e130e9c"
+      },
+      "budget": {
+        "width": 10000,
+        "budget_s": 97.35517833499989,
+        "control_s": 48.57998094499999,
+        "matched": false,
+        "ladder_s": {
+          "1000": 1.2848120990001917,
+          "3000": 6.053718482000022,
+          "5000": 14.042259825000201,
+          "8000": 32.871403342999656,
+          "10000": 48.57998094499999
+        },
+        "calibration_sha256": "f6d9e440341cc7ac0ba4b504f8f71e5669e9277faf0e317374e634342e130e9c"
+      },
+      "row_count": 250,
+      "pHd_subspace_solves": 80,
+      "pHd_subspace_not_converged": 0,
+      "primary": {
+        "proposal": {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": -0.00020000000000001129,
+          "se": 0.0013811428440083815,
+          "t": -0.14480761412017826,
+          "p_one_sided": 0.5559731226643585,
+          "lower_95": -0.0027317908091973914,
+          "median_fit_time_ratio": 1.8105024941821273
+        },
+        "budget": {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.006900000000000006,
+          "se": 0.0011986103064243513,
+          "t": -5.75666666890578,
+          "p_one_sided": 0.9998630066356684,
+          "lower_95": -0.00909718805392154,
+          "median_fit_time_ratio": 1.994850219074233
+        }
+      },
+      "mlp": {
+        "lhs": {
+          "family": "patch",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1
+        },
+        "rhs": {
+          "family": "mlp",
+          "method": "mlp",
+          "width": 1024,
+          "pool_width": 0,
+          "rounds": 0
+        },
+        "n": 10,
+        "mean": 0.02995000000000001,
+        "se": 0.0024352161665400075,
+        "t": 12.298702846800426,
+        "p_one_sided": 3.1216047254544044e-07,
+        "lower_95": 0.02548597375130198,
+        "median_fit_time_ratio": 0.4432651988495645
+      },
+      "cells": [
+        {
+          "family": "mlp",
+          "method": "mlp",
+          "width": 1024,
+          "pool_width": 0,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.53165,
+            "se": 0.0019369649798933741
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5359,
+            "se": 0.0014687106968736584
+          },
+          "median_fit_time_s": 213.15217398049936,
+          "max_peak_rss_mb": 2253.98046875,
+          "inference_tensor_bytes": [
+            16826408
+          ],
+          "inference_scalars": [
+            4206602
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 1000,
+          "pool_width": 1000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.4554,
+            "se": 0.0011857487086225317
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.45360000000000006,
+            "se": 0.0015281797450998101
+          },
+          "median_fit_time_s": 1.3271802734998346,
+          "max_peak_rss_mb": 2271.140625,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 4000,
+          "pool_width": 4000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.49306,
+            "se": 0.0009417713806085503
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.49105999999999994,
+            "se": 0.0012879095896494892
+          },
+          "median_fit_time_s": 9.508429781999439,
+          "max_peak_rss_mb": 2758.93359375,
+          "inference_tensor_bytes": [
+            49344000
+          ],
+          "inference_scalars": [
+            12336000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.47256,
+            "se": 0.0006135869041047848
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.47079000000000004,
+            "se": 0.0017161617380396042
+          },
+          "median_fit_time_s": 9.434439085998747,
+          "max_peak_rss_mb": 2869.8046875,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.49249,
+            "se": 0.0007024481000994517
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.49272,
+            "se": 0.0015060470702397632
+          },
+          "median_fit_time_s": 41.20132498649946,
+          "max_peak_rss_mb": 4019.0,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.47628000000000004,
+            "se": 0.0011284010319424949
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.47628000000000004,
+            "se": 0.0015234317984223783
+          },
+          "median_fit_time_s": 27.869745551997767,
+          "max_peak_rss_mb": 2860.21875,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5017400000000001,
+            "se": 0.0009077689378054616
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.49978,
+            "se": 0.0013408786505704202
+          },
+          "median_fit_time_s": 120.92137165850181,
+          "max_peak_rss_mb": 4016.30078125,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 5000,
+          "pool_width": 5000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.49691,
+            "se": 0.0011072939989000192
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.4955,
+            "se": 0.0011297000585209424
+          },
+          "median_fit_time_s": 13.398764203002429,
+          "max_peak_rss_mb": 3094.1875,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_width",
+          "width": 10000,
+          "pool_width": 10000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5025000000000001,
+            "se": 0.0008952963506881695
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.50241,
+            "se": 0.0009609543867079945
+          },
+          "median_fit_time_s": 47.76964822549962,
+          "max_peak_rss_mb": 5441.54296875,
+          "inference_tensor_bytes": [
+            123360000
+          ],
+          "inference_scalars": [
+            30840000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.50151,
+            "se": 0.0010883677891431903
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.49851,
+            "se": 0.001112399808222447
+          },
+          "median_fit_time_s": 52.4596990425016,
+          "max_peak_rss_mb": 5896.9375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5157499999999999,
+            "se": 0.0009863794627041089
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5141600000000001,
+            "se": 0.0015434593181119735
+          },
+          "median_fit_time_s": 97.88511332300004,
+          "max_peak_rss_mb": 5896.9375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.501,
+            "se": 0.0008947997913872525
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.50142,
+            "se": 0.0017227755383553485
+          },
+          "median_fit_time_s": 151.4618441295006,
+          "max_peak_rss_mb": 5896.9375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "global",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5252399999999999,
+            "se": 0.000537525193208032
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.52177,
+            "se": 0.0018510087339970362
+          },
+          "median_fit_time_s": 268.1322318290004,
+          "max_peak_rss_mb": 5896.9375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 1000,
+          "pool_width": 1000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.49117,
+            "se": 0.0011218090548553953
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.48949,
+            "se": 0.0022211333443387248
+          },
+          "median_fit_time_s": 1.2701355534973118,
+          "max_peak_rss_mb": 2273.109375,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 4000,
+          "pool_width": 4000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.54193,
+            "se": 0.0004179447066033687
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.54251,
+            "se": 0.0014890302586284476
+          },
+          "median_fit_time_s": 9.141157661999387,
+          "max_peak_rss_mb": 2760.90234375,
+          "inference_tensor_bytes": [
+            49344000
+          ],
+          "inference_scalars": [
+            12336000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.52055,
+            "se": 0.0012843718741513768
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.52048,
+            "se": 0.0016217137711555501
+          },
+          "median_fit_time_s": 9.144382663500437,
+          "max_peak_rss_mb": 2847.32421875,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.52544,
+            "se": 0.0014647866738880496
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.52378,
+            "se": 0.0010123460102378207
+          },
+          "median_fit_time_s": 37.31026838800062,
+          "max_peak_rss_mb": 3179.5390625,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.53415,
+            "se": 0.0008620711494225253
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.53223,
+            "se": 0.0009195469899176794
+          },
+          "median_fit_time_s": 27.039044618501066,
+          "max_peak_rss_mb": 2850.48828125,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 1000,
+          "pool_width": 4000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.53818,
+            "se": 0.0010361038129025075
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5353899999999999,
+            "se": 0.0015652085413061648
+          },
+          "median_fit_time_s": 109.35145398749955,
+          "max_peak_rss_mb": 3194.42578125,
+          "inference_tensor_bytes": [
+            12336000
+          ],
+          "inference_scalars": [
+            3084000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 5000,
+          "pool_width": 5000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.55018,
+            "se": 0.0006827721272707209
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5506599999999999,
+            "se": 0.001535592538548053
+          },
+          "median_fit_time_s": 13.52671516099872,
+          "max_peak_rss_mb": 3036.3203125,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_width",
+          "width": 10000,
+          "pool_width": 10000,
+          "rounds": 0,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5685,
+            "se": 0.0011266469426281483
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5688500000000001,
+            "se": 0.0013576327436632706
+          },
+          "median_fit_time_s": 47.32552356049928,
+          "max_peak_rss_mb": 5442.37109375,
+          "inference_tensor_bytes": [
+            123360000
+          ],
+          "inference_scalars": [
+            30840000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5618000000000001,
+            "se": 0.0010516653460107925
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5605800000000001,
+            "se": 0.0015397546702135504
+          },
+          "median_fit_time_s": 52.09316245500304,
+          "max_peak_rss_mb": 5897.765625,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 1,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5616,
+            "se": 0.000745057790450588
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.56003,
+            "se": 0.0016973214191778815
+          },
+          "median_fit_time_s": 94.38093939399914,
+          "max_peak_rss_mb": 5841.93359375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "random_pool",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.5695,
+            "se": 0.0009165151389911706
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.5695,
+            "se": 0.0016081735671942348
+          },
+          "median_fit_time_s": 150.43417741850135,
+          "max_peak_rss_mb": 5841.93359375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        },
+        {
+          "family": "patch",
+          "method": "residual",
+          "width": 5000,
+          "pool_width": 10000,
+          "rounds": 3,
+          "test_accuracy": {
+            "n": 10,
+            "mean": 0.57166,
+            "se": 0.0008606457523924145
+          },
+          "val_accuracy": {
+            "n": 10,
+            "mean": 0.57044,
+            "se": 0.001885570942122783
+          },
+          "median_fit_time_s": 255.94786461399963,
+          "max_peak_rss_mb": 5841.93359375,
+          "inference_tensor_bytes": [
+            61680000
+          ],
+          "inference_scalars": [
+            15420000
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.019930000000000003,
+          "se": 0.0009805950574353647,
+          "z": 20.32439369225933,
+          "median_fit_time_ratio": 4.368494869060264
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.037090000000000005,
+          "se": 0.0014140132012585038,
+          "z": 26.230306737581422,
+          "median_fit_time_ratio": 31.045916792553214
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.0005700000000000094,
+          "se": 0.001061764778302825,
+          "z": -0.5368420686464326,
+          "median_fit_time_ratio": 4.332271133024561
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.039159999999999986,
+          "se": 0.001980695725131845,
+          "z": -19.770830775834234,
+          "median_fit_time_ratio": 0.1942815304461478
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.025460000000000003,
+          "se": 0.0014675149062275351,
+          "z": 17.349057165932788,
+          "median_fit_time_ratio": 4.3495917016927494
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.04634000000000001,
+          "se": 0.0014358272876638075,
+          "z": 32.27407669302516,
+          "median_fit_time_ratio": 91.16491725838615
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.008679999999999998,
+          "se": 0.0015315061577124455,
+          "z": 5.667623310744631,
+          "median_fit_time_ratio": 12.717822901331623
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.029909999999999982,
+          "se": 0.0021382989085303836,
+          "z": -13.987754415755006,
+          "median_fit_time_ratio": 0.5714161027445734
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.009250000000000008,
+          "se": 0.000996911898481173,
+          "z": 9.2786534237305,
+          "median_fit_time_ratio": 2.9362119551552412
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.014239999999999985,
+          "se": 0.0017354602335467695,
+          "z": 8.205316217991133,
+          "median_fit_time_ratio": 1.8655499361256473
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.018839999999999985,
+          "se": 0.0013295947586472474,
+          "z": 14.169730948073326,
+          "median_fit_time_ratio": 7.294108332208785
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.013249999999999979,
+          "se": 0.0011857721347525237,
+          "z": 11.174153626712874,
+          "median_fit_time_ratio": 2.04815770060977
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.015900000000000004,
+          "se": 0.0023511226632776457,
+          "z": -6.762726695779532,
+          "median_fit_time_ratio": 0.4603155106324268
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.024240000000000022,
+          "se": 0.0009053176238205041,
+          "z": 26.7751332374438,
+          "median_fit_time_ratio": 1.771040960437349
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.028330000000000015,
+          "se": 0.0013276587580315117,
+          "z": 21.338314403924272,
+          "median_fit_time_ratio": 19.994675130949478
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.02274000000000001,
+          "se": 0.0013216319877753832,
+          "z": 17.206000013874338,
+          "median_fit_time_ratio": 5.616309460370427
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.006409999999999971,
+          "se": 0.0018445384848850988,
+          "z": -3.475124022906612,
+          "median_fit_time_ratio": 1.2624770576765783
+        },
+        {
+          "lhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "global",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.009490000000000031,
+          "se": 0.001145275318670391,
+          "z": 8.28621716131756,
+          "median_fit_time_ratio": 2.7371056994797844
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.004889999999999994,
+          "se": 0.0017556543572760108,
+          "z": 2.7852862835638583,
+          "median_fit_time_ratio": 4.069597669909043
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.03427,
+          "se": 0.001325313380131491,
+          "z": 25.85803517399025,
+          "median_fit_time_ratio": 29.355273052169796
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.016489999999999994,
+          "se": 0.001580608181119608,
+          "z": -10.432693058895511,
+          "median_fit_time_ratio": 4.0710377867427585
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.006209999999999993,
+          "se": 0.0025232452648656072,
+          "z": -2.461116280081774,
+          "median_fit_time_ratio": 0.17561912184419565
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.0040300000000000336,
+          "se": 0.001265705775885976,
+          "z": 3.183994319042347,
+          "median_fit_time_ratio": 4.041495187129203
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 1000,
+            "pool_width": 1000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.04701000000000002,
+          "se": 0.0012627527249800103,
+          "z": 37.22819129196035,
+          "median_fit_time_ratio": 86.10413137615029
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 4000,
+            "pool_width": 4000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.0037499999999999756,
+          "se": 0.0011828637565952644,
+          "z": -3.17027212905222,
+          "median_fit_time_ratio": 11.945612539348495
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.0065300000000000245,
+          "se": 0.002335525161024342,
+          "z": 2.795945044383945,
+          "median_fit_time_ratio": 0.5150957963388016
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 1000,
+            "pool_width": 4000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.012740000000000019,
+          "se": 0.0010761247346123238,
+          "z": 11.838776296308838,
+          "median_fit_time_ratio": 2.9333898529213505
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": -0.00020000000000001129,
+          "se": 0.0013811428440083815,
+          "z": -0.14480761412017826,
+          "median_fit_time_ratio": 1.8105024941821273
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.011420000000000008,
+          "se": 0.0011143308904151123,
+          "z": 10.24830245506863,
+          "median_fit_time_ratio": 6.9786611912727725
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": -0.006900000000000006,
+          "se": 0.0011986103064243513,
+          "z": -5.75666666890578,
+          "median_fit_time_ratio": 1.994850219074233
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.02995000000000001,
+          "se": 0.0024352161665400075,
+          "z": 12.298702846800426,
+          "median_fit_time_ratio": 0.4432651988495645
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_pool",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "n": 10,
+          "mean": 0.0021600000000000174,
+          "se": 0.0013866987175783097,
+          "z": 1.5576563045880496,
+          "median_fit_time_ratio": 1.7001267958786488
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 5000,
+            "pool_width": 5000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.02148000000000002,
+          "se": 0.0010973503441370834,
+          "z": 19.57442316828279,
+          "median_fit_time_ratio": 18.929648486938298
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "random_width",
+            "width": 10000,
+            "pool_width": 10000,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.0031600000000000074,
+          "se": 0.0015502114551104213,
+          "z": 2.0384315891762785,
+          "median_fit_time_ratio": 5.404886031342944
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "mlp",
+            "method": "mlp",
+            "width": 1024,
+            "pool_width": 0,
+            "rounds": 0
+          },
+          "n": 10,
+          "mean": 0.040010000000000025,
+          "se": 0.0023353538870539052,
+          "z": 17.132307108484284,
+          "median_fit_time_ratio": 1.2078922488349484
+        },
+        {
+          "lhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 3
+          },
+          "rhs": {
+            "family": "patch",
+            "method": "residual",
+            "width": 5000,
+            "pool_width": 10000,
+            "rounds": 1
+          },
+          "n": 10,
+          "mean": 0.010060000000000013,
+          "se": 0.0009759553723858898,
+          "z": 10.307848375696341,
+          "median_fit_time_ratio": 2.7128551398682834
+        }
+      ]
+    }
+  ]
+}
