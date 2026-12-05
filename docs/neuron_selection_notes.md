@@ -357,3 +357,43 @@ gets most of what selection and residual directions offer.  The
 grow/prune machinery has an edge only where "just go wider" is not
 available: fixed inference budgets, and online settings where the
 model must track a changing input distribution.
+
+## Online turnover probe (2026-12-05, exploratory)
+
+`explorations/neuron_selection/probe6_online_turnover.py`: next-sample
+prediction of chaotic scalar series from an 8-lag delay embedding,
+scored prequentially in blocks of 100 (each block is predicted before
+it is absorbed).  Metric: $\tfrac12\log_2\mathrm{MSE}$ on standardized
+data, in bits per sample (lower is better).  Three bank seeds, 11500
+scored samples, trace multiplier $10^{-4}$, turnover every 1000
+samples with exact replay of the past.  Second-half means:
+
+| Series | fixed 200 | fixed 400 | fixed 800 | resample 200 | turnover 200 (random) | turnover 200 (pHd) |
+|---|---:|---:|---:|---:|---:|---:|
+| Mackey–Glass ($\tau=17$) | −6.09 | −7.09 | −7.91 | −6.02 | −7.92 | −7.94 |
+| Lorenz $x$ | −4.49 | −5.45 | −6.34 | −4.54 | −6.61 | −6.69 |
+| Mackey–Glass, $\tau$ switching 17/30/22, window 3000 | −2.22 | −2.48 | −2.67 | −2.26 | −2.34 | −2.28 |
+
+- **Stationary streams:** after about ten turnovers a 200-neuron bank
+  predicts as well as (Mackey–Glass) or better than (Lorenz) a fixed
+  800-neuron bank: about 1.8–2.1 bits per sample over the fixed bank
+  of equal width.  The gain grows with the number of turnovers.
+- **Selection, not re-centering, does it:** replacing the whole bank
+  with fresh neurons on recent centers changes nothing.
+- **Residual directions add nothing** in this 8-dimensional input.
+- **No fast-adaptation benefit:** under regime switching with a
+  3000-sample window the gain shrinks to about 0.1 bit and a wider
+  fixed bank is better.  The probe confounds window length with
+  turnover, so this is not evidence against plasticity in general,
+  but the gains seen so far come from slowly accumulated selection,
+  not from tracking change.
+- Trace multiplier $10^{-6}$ is numerically unusable with float32
+  statistics here (OBS inverse loses positivity; a fixed 800 bank
+  blows up while $N<k$).
+
+Across NS-1, NS-2 and this probe the same quantity recurs: iterated
+propose–accumulate–prune with exact OBS saliency is worth about
+2–4× neurons on images and at least 4× on low-dimensional regression.
+Online, per-sample cost is $O(k^2)$ for a rank-one update, so the
+narrower bank is the one case measured so far where selection buys
+something a wider random bank cannot.
