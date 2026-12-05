@@ -8,11 +8,11 @@ infrastructure notes live in
 
 ### Pre-registration (written before any CT-1 result exists)
 
-**Motivation.**  Two confirmatory image panels on
-`research/neuron-selection` showed that iterated
-propose–accumulate–prune with exact OBS saliency is worth 2–4× neurons
-at a fixed width, but that a wider random layer is the better choice
-whenever width is free.  Online prediction is a setting where width is
+**Motivation.**  NS-1 on `research/neuron-selection` showed that selected
+global banks could beat a random bank three times as wide; NS-2 found
+the registered one-round finalists lost to faster, wider patch layers.
+The descriptive NS-2 patch results showed an accuracy/width trade-off
+for iterated selection. Online prediction is a setting where width is
 not free: every absorbed sample costs work that grows with the square
 of the width.  An exploratory probe on that branch
 (`explorations/neuron_selection/probe6_online_turnover.py`; three bank
@@ -203,3 +203,33 @@ switching arm; the random-retention and quadratic-AR controls; the
 three acceptance tests.  Deferred as follow-ups: a fixed replay window
 with matched forgetting, and a doubling turnover schedule, either of
 which would bound replay work for long streams.
+
+### Implementation conventions (before calibration)
+
+- Default initial states are unchanged outside this panel. CT-1 adds
+  independent uniform perturbations in `[-0.1, 0.1)` to each component of
+  the default Lorenz, Rössler, and Hénon initial states. The two drift
+  trajectories share the same 31-value initial history, noise draws, and
+  low-noise Mackey–Glass alpha; only the delay schedule differs. They use
+  a separate shared grid and nominal variance estimated from calibration
+  seeds in both regimes, with the same high-noise extrema and 10% padding
+  rule as the stationary panel. This avoids clipping the deeper switched
+  troughs against bounds designed for the stationary regime alone.
+- The order-0 pseudocount is 0.5 per symbol. AR includes an intercept
+  and AR2 includes each distinct quadratic monomial once. Both use the
+  same trace policy. Exact codelength ties in calibration break by
+  lexicographic cell key. The 800-unit descriptive comparator uses the
+  best calibrated alpha at the common window, irrespective of timing.
+- The full width ladder runs in calibration. Evaluation scores only the
+  frozen comparisons and descriptive arms, including the 800-unit
+  reference. Row timings exclude diagnostic reduction; reported RSS is
+  the worker's cumulative high-water mark, not a per-arm memory estimate.
+  Rows report decoder solve counts and OBS stages/dimensions separately.
+  Each timing stage warms the scorer before its first uncached row, also
+  on resume. The manifest records the CPU model and PyTorch parallel
+  backend alongside code identity, affinity and thread count.
+- Raw and symbol SHA-256 per row hash canonical little-endian float64
+  observations and unsigned 16-bit symbols. A result directory must be
+  outside the pinned source worktree. Run from that worktree with its
+  `src` and root on `PYTHONPATH`, using
+  `python -u -m benchmarks.compression.turnover_panel --out <directory>`.

@@ -24,29 +24,46 @@ def _observe(x: Tensor, noise_std: float, rng: torch.Generator) -> Tensor:
     return values
 
 
+def _initial(state: list[float], perturb: bool, rng: torch.Generator) -> Tensor:
+    values = torch.tensor(state, dtype=torch.float64)
+    if perturb:
+        values += 0.2 * (torch.rand(values.shape, generator=rng, dtype=values.dtype) - 0.5)
+    return values
+
+
 def mackey_glass(
     n: int,
     *,
     seed: int,
-    tau: int = 17,
+    tau: int | tuple[int, int, int] = 17,
     beta: float = 0.2,
     gamma: float = 0.1,
     power: int = 10,
     dt: float = 1.0,
     warmup: int = 1000,
     noise_std: float = 0.01,
+    history_delay: int | None = None,
 ) -> Tensor:
     """Euler Mackey–Glass with the source's indexed delay and random history."""
     rng = _generator(n, warmup, noise_std, seed)
-    if type(tau) is not int or tau < 1 or type(power) is not int or power < 1:
+    delays = tau if isinstance(tau, tuple) else (tau,)
+    if len(delays) not in (1, 3) or any(type(d) is not int or d < 1 for d in delays):
+        raise ValueError("tau must be a positive integer or three positive delays")
+    if type(power) is not int or power < 1:
         raise ValueError("tau and power must be positive integers")
     if not all(map(math.isfinite, (beta, gamma, dt))) or dt <= 0:
         raise ValueError("beta and gamma must be finite and dt finite and positive")
-    hist_len = tau + 1
+    if history_delay is not None and (
+        type(history_delay) is not int or history_delay < max(delays)
+    ):
+        raise ValueError("history_delay must cover the largest delay")
+    hist_len = (max(delays) if history_delay is None else history_delay) + 1
     x = torch.empty(n + warmup + hist_len, dtype=torch.float64)
     x[:hist_len] = 1.2 + 0.2 * torch.rand(hist_len, generator=rng, dtype=torch.float64)
     for t in range(hist_len, x.numel()):
-        x_tau = x[t - tau]
+        i = t - hist_len - warmup
+        regime = int(i >= n // 3) + int(i >= 2 * n // 3) if len(delays) == 3 else 0
+        x_tau = x[t - delays[regime]]
         dx = beta * x_tau / (1.0 + x_tau**power) - gamma * x[t - 1]
         x[t] = x[t - 1] + dt * dx
     return _observe(x[hist_len + warmup :], noise_std, rng)
@@ -84,6 +101,7 @@ def lorenz(
     subsample: int = 3,
     warmup: int = 1000,
     noise_std: float = 0.01,
+    perturb_initial: bool = False,
 ) -> Tensor:
     """Subsampled x-coordinate of the Lorenz flow (RK4)."""
     rng = _generator(n, warmup, noise_std, seed)
@@ -94,7 +112,7 @@ def lorenz(
         x, y, z = s
         return torch.stack((sigma * (y - x), x * (rho - z) - y, x * y - beta * z))
 
-    state = torch.tensor([1.0, 1.0, 1.0], dtype=torch.float64)
+    state = _initial([1.0, 1.0, 1.0], perturb_initial, rng)
     return _observe(_rk4(n, state, deriv, dt, subsample, warmup), noise_std, rng)
 
 
@@ -109,6 +127,7 @@ def rossler(
     subsample: int = 2,
     warmup: int = 2000,
     noise_std: float = 0.01,
+    perturb_initial: bool = False,
 ) -> Tensor:
     """Subsampled x-coordinate of the Rössler flow (RK4)."""
     rng = _generator(n, warmup, noise_std, seed)
@@ -119,7 +138,7 @@ def rossler(
         x, y, z = s
         return torch.stack((-y - z, x + a * y, b + z * (x - c)))
 
-    state = torch.tensor([0.1, 0.0, 0.0], dtype=torch.float64)
+    state = _initial([0.1, 0.0, 0.0], perturb_initial, rng)
     return _observe(_rk4(n, state, deriv, dt, subsample, warmup), noise_std, rng)
 
 
@@ -131,13 +150,14 @@ def henon(
     b: float = 0.3,
     warmup: int = 200,
     noise_std: float = 0.005,
+    perturb_initial: bool = False,
 ) -> Tensor:
-    """x-coordinate of the Hénon map, starting at (0, 0)."""
+    """x-coordinate of the Hénon map, starting at or near (0, 0)."""
     rng = _generator(n, warmup, noise_std, seed)
     if not all(map(math.isfinite, (a, b))):
         raise ValueError("Hénon coefficients must be finite")
     x = torch.empty(n + warmup, dtype=torch.float64)
-    x[0], y = 0.0, 0.0
+    x[0], y = _initial([0.0, 0.0], perturb_initial, rng)
     for t in range(1, x.numel()):
         x[t] = 1.0 - a * x[t - 1] * x[t - 1] + y
         y = b * x[t - 1]
