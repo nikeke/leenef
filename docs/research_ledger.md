@@ -73,6 +73,17 @@ selection is worth 2–4× neurons (§3, P1).
 | N21 | Residual pHd directions in an 8-lag delay embedding | Null against random candidates under identical OBS. | `probe6_online_turnover.py` |
 | N22 | Trace multiplier $10^{-6}$ with float32 statistics | Numerically unusable online: the OBS inverse loses positivity and a wide bank diverges while $N<k$. | `probe6_online_turnover.py` |
 
+### 1.5 Prequential neuron turnover (CT-1, 2026-12-05)
+
+See `docs/compression_sweeps.md` and `results/compression/ct1/` on
+`research/compression` at `d0b8787`.
+
+| # | Claim tested | Outcome |
+|---|---|---|
+| N23 | A turnover bank of width 200 beats the best tested fixed bank within its calibration-time budget on all four low-noise sources | **Practical gate failed.** Turnover beat fixed-800 on Mackey–Glass, Lorenz, and Rössler, but cost +0.0519 ideal bits per symbol on Hénon. The width gate passed separately: turnover beat fixed-200 on all four, with median paired scoring-time ratios of 8.07–8.26 on this host. |
+| N24 | Turnover is more helpful under drift than under stationary dynamics (exploratory follow-up to N19) | With a lag window long enough to include every tested delay and matched 3000-target histories, the turnover advantage was smaller after both switches than in paired stationary segments. This does not establish faster adaptation. |
+| N25 | Turnover improves on a tuned quadratic AR control for low-noise Hénon (descriptive) | Quadratic AR scored 3.7501 ideal bits per symbol versus 3.8892 for turnover. These are predictive scores, not encoded file sizes. |
+
 ## 2. Known defects in completed panels
 
 - **Ridge grid truncated on CIFAR-10.**  NS-1 and NS-2 search trace
@@ -119,6 +130,10 @@ Status key: *ready* (specified, can be handed to an implementer),
 | P13 | **Decoder-mirrored neuron turnover in the predictive coder** (C2), with fair same-symbol baselines (C1). | **active** (chosen 2026-12-05) | Probe 6: on stationary chaotic series a 200-neuron bank with turnover matches or beats a fixed 800-neuron bank after about ten rounds (1.8–2.1 bits per sample over a fixed 200 bank).  Hénon pilot (3 seeds, 512 symbols): 6.02 bits per symbol against 7.70 for an adaptive order-0 coder; the AR control was not calibrated. |
 | P14 | **Bit-exact decoding** (C5): float64 deterministic path or the integer predictor of P2. | blocked on P13 | Turnover inside a codec only works if encoder and decoder make identical selections on every machine. |
 | P15 | **Categorical head** (C4) against the Gaussian cell code; **evidence as a data-free criterion** (C3). | sketch | See N18 and P9. |
+
+**2026-12-05, P13 update:** CT-1 is complete (N23–N25). A fixed replay
+window with matched forgetting and a doubling turnover schedule are
+parked as ways to reduce full-history replay costs. P14 was not tested.
 
 ### Paper and code follow-ups
 
