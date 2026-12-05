@@ -289,3 +289,71 @@ Working conclusions, all requiring confirmation:
    MLP test accuracies in SSUP-I (98.10 % / 89.39 %), but the splits,
    training-set sizes and metric differ; an equal-protocol comparison
    is the next confirmatory target.
+
+## NS-2 interpretation and the validation-free alpha probe (2026-12-05, exploratory)
+
+The registered NS-2 gate failed (see the sweep log).  Reading all 25
+cells per dataset (seeds 10–19; everything beyond the four gate
+contrasts is descriptive):
+
+1. **When width is free, use width.**  An unpruned random layer of
+   pool width $P$ always beats the same pool pruned to $k$, and fits
+   faster than any pool-and-prune arm.  On both datasets the
+   10000-neuron receptive-field layer is the best accuracy per fit
+   second.
+2. **At a fixed inference width, selection is worth 2–4× neurons.**
+   Receptive-field family, three rounds, test accuracy:
+
+   | Dataset | random $k=1000$ | selected $k=1000$ | random 4000 | selected $k=5000$ | random 10000 |
+   |---|---:|---:|---:|---:|---:|
+   | Fashion-MNIST | 85.27 | 87.83 | 88.16 | 89.51 | 89.26 |
+   | CIFAR-10 | 49.12 | 53.82 | 54.19 | 57.17 | 56.85 |
+
+   The price is 3–12× the fit time of the layer it matches.
+3. **Residual directions matter without a prior and little with one.**
+   Global family, $k=1000$, one round: +1.2 pp (Fashion-MNIST) and
+   +2.0 pp (CIFAR-10) over random proposals with identical OBS.  Patch
+   family, $k=5000$, one round: +0.13 pp and −0.02 pp, at up to 1.8×
+   the fit time.  A 5×5 patch leaves the residual moment little room.
+4. **Why the earlier forgetting experiments failed** is now explained
+   by NS-1: activity-based removal is no better than random and
+   decoder magnitude recovers less than half of what exact OBS
+   saliency does.
+5. **Storage arithmetic (computed, not measured).**  Receptive-field
+   encoders have 25 (Fashion-MNIST) or 75 (CIFAR-10) nonzeros.  Stored
+   sparsely with gain folded in, a neuron costs 36 or 86 scalars
+   including its decoder row.  The selected $k=1000$ CIFAR-10 layer is
+   then about 86k scalars and 86k multiply-adds per input, against
+   4.2M for the two-layer MLP at 53.2 % — roughly 49× fewer at equal
+   accuracy.  No sparse inference path exists yet, and the fair
+   gradient-trained competitor at that budget is a small
+   convolutional network, which would win clearly.
+
+`explorations/neuron_selection/probe5_stat_alpha.py` asked whether the
+ridge strength can be chosen from $(G, R, \operatorname{diag} Y^\top Y, N)$
+alone, by generalized cross-validation or by the Gaussian marginal
+likelihood, scanned on an 81-point path through one eigendecomposition.
+Seed 0, validation accuracy only, widths 1000 and 5000, both families.
+
+- Both criteria choose 3–10× more regularization than validation
+  accuracy prefers and lose 0.1–0.3 pp on MNIST and Fashion-MNIST and
+  0.3–0.8 pp on CIFAR-10.  One-hot squared error is not accuracy:
+  usable as a zero-validation default, not a replacement for a
+  validation grid in classification.  For regression and predictive
+  coding the marginal likelihood *is* the objective.
+- **Grid truncation found.**  On CIFAR-10 at width 5000 the
+  validation-optimal trace multiplier is $1.3\cdot10^{-2}$
+  (receptive field) to $3.2\cdot10^{-2}$ (hypersphere), above the
+  top of the NS-1/NS-2 grid ($10^{-2}$); the fine path is worth about
+  +0.3 pp there.  All CIFAR-10 arms share the truncation, so paired
+  contrasts are affected less than levels, but wide unpruned controls
+  probably lose the most.  Any future CIFAR-10 panel should extend the
+  grid to $10^{-1}$.
+
+**Assessment.**  For static image classification this track has
+produced mechanisms and controls, not a breakthrough: the ceiling is
+set by the single fixed-feature layer, and a locality prior plus width
+gets most of what selection and residual directions offer.  The
+grow/prune machinery has an edge only where "just go wider" is not
+available: fixed inference budgets, and online settings where the
+model must track a changing input distribution.
