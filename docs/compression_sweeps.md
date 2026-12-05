@@ -233,3 +233,51 @@ which would bound replay work for long streams.
   outside the pinned source worktree. Run from that worktree with its
   `src` and root on `PYTHONPATH`, using
   `python -u -m benchmarks.compression.turnover_panel --out <directory>`.
+
+### Execution and registered outcomes
+
+Completed on 2026-12-05 in about 25 minutes, on AC with one four-thread
+worker (Ryzen 5 PRO 5650U, logical CPUs 0, 2, 4, 6). Source identity:
+`f7e8d954a80d03375e87ecfa3766da73d82e6939`. The
+[archive](../results/compression/ct1/) preserves all 1554 rows: 486
+tuning, 528 timing, 500 evaluation, and 40 drift. None of the 124
+distinct streams clipped. Reopening the journal on the pinned checkout
+validated every registered cell and its provenance and regenerated the
+calibration manifest and summary byte-for-byte without rescoring.
+
+**Width gate passed; practical gate did not pass.** Below are low-noise
+means and one-sided 95% paired upper bounds over ten seed pairs, in
+whole-stream ideal bits per symbol. Negative favors turnover. The
+calibration-selected practical control was fixed-800 for every source.
+
+| Source | Turnover-200 mean | W mean | W upper | P mean | P upper |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mackey–Glass | 3.5614 | −1.8319 | −1.5814 | −0.2457 | −0.0857 |
+| Lorenz | 3.1947 | −1.2781 | −1.1807 | −0.0338 | −0.0112 |
+| Rössler | 3.4878 | −0.7236 | −0.5527 | −0.1521 | −0.0164 |
+| Hénon | 3.8892 | −1.2854 | −1.2244 | +0.0519 | +0.0642 |
+
+The control was within the turnover calibration budget, not an exact
+time match. For low noise, the median calibration times for turnover
+were 1.180–1.192 s, versus 1.010–1.027 s for the chosen fixed-800
+cells and 2.284–2.368 s for the fastest settings at the next width
+(1200). On evaluation, the median paired time ratio was 8.07–8.26
+against fixed-200 and 1.16–1.19 against fixed-800. Each stationary
+turnover run replayed 199500 targets in 19 joint 400-by-400 OBS stages
+and used 195 decoder factorizations of the retained 200-by-200 Gram.
+The worker's cumulative high-water RSS was 741 MiB; that is not a
+per-arm memory estimate. Active width does not quantify working
+memory or serialized bytes.
+
+**Descriptive results.** At high noise, turnover scored 0.191–0.531
+bits per symbol below fixed-200 and between 0.027 below and 0.009 above
+fixed-800. Turnover had lower mean scores than random retention in
+all eight source/noise cells. For low-noise Hénon, quadratic AR also
+had a lower mean score than turnover (3.7501 versus 3.8892).
+In the exploratory drift contrast, the mean switch-minus-stationary
+difference in turnover advantage (turnover minus fixed) was +0.8710
+and +0.3978 bits per symbol after the first and second switches,
+respectively. Turnover still improved over fixed in the switched
+segments, but by less than in the matched stationary segments.
+These results do not establish faster adaptation. All scores are ideal
+codelengths for quantized symbols, not encoded file sizes.
