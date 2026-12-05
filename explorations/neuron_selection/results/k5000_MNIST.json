@@ -1,0 +1,1 @@
+[{"dataset": "MNIST", "seed": 0, "arm": "rand", "k": 5000, "pool": 10000, "val": [0.9743, 0.9743], "survivors": [2509, 3368], "time_s": 122.13008327099669}, {"dataset": "MNIST", "seed": 0, "arm": "phd", "k": 5000, "pool": 10000, "val": [0.9815, 0.9823], "survivors": [1209, 2826], "time_s": 128.84132442199916}]

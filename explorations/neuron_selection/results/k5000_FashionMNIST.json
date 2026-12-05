@@ -1,0 +1,1 @@
+[{"dataset": "FashionMNIST", "seed": 0, "arm": "rand", "k": 5000, "pool": 10000, "val": [0.8958, 0.8954], "survivors": [2517, 3304], "time_s": 116.5379625659989}, {"dataset": "FashionMNIST", "seed": 0, "arm": "phd", "k": 5000, "pool": 10000, "val": [0.9, 0.9012], "survivors": [1669, 2887], "time_s": 126.4634606160107}]
