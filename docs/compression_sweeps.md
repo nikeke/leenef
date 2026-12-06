@@ -631,3 +631,28 @@ its text changes (warmup rows excluded from the variance column,
 sampling with replacement, the record seed, `-ewma` arms at fixed mean
 ridge, all fifteen hypotheses kept under Holm, the ladder crossing
 rule, and softened post hoc statements) are included above.
+
+### Implementation conventions
+
+- Synthetic grids and nominal variances come from the archived CT-1
+  calibration manifest; ECG uses the header's native 360 Hz in WAV.
+  FLAC and WavPack score WAV containers, while xz and bzip2 score the
+  undifferenced PCM bytes. No external coder is used in calibration.
+  The registered FLAC file size includes default padding and seektable
+  blocks; the report also subtracts those optional blocks (headers
+  included) so their size cannot be mistaken for coding overhead.
+  `ar2` uses the same window and ridge grids as `ar`; order-0 retains
+  the CT-1 pseudocount of 0.5 per symbol.
+- The refresh and recenter controls sample centers with replacement.
+  Both use the same center RNG stream; only refresh draws new directions
+  and gains. Each candidate stream is keyed by the one-based turnover
+  event number.
+- End-to-end scorer time includes fitting and replay, not stream
+  generation, result reduction, or writes. If symbol 20000 falls within
+  a scored block, the entire block and its update are charged to startup;
+  the exact split index is recorded. The two-ridge predictor counts
+  $n(w+2)$ multiply–adds per symbol and two $n$-by-$n$ running Grams.
+  Peak replay feature size is a tensor size, not measured process memory.
+- In the descriptive fixed ladder, `T200` uses the whole stream and
+  `T200-freeze` uses the F suffix. Incomplete families have no reported
+  tests and occupy three conservative $p=1$ slots in Holm.

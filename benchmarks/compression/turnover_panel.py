@@ -74,15 +74,16 @@ class Cell:
         return f"{self.method}:{self.window}:{self.alpha:g}:{self.width}:{self.history}"
 
 
-def _clean(source: str, seed: int, *, drift: str | None = None) -> Tensor:
+def _clean(source: str, seed: int, *, drift: str | None = None, n: int | None = None) -> Tensor:
     seed = sub_seed(seed, f"{source}:trajectory")
+    n = N if n is None else n
     if source == "mackey_glass":
         if drift is not None:
             tau = (17, 30, 22) if drift == "switch" else 17
-            return series.mackey_glass(N, seed=seed, noise_std=0, tau=tau, history_delay=30)
-        return series.mackey_glass(N, seed=seed, noise_std=0)
+            return series.mackey_glass(n, seed=seed, noise_std=0, tau=tau, history_delay=30)
+        return series.mackey_glass(n, seed=seed, noise_std=0)
     generator = {"lorenz": series.lorenz, "rossler": series.rossler, "henon": series.henon}[source]
-    return generator(N, seed=seed, noise_std=0, perturb_initial=True)
+    return generator(n, seed=seed, noise_std=0, perturb_initial=True)
 
 
 def _noisy(path: Tensor, source: str, seed: int, level: str, sd: float) -> Tensor:
