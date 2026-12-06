@@ -1,0 +1,7 @@
+[proxychains] DLL init: proxychains-ng 4.17
+henon alpha=1e-08 fixed-800            all=3.129 after20k=3.023 8s
+henon alpha=1e-08 turn-200-early       all=3.161 after20k=3.053 26s
+henon alpha=1e-08 t200-full-freeze20k  all=3.182 after20k=3.079 2s
+henon alpha=1e-08 fixed-1600           all=3.047 after20k=2.928 51s
+henon alpha=1e-08 turn-800-early       all=3.040 after20k=2.914 585s
+henon alpha=1e-08 fixed-3200           all=3.048 after20k=2.913 394s

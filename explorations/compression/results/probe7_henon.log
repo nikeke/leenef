@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+henon: n=100000 window=4 alpha=1e-05 clipped=0
+generalized scorer reproduces CT-1 scorer bit-for-bit
+fixed-200       all=5.034 first20k=5.289 last20k=4.976     0.9s turns=0  6.27 4.94 4.92 4.97 4.99 4.97 4.97 4.96 4.98 4.97
+fixed-800       all=3.508 first20k=3.876 last20k=3.429     7.5s turns=0  5.19 3.43 3.42 3.42 3.40 3.43 3.40 3.40 3.42 3.42
+turn-200        all=3.361 first20k=3.902 last20k=3.210    37.4s turns=99  5.45 3.38 3.27 3.27 3.23 3.22 3.19 3.20 3.22 3.20
+turn-100        all=3.829 first20k=4.534 last20k=3.593    14.3s turns=99  6.11 3.97 3.85 3.79 3.67 3.62 3.59 3.57 3.58 3.60
+turn-200-early  all=3.332 first20k=3.767 last20k=3.214    40.2s turns=115  5.16 3.30 3.26 3.25 3.21 3.23 3.18 3.20 3.22 3.21
+turn-200-c800   all=3.278 first20k=3.730 last20k=3.166   203.3s turns=99  5.21 3.23 3.18 3.19 3.15 3.15 3.13 3.15 3.17 3.17
+turn-200-p200   all=3.285 first20k=3.729 last20k=3.168   176.5s turns=497  5.16 3.24 3.19 3.20 3.16 3.16 3.13 3.16 3.18 3.17
+turn-400        all=3.190 first20k=3.660 last20k=3.069   124.4s turns=99  5.13 3.17 3.10 3.11 3.06 3.07 3.02 3.05 3.08 3.07
+fixed-1600      all=3.271 first20k=3.658 last20k=3.182    43.5s turns=0  5.04 3.20 3.18 3.19 3.16 3.18 3.14 3.16 3.18 3.17
+turn-800        all=3.104 first20k=3.548 last20k=2.988   352.1s turns=99  5.00 3.07 3.01 3.01 2.98 3.00 2.96 2.97 3.00 2.99
+fixed-3200      all=3.139 first20k=3.538 last20k=3.043   249.9s turns=0  4.94 3.07 3.05 3.06 3.02 3.04 3.01 3.02 3.05 3.04

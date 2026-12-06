@@ -1,0 +1,6 @@
+mackey_glass refresh-800: all=3.544 first20k=3.913 last20k=3.464 8.0s
+lorenz refresh-800: all=2.834 first20k=3.232 last20k=2.738 6.1s
+rossler refresh-800: all=3.137 first20k=3.526 last20k=3.039 6.2s
+henon refresh-800: all=3.439 first20k=3.817 last20k=3.343 6.1s
+ecg100 refresh-800: all=3.312 first20k=3.594 last20k=3.264 6.1s
+ecg208 refresh-800: all=3.945 first20k=4.441 last20k=3.800 6.2s

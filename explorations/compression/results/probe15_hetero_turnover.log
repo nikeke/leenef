@@ -1,0 +1,16 @@
+ecg100 fixed-800 hetero               all=3.214 after20k=3.085 21s
+ecg100 fixed-800 hetero va=1e-3       all=3.161 after20k=3.088 18s
+ecg100 fixed-800 hetero va=1e-2       all=3.157 after20k=3.098 19s
+ecg100 T200 ewma                      all=3.206 after20k=3.129 42s
+ecg100 T200 hetero                    all=3.119 after20k=3.013 54s
+ecg100 T200 hetero va=1e-3            all=3.091 after20k=3.020 55s
+ecg100 T200-freeze20k hetero va=1e-3  all=3.113 after20k=3.048 5s
+ecg100 T400 hetero va=1e-3            all=3.086 after20k=3.004 162s
+ecg208 fixed-800 hetero               all=3.862 after20k=3.661 19s
+ecg208 fixed-800 hetero va=1e-3       all=3.800 after20k=3.665 16s
+ecg208 fixed-800 hetero va=1e-2       all=3.798 after20k=3.675 16s
+ecg208 T200 ewma                      all=3.811 after20k=3.668 36s
+ecg208 T200 hetero                    all=3.741 after20k=3.577 49s
+ecg208 T200 hetero va=1e-3            all=3.716 after20k=3.583 49s
+ecg208 T200-freeze20k hetero va=1e-3  all=3.739 after20k=3.612 4s
+ecg208 T400 hetero va=1e-3            all=3.701 after20k=3.569 113s

@@ -1,0 +1,7 @@
+[proxychains] DLL init: proxychains-ng 4.17
+lorenz alpha=1e-07 fixed-800            all=2.668 after20k=2.557 13s
+lorenz alpha=1e-07 turn-200-early       all=2.486 after20k=2.365 43s
+lorenz alpha=1e-07 t200-full-freeze20k  all=2.524 after20k=2.412 4s
+lorenz alpha=1e-07 fixed-1600           all=2.445 after20k=2.315 55s
+lorenz alpha=1e-07 turn-800-early       all=2.327 after20k=2.180 414s
+lorenz alpha=1e-07 fixed-3200           all=2.371 after20k=2.221 297s

@@ -1,0 +1,7 @@
+[proxychains] DLL init: proxychains-ng 4.17
+mackey_glass alpha=1e-07 fixed-800            all=3.162 after20k=3.058 22s
+mackey_glass alpha=1e-07 turn-200-early       all=2.345 after20k=2.192 64s
+mackey_glass alpha=1e-07 t200-full-freeze20k  all=2.423 after20k=2.290 7s
+mackey_glass alpha=1e-07 fixed-1600           all=2.534 after20k=2.400 89s
+mackey_glass alpha=1e-07 turn-800-early       all=2.198 after20k=2.045 628s
+mackey_glass alpha=1e-07 fixed-3200           all=2.330 after20k=2.167 232s

@@ -1,0 +1,7 @@
+[proxychains] DLL init: proxychains-ng 4.17
+rossler alpha=1e-07 fixed-800            all=3.033 after20k=2.933 11s
+rossler alpha=1e-07 turn-200-early       all=2.742 after20k=2.634 27s
+rossler alpha=1e-07 t200-full-freeze20k  all=2.761 after20k=2.657 2s
+rossler alpha=1e-07 fixed-1600           all=2.791 after20k=2.678 44s
+rossler alpha=1e-07 turn-800-early       all=2.741 after20k=2.619 377s
+rossler alpha=1e-07 fixed-3200           all=2.776 after20k=2.654 267s

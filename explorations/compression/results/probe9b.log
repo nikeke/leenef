@@ -1,0 +1,11 @@
+[proxychains] DLL init: proxychains-ng 4.17
+rossler t200-r2k                 all=2.900 first20k=3.326 last20k=2.776    2.6s turns=115 4.76 2.83 2.86 2.84 2.78 2.78 2.77 2.79 2.77 2.78
+rossler t200-r5k                 all=2.859 first20k=3.285 last20k=2.730    4.1s turns=115 4.75 2.77 2.79 2.80 2.75 2.75 2.75 2.75 2.74 2.73
+rossler t200-r10k                all=2.849 first20k=3.278 last20k=2.728    6.3s turns=115 4.75 2.77 2.77 2.78 2.73 2.73 2.74 2.73 2.73 2.74
+rossler t200-r5k-p200            all=2.838 first20k=3.262 last20k=2.724   13.5s turns=497 4.75 2.75 2.75 2.77 2.73 2.72 2.73 2.72 2.73 2.73
+rossler t200-r5k-c800            all=2.824 first20k=3.223 last20k=2.720   17.8s turns=115 4.70 2.72 2.73 2.74 2.71 2.71 2.73 2.73 2.72 2.72
+rossler t100-r5k-p200            all=2.936 first20k=3.418 last20k=2.799    5.3s turns=497 4.88 2.89 2.87 2.83 2.81 2.79 2.81 2.81 2.80 2.81
+rossler t400-r10k                all=2.796 first20k=3.219 last20k=2.683   18.9s turns=115 4.70 2.71 2.71 2.71 2.69 2.68 2.69 2.69 2.68 2.69
+rossler t200-full-freeze20k      all=2.873 first20k=3.275 last20k=2.768    2.2s turns=36 4.75 2.77 2.77 2.79 2.76 2.75 2.78 2.78 2.77 2.78
+rossler t200-full-freeze50k      all=2.847 first20k=3.275 last20k=2.732    7.2s turns=66 4.75 2.77 2.77 2.78 2.72 2.72 2.73 2.74 2.74 2.74
+rossler t200-r5k-p200-freeze30k  all=2.852 first20k=3.262 last20k=2.748    4.5s turns=150 4.75 2.75 2.75 2.76 2.74 2.74 2.75 2.76 2.76 2.75

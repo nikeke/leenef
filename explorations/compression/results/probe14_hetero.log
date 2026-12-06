@@ -1,0 +1,12 @@
+ecg100 ar window=32 alpha=0.0001 ewma   all=4.014 after20k=3.970 1s
+ecg100 ar window=32 alpha=0.0001 hetero all=3.875 after20k=3.819 1s
+ecg100 200 window=8 alpha=1e-05 ewma   all=3.661 after20k=3.612 3s
+ecg100 200 window=8 alpha=1e-05 hetero all=3.404 after20k=3.309 2s
+ecg100 800 window=8 alpha=1e-05 ewma   all=3.286 after20k=3.219 14s
+ecg100 800 window=8 alpha=1e-05 hetero all=3.214 after20k=3.085 13s
+ecg208 ar window=32 alpha=1e-05 ewma   all=4.240 after20k=4.163 1s
+ecg208 ar window=32 alpha=1e-05 hetero all=4.158 after20k=4.072 1s
+ecg208 800 window=8 alpha=1e-05 ewma   all=3.913 after20k=3.780 8s
+ecg208 800 window=8 alpha=1e-05 hetero all=3.862 after20k=3.661 15s
+lorenz 800 window=8 alpha=1e-07 ewma   all=2.668 after20k=2.557 15s
+lorenz 800 window=8 alpha=1e-07 hetero all=2.681 after20k=2.535 23s

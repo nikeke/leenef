@@ -1,0 +1,6 @@
+[proxychains] DLL init: proxychains-ng 4.17
+mackey_glass t800-r20k all=2.275 first20k=2.841 last20k=2.114 161.9s turns=115
+[proxychains] DLL init: proxychains-ng 4.17
+lorenz t800-r20k all=2.397 first20k=2.868 last20k=2.282 151.6s turns=115
+[proxychains] DLL init: proxychains-ng 4.17
+ecg100 t800-r20k all=3.244 first20k=3.578 last20k=3.177 122.4s turns=115
