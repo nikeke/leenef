@@ -100,6 +100,28 @@ until then N23 stands as the confirmatory result.
 | N28 | Replace a whole fixed bank once with units centered on later history, no selection | Helps on Rössler (0.22) and Hénon (0.07), null or slightly worse on Mackey–Glass, Lorenz and ECG.  Consistent with N20; shows the CT-1 fixed banks were handicapped by early centers on two sources. | `probe12_refresh.py` |
 | N29 | Turnover on ECG beyond width 400 | Saturates: turnover at 800 is within 0.01 of 400 on both records.  The limit there is not bank quality (window, variance model, nonstationarity are candidates). | `probe8_ecg.py` |
 
+**2026-12-06, correction to the follow-up above.**  The probes it
+summarizes used the truncated CT-1 ridge ($10^{-5}$), which penalized
+wide random banks more than the turnover bank.  At a tuned ridge and
+100000 symbols (probe 13, one seed) the 200-neuron turnover bank sits
+near a random bank of 3200 on Mackey–Glass and Rössler, between 800 and
+1600 on Lorenz, and **below 800 on Hénon** (3.161 against 3.129), which
+saturates near 3.04 for any bank of 1600 or more.  "Ends between fixed
+banks of 1600 and 3200" is therefore wrong as a general statement.
+
+| # | Idea (exploratory) | Outcome | Script |
+|---|---|---|---|
+| N30 | Selection on a saturated low-dimensional source (Hénon, tuned ridge) | Turnover at 200 loses to a random bank of 800; turnover at 800 ties random banks of 1600 and 3200. | `probe13_tuned_ridge.py` |
+| N31 | Conditional-variance column on a synthetic source | Neutral on Lorenz (+0.01 whole stream, −0.02 after 20000 symbols); it helps on ECG only (0.05–0.26 bits, see P20). | `probe14_hetero.py` |
+
+**2026-12-06, P20 update:** probed (probes 14–15): on two ECG records
+the variance column lowers a random bank of 800 by 0.11–0.13 bits, the
+turnover bank of 200 by 0.10–0.12 and linear AR by 0.08–0.14, and
+composes with turnover unchanged.  Adopted into the CT-2 scorer.
+External coders on the same samples (real bytes): FLAC 4.68 / 4.98,
+WavPack 3.87 / 4.32 bits per sample; leenef ideal codelengths are
+0.4–0.8 below WavPack.  No codec exists yet (P14).
+
 ## 2. Known defects in completed panels
 
 - **CT-1 ridge grid truncated.**  Every source selected the smallest
