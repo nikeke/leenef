@@ -84,7 +84,34 @@ See `docs/compression_sweeps.md` and `results/compression/ct1/` on
 | N24 | Turnover is more helpful under drift than under stationary dynamics (exploratory follow-up to N19) | With a lag window long enough to include every tested delay and matched 3000-target histories, the turnover advantage was smaller after both switches than in paired stationary segments. This does not establish faster adaptation. |
 | N25 | Turnover improves on a tuned quadratic AR control for low-noise Hénon (descriptive) | Quadratic AR scored 3.7501 ideal bits per symbol versus 3.8892 for turnover. These are predictive scores, not encoded file sizes. |
 
+**2026-12-05, exploratory follow-up to N23–N25** (probes 7–12 on
+`research/compression`, `explorations/compression/`; one fresh seed and
+two ECG records, unreviewed).  The Hénon loss in N23 is a start-up
+transient: fixed banks stop improving after about 3000 symbols, the
+turnover bank improves at every turnover and leads from symbol 8000 on.
+At 100000 symbols a 200-neuron turnover bank ends between fixed banks
+of 1600 and 3200.  These readings are registered for testing as CT-2;
+until then N23 stands as the confirmatory result.
+
+| # | Idea (exploratory, compression probes) | Outcome | Script |
+|---|---|---|---|
+| N26 | Short replay windows instead of full history | Nearly free on synthetic sources at 10000 targets; on ECG a 2000 / 5000 / 10000 window costs about 0.20–0.26 / 0.06–0.11 / 0.02–0.06 bits per sample. | `probe9_bounded.py` |
+| N27 | More candidates per turnover (800) or a five-times faster cadence | 0.07–0.19 bits better at 4–10 times the time with full replay; not a substitute for width (turnover at 400 is better and cheaper). | `probe7_frontier.py` |
+| N28 | Replace a whole fixed bank once with units centered on later history, no selection | Helps on Rössler (0.22) and Hénon (0.07), null or slightly worse on Mackey–Glass, Lorenz and ECG.  Consistent with N20; shows the CT-1 fixed banks were handicapped by early centers on two sources. | `probe12_refresh.py` |
+| N29 | Turnover on ECG beyond width 400 | Saturates: turnover at 800 is within 0.01 of 400 on both records.  The limit there is not bank quality (window, variance model, nonstationarity are candidates). | `probe8_ecg.py` |
+
 ## 2. Known defects in completed panels
+
+- **CT-1 ridge grid truncated.**  Every source selected the smallest
+  trace multiplier offered ($10^{-5}$); the synthetic sources prefer
+  about $10^{-7}$ (0.1–0.3 bits per symbol lower for every arm).  The
+  ordering of arms was unchanged in a one-seed check, but CT-1 levels
+  and contrasts are not tuned values.
+- **CT-1 fixed banks take their centers from the first 500 windows**
+  while turnover candidates use recent data (N28).
+- **CT-1 wall-clock comparisons** charge fixed banks a solve every 100
+  targets although they stop improving early; time ratios are specific
+  to that choice.
 
 - **Ridge grid truncated on CIFAR-10.**  NS-1 and NS-2 search trace
   multipliers up to $10^{-2}$; at width 5000 the validation optimum is
@@ -134,6 +161,17 @@ Status key: *ready* (specified, can be handed to an implementer),
 **2026-12-05, P13 update:** CT-1 is complete (N23–N25). A fixed replay
 window with matched forgetting and a doubling turnover schedule are
 parked as ways to reduce full-history replay costs. P14 was not tested.
+
+| P20 | **Heteroscedastic head.**  A second decoder column fitted to squared residuals gives a conditional variance from the same bank, replacing the scalar EWMA. | sketch | Motivated by ECG (N29): beats are bursts, the EWMA lags them.  Applies to every arm equally. |
+| P21 | **Two-part asymmetric code.**  The encoder selects a bank over the whole file and transmits it (candidate index plus one bias scalar, about 32 bits per neuron); the decoder runs a fixed small bank from the first symbol. | sketch | Removes the start-up transient and the decoder's replay cost; needs long files to amortize the header. |
+| P22 | **Linear-time turnover.**  Annealed cadence (geometrically growing gaps) or a uniform reservoir of history rows instead of a recent window (N26). | sketch | Probe 9: a frozen bank keeps most of the gain; a recent window is enough on synthetic sources only. |
+| P23 | **Fair time frontier.**  Lazy re-solves for every arm (refit only when the data has grown by a fixed fraction). | sketch | Needed before any wall-clock claim. |
+| P24 | ECG extras: second lead as side input, longer or multi-rate windows, comparison with specialized lossless ECG coders. | sketch | — |
+
+**2026-12-05, P13 update 2:** follow-up panel CT-2 drafted
+(`docs/compression_sweeps.md` on `research/compression`): 100000
+symbols, per-arm tuned ridge, frozen-bank and width-800 arms, ten
+held-out ECG records.
 
 ### Paper and code follow-ups
 
