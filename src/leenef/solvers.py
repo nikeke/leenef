@@ -48,7 +48,7 @@ def regularization_strength(
     *,
     alpha: AlphaPolicy = DEFAULT_ALPHA,
 ) -> Tensor:
-    """Return the diagonal ridge regularizer for ``normal_matrix``.
+    """Return the diagonal ridge regularizer for a matrix or batch of matrices.
 
     ``(value, 'trace')`` implements the project default
     ``value * trace(A^T A) / n``, floored at ``value``.  ``(value, 'fixed')``
@@ -59,9 +59,15 @@ def regularization_strength(
     alpha_value, mode = alpha_policy(alpha)
     alpha_t = _as_scalar_like(alpha_value, normal_matrix)
     if mode == "fixed":
-        return alpha_t
+        if normal_matrix.ndim == 2:
+            return alpha_t
+        return alpha_t.expand(normal_matrix.shape[:-2])
 
-    trace_scaled = alpha_t * torch.trace(normal_matrix) / normal_matrix.shape[0]
+    if normal_matrix.ndim == 2:
+        trace_scaled = alpha_t * torch.trace(normal_matrix) / normal_matrix.shape[0]
+    else:
+        trace = normal_matrix.diagonal(dim1=-2, dim2=-1).sum(dim=-1)
+        trace_scaled = alpha_t * trace / normal_matrix.shape[-1]
     return torch.maximum(trace_scaled, alpha_t)
 
 
@@ -71,10 +77,12 @@ def regularized_normal_matrix(
     alpha: AlphaPolicy = DEFAULT_ALPHA,
     copy: bool = True,
 ) -> Tensor:
-    """Add the selected ridge regularizer to a normal matrix diagonal."""
+    """Add the selected ridge regularizer to each normal matrix diagonal."""
 
     matrix = normal_matrix.clone() if copy else normal_matrix
-    matrix.diagonal().add_(regularization_strength(matrix, alpha=alpha))
+    diagonal = matrix.diagonal(dim1=-2, dim2=-1)
+    strength = regularization_strength(matrix, alpha=alpha)
+    diagonal.add_(strength if matrix.ndim == 2 else strength.unsqueeze(-1))
     return matrix
 
 
