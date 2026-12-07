@@ -96,7 +96,9 @@ arms `S-*` and the oracles.  Required headroom:
 - T1: `R2(A-oracle) − R2(S*) ≥ 0.15`;
 - T2: `R2(B-oracle) − R2(S*) ≥ 0.15`;
 - T3: `R2(AB-oracle) − max(R2(S*), R2(A-oracle)) ≥ 0.15`;
-- every oracle named above reaches `R2 ≥ 0.7`.
+- the oracle being tested reaches `R2 ≥ 0.7`: `A-oracle` on T1,
+  `B-oracle` on T2, `AB-oracle` on T3 (`A-oracle` on T3 is a baseline and
+  is expected to be low).
 
 If headroom is missing for a task: multiply its `d` by 1.5 (T3: `r` and
 `d`) and re-check once.  If an oracle is below 0.7: double the task's
@@ -205,9 +207,11 @@ model fitted on the full training set.  Training inputs come from one of:
 | `MLP` | gradient-trained reference, §6 |
 
 Recorded after **every** fit of the full-data model (layer, pass):
-selected alpha; validation and test `R^2`; `R^2` of the cross-fitted
-training prediction against the noisy training targets next to the
-validation `R^2` against noisy validation targets (optimism check); the
+selected alpha; validation and test `R^2`; for layers that feed a next
+layer, `R^2` of the cross-fitted training prediction against the noisy
+training targets next to the validation `R^2` against noisy validation
+targets (optimism check; `None` for the last layer, which is never
+cross-fitted, and for layers followed by an oracle belief); the
 two realized block energies; metric spectrum summary (effective rank
 `exp(entropy of normalized eigenvalues)`, top-eigenvalue share);
 where defined, subspace alignment `tr(U M_x U^T) / tr(M_x)` **and**
@@ -286,7 +290,9 @@ Runner:
 - `python -u`, `flush=True` progress lines.
 
 Analyzer: tolerant of partial JSON; uses only rows matching the current
-`code_identity`; prints per-task tables (`R^2` mean ± SE by arm and `N`),
+`code_identity`; no dependencies beyond the package's declared ones;
+refuses to proceed if one `(task, N, seed, arm)` has rows with different
+configs; prints per-task tables (`R^2` mean ± SE by arm and `N`),
 the calibration headroom check for `--plan calibration` output, and
 evaluates §1 literally (paired intervals), printing PASS / FAIL /
 INCONCLUSIVE / INCOMPLETE per criterion.
