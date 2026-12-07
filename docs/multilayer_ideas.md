@@ -6,9 +6,8 @@ the decisions taken.  Execution logs and results go elsewhere once
 experiments exist.
 
 **Status (2026-12-07): ideas only, nothing run, nothing discarded.**
-Literature citations below are from memory and are being verified by a
-dedicated novelty check; treat every reference and number as unverified
-until §6 records the outcome.
+The literature novelty check is recorded in §6; citations in the text
+reflect it, and anything it could not verify is listed there.
 
 ## 0. Guiding preferences and decisions so far
 
@@ -21,7 +20,8 @@ until §6 records the outcome.
 - First directions to pursue: **A** (closed-form AGOP coupling) and **B**
   (cross-fitted decode-then-re-encode).  C and D stay parked, not
   discarded.
-- First step: the literature novelty check, before any experiment.
+- First step: the literature novelty check, before any experiment (done,
+  §6).
 - How much exact no-forgetting must survive is **undecided until accuracy
   evidence exists** (see §3 for what each idea costs).
 - No idea is discarded or followed up without discussing it first.
@@ -39,19 +39,26 @@ Three separate reasons, in decreasing order of importance:
    through `Y`, and P2 solves decoders only.  A hidden encode-only layer has
    neither, so no task information can reach it.  Hybrid/TP are just
    gradient ways of manufacturing a hidden target.
-2. **Fixed-feature fully-connected depth is provably a no-op.**  Bietti &
-   Bach (ICLR 2021, "Deep equals shallow for ReLU networks in kernel
-   regimes"): the random-feature/NTK kernels of deep FC ReLU-type nets have
-   the same RKHS as the shallow ones.  Random-on-random can only reshuffle
-   constants, never add function class.  So the greedy result is not a
-   tuning failure; it is the theorem.  Depth can only pay through
+2. **Fixed-feature fully-connected depth adds little or nothing.**  Bietti
+   & Bach (ICLR 2021, "Deep equals shallow for ReLU networks in kernel
+   regimes") show that the random-feature (conjugate) and tangent kernels
+   of deep fully-connected ReLU nets have the same eigenvalue decay, hence
+   the same approximation properties, as their shallow counterparts.  The
+   theorem is for ReLU, infinite width, and data on the sphere; a later
+   preprint (Holzmüller & Schölpple, arXiv 2506.22429) extends it to
+   activations smooth on either side of zero, which includes abs.  Neither
+   covers data-dependent centers or finite width, so for our layers this is
+   a strong expectation, not a proof.  It matches what we measured: the
+   greedy result is not a tuning failure.  Depth can only pay through
    (a) **task-dependent hidden features** or (b) **architectural structure**
    (locality + pooling, weight sharing).
 3. **Isotropic encoders in activity space are un-NEF.**  Real NEF never
    connects populations activity-to-activity with random weights.  It
    connects through a *decoded represented variable*:
-   `W = E_{l+1} D_l^T` (low rank).  Equivalently: the next layer's encoders
-   in activity space are drawn from `N(0, D_l D_l^T)`, not `N(0, I)`.
+   `W = E_{l+1} D_l^T` (low rank).  Equivalently: the rows of that weight
+   matrix, the next layer's encoders in activity space, have covariance
+   proportional to `D_l D_l^T`; they are drawn from `N(0, D_l D_l^T)`, not
+   `N(0, I)`.
    Our `NEFNetwork` dropped exactly the part of NEF that makes composition
    work, and `RecurrentNEFLayer` kept it but had no analytic rule for what
    the state should decode.
@@ -83,12 +90,18 @@ For a fitted abs (or ReLU) layer `f(x) = D^T |W x + b|`, `W = diag(g) E`,
   (P4 intact).  The AGOP of any task/column is available after the fact.
 - No optimizer, no learning rate: one extra accumulation + one Hadamard.
 - This is the Recursive Feature Machine mechanism (Radhakrishnan,
-  Beaglehole, Pandit, Belkin, Science 2024: AGOP reproduces the feature
-  learning of trained nets, "deep neural feature ansatz"; Beaglehole et al.
-  2024 "Deep RFM").  What would be ours: the closed form from an additive
-  sign-Gram statistic for piecewise-linear neurons, the identification with
-  NEF decode-re-encode (for a linear readout of activities the AGOP w.r.t.
-  activities is exactly `D D^T`), and the streaming/accumulated form.
+  Beaglehole, Pandit, Belkin, Science 2024: the AGOP reproduces the feature
+  learning of trained nets; Beaglehole et al. 2024 "Deep RFM").  The
+  mechanism is therefore **not ours**.  What the literature check did not
+  find anywhere: a finite random-feature / ridge-readout form, the closed
+  form from an additive sign-Gram statistic for piecewise-linear neurons,
+  and a streaming/accumulated form.  The NEF reading: for a linear readout
+  of activities the AGOP w.r.t. activities is `D D^T`, the covariance of
+  the rows of the NEF connection weights `E_{l+1} D_l^T`.
+- Published evidence is about metric iteration, not depth: the Deep RFM
+  paper reports collapse diagnostics, **not** test accuracy versus number
+  of layers.  Only the convolutional follow-up plots accuracy against
+  layer count, with dataset-dependent gains.
 
 Two uses:
 - **Recursion on one population** ("multi-pass"): redraw encoders
@@ -116,13 +129,41 @@ Layer `l` decodes a represented variable `z_l`; layer `l+1` encodes
   `y = g(h(x))`, the heavily-regularized first solve recovers the learnable
   low-degree part (∝ `h`), and the second layer only has to fit a
   low-dimensional `g`.  This is the layer-wise mechanism in the three-layer
-  feature-learning theory (Nichani, Damian, Lee 2023).  Lineage: deep
-  stacking networks (Deng & Yu 2011), which lacked the cross-fit.
+  feature-learning theory (Nichani, Damian, Lee 2023), which holds under
+  that paper's specific assumptions.
+- Prior art: deep stacking networks (Deng, Yu & Platt 2012) stack convex
+  modules on input plus previous outputs without a cross-fit; deep forest
+  (Zhou & Feng 2017) feeds three-fold cross-fitted class vectors plus the
+  raw input to the next level; deep RVFL (Katuwal, Suganthan & Tanveer)
+  stacks fixed random layers with direct input links and one closed-form
+  output solve, with non-monotonic depth gains.  The check found no cascade
+  that feeds the exact leave-one-out ridge prediction forward.
 - Rank bottleneck: `ŷ` has only `d_out` dims.  Enrichments that stay inside
   P4/P6: one-vs-one margins from per-class Grams
   (`A^T A = sum_c A_c^T A_c` is additive), class×cluster sub-targets.
 
-A and B combine: `z_l = (top-k AGOP directions of x, ŷ_l^{LOO})`.
+### Unified rule A+B (proposal, for discussion)
+
+B has one awkward knob, the scale `λ` between `x` and `ŷ`, and A needs to
+be told which space to act in.  Each resolves the other:
+
+    layer l input      u_l = (x, ŷ_{l-1}^{LOO})          (u_1 = x)
+    layer l encoders   e ~ N(0, M_l), hinges at data points
+    layer l solve      D_l = ridge(A_l, Y)
+    layer l metric     M_l = AGOP of f_l w.r.t. u_l  (sign-Gram closed form)
+
+The metric over the joint `(x, ŷ)` space decides by itself how much each
+neuron listens to the input versus the previous layer's decoded belief and
+along which input directions.  One rule at every layer, no inter-layer
+scale to tune, single layer recovered at `M = I`, `l = 1`.  In words:
+**encoders follow the gradient of what they decode; layers pass on what
+they decoded.**  With tied weights across layers the same rule is a
+recurrent NEF population with a decoded belief state, and the statistics
+pool over iterations (the link to D2).
+
+Whether `M_l` should be estimated before layer `l` is fitted (from layer
+`l-1`'s predictor, extended to the new coordinates) or by a second pass
+of layer `l` on itself is an open design choice.
 
 ### Idea C — hierarchy by pooled local leenefs (P5 generalized)
 
@@ -133,11 +174,18 @@ with global mean pooling.  Generalize: local windows → fixed neurons →
 - The reduction between stages comes from statistics we already hold:
   whitened top-k eigenvectors of `A^T A` (task-free), plus the supervised
   directions from Idea A/B (patch-level AGOP, cf. ConvRFM).
-- Why our 2-stage ConvNEF failed (TR §5.10.7): unwhitened PCA-on-PCA with
-  no supervised signal.  Thiry et al. (ICLR 2021) show whitening is the
-  decisive ingredient for gradient-free patch methods (~89 % CIFAR-10 with
-  whitened patch dictionaries + linear readout) — we sit at 78 %.
-- This is the door Bietti's theory leaves open for *fixed* features:
+- Why our 2-stage ConvNEF failed (TR §5.10.7), as a hypothesis: unwhitened
+  PCA-on-PCA with no supervised signal.  Thiry et al. (ICLR 2021) reach
+  86.7–86.9 % CIFAR-10 with whitened 6×6 patch dictionaries (60k atoms)
+  and a linear classifier, 88.5 % at depth 2 with a trained one-hidden-layer
+  classifier — we sit at 78 %.  They do not report a no-whitening ablation,
+  so "whitening is the decisive ingredient" is our conjecture, not theirs.
+- Closest prior art for the hierarchy itself: PCANet (Chan et al. 2015,
+  78.7 % CIFAR-10) and successive subspace learning (PixelHop, Chen & Kuo
+  2019: local neighborhoods, pooling, Saab subspace reduction, supervised
+  least-squares label-assisted units; 71–73 % CIFAR-10).  The core of C is
+  known; only the coupling from our statistics would be new.
+- This is the door the kernel theory leaves open for *fixed* features:
   locality + pooling hierarchies do enlarge the function class.
 
 ### Idea D — recursion
@@ -146,7 +194,9 @@ with global mean pooling.  Generalize: local windows → fixed neurons →
   own answer: Legendre Delay Network / LMU (Voelker, Kajić, Eliasmith
   2019) — an analytically derived linear recurrence that optimally
   compresses a sliding window.  P1-compatible (fixed), replaces the K=10
-  delay line by an arbitrary-length window; stacks via Idea C.
+  delay line by an arbitrary-length window; stacks via Idea C.  Published
+  LMU results (97.15 % and 98.49 % psMNIST) train the downstream layers by
+  gradient; the check found no fixed-memory-plus-ridge result.
 - **Belief feedback.**  State = cross-fitted decoded belief
   `z_{t-1} = ŷ_{t-1}`; `a_t = φ(E [window_t, z_{t-1}])`.  Weight tying
   means statistics pool over time.  Fit by a few DAgger-style passes
@@ -164,16 +214,32 @@ Read against the guiding preference in §0:
   only addition is the cross-fit, which answers "what does the next
   population see during fitting" honestly.
 - **A in activity space reduces to NEF connection weights.**  For a linear
-  readout the metric is `D D^T`, i.e. `W = E_{l+1} D_l^T`.  The sign-Gram
+  readout the metric is `D D^T`, the covariance of the rows of
+  `W = E_{l+1} D_l^T`.  The sign-Gram
   `S^T S` is a co-activation count of neuron gate states (for ReLU
   literally how often two neurons are on together), so the AGOP is a
   Hebbian co-activity statistic weighted by decoder similarity.
-- **The analytic solve is the fixed point of NEF's own learning rule.**
-  PES (error-driven local decoder learning) converges to the least-squares
-  decoder; Voja moves encoders toward observed inputs, which is what
-  data-driven centers and data-adapted encoders already do in one step.
-  A multi-layer rule that can be stated as "the fixed point of a local
-  rule" is preferable to one that cannot.
+- **The analytic solve is the batch counterpart of NEF's own learning
+  rules.**  PES is local error-driven decoder learning on the same squared
+  error (convergence is proven only in restricted settings, Voelker 2015);
+  Voja (Voelker, Crawford & Eliasmith 2014) moves encoders toward observed
+  inputs, which is what data-driven centers and data-adapted encoders
+  already do in one step.  A multi-layer rule that can be stated as "the
+  batch form of a local rule" is preferable to one that cannot.
+- **NEF itself does not say what a hidden population should represent.**
+  The designer specifies represented variables and functions; the check
+  found no NEF-lineage non-gradient rule for discovering them.  That gap is
+  exactly what A and B fill.
+- **Gated linear networks are the closest biologically motivated
+  relative** (Veness et al. 2021; dendritic gated networks, Sezener et al.
+  2021).  Every neuron predicts the target directly, fixed random
+  half-spaces of the *raw input* gate which weights apply, and layers pass
+  predictions forward: no backprop, 98 % MNIST in one pass, reduced (not
+  zero) forgetting.  Their local learning is iterative, not a closed-form
+  solve.  An abs neuron is already a gated linear unit,
+  `|w·(x − d)| = sign(w·(x − d)) · w·(x − d)`, so the unified rule above
+  is an analytic-solve relative of this family in which the gates also see
+  the decoded belief.
 - **D1 is the NEF lineage's own memory** (Legendre delay network), and
   NEF's third principle (dynamics through recurrent decoded connections)
   is the template for D in general.
@@ -212,21 +278,48 @@ statistics above it are stale and need a data replay (or a two-phase
 
 - A is known science re-derived in leenef form; the novelty is the
   statistic/closed form/NEF reading and the streaming properties, not the
-  mechanism.  Needs a literature check (Luna) before any claim.
-- Evidence that *depth* beyond metric iteration helps is thin even in the
-  RFM literature.  E1's hierarchical target is the decisive test.
+  mechanism.
+- There is **no published evidence that depth helps** beyond metric
+  iteration in the fully-connected setting.  E1's hierarchical target is
+  the decisive test, and a negative outcome there is a real possibility.
 - On MNIST the headroom is small; the visible wins, if any, will be on
   CIFAR-10 FC, tabular, and synthetic compositional targets.
 - C is the most likely to move headline image numbers but is the least
   "new primitive".
 
-## 6. Literature novelty check
+## 6. Literature novelty check (2026-12-07)
 
-Pending.  Scope: prior art and reported numbers for A (recursive feature
-machines and the gradient-outer-product literature, any random-feature or
-streaming form), B (deep stacking networks, deep/stacked ELM and RVFL,
-deep forest cascades, leave-one-out stacking), C (whitened patch methods,
-convolutional kernels), D (fixed Legendre memory with analytic readout),
-verification of the theory citations in §1–§2, and NEF-lineage or other
-biologically inspired gradient-free routes to depth that this memo may be
-overlooking.  Record the verdict per claim here when it lands.
+A bounded web search by a delegated research agent (one pass plus one
+follow-up).  "Not found" means not found in that search, **not**
+established novelty; anything headed for a manuscript needs a deeper check.
+
+| Claim | Verdict | Closest prior art |
+|---|---|---|
+| A: gradient outer product as feature-learning mechanism, also between layers | known | RFM (arXiv 2212.13881, Science 2024), Deep RFM (arXiv 2402.13728), convolutional RFM (arXiv 2309.00570) |
+| A: sign-Gram `S^T S` as additive task-free statistic; finite random-feature / ridge form; streaming form | not found | — |
+| A: depth improves test accuracy | no fully-connected evidence | convolutional RFM Fig. 6B, dataset-dependent |
+| B: cascade on input plus cross-fitted predictions | known for forests | deep forest (arXiv 1702.08835); deep stacking networks (no cross-fit); deep RVFL (arXiv 1907.00350) |
+| B: exact leave-one-out ridge prediction as the feed-forward signal | not found | — |
+| B: enriched represented variables (pairwise margins, sub-targets) | not found | — |
+| Unified A+B rule | not searched specifically | — |
+| C: pooled local fixed-feature hierarchy | known core | PCANet (arXiv 1404.3606), PixelHop (arXiv 1909.08190), Thiry et al. (arXiv 2101.07528) |
+| D1: fixed Legendre memory + analytic readout | memory known; combination not found | LMU (NeurIPS 2019), arXiv 2102.11417 |
+| D2: cross-fitted belief feedback | not found in this form | — |
+
+Reference points from that search (different protocols, not directly
+comparable): RFM beats the Laplace kernel on a 121-dataset tabular
+benchmark; a later variant reports 85.1 % vs 83.7 % average accuracy on 120
+UCI datasets (arXiv 2507.05644).  Gradient-free or local-learning CIFAR-10
+numbers: deep forest 61.8–69.0 %, HSIC bottleneck 59.4 %, forward-forward
+59 %, PixelHop+ 72.7 %, PCANet 78.7 %, whitened patches 86.7–88.5 %.
+
+Corrections this check forced on earlier drafts of this memo: the
+deep-equals-shallow theorem is narrower than "provably a no-op"; Thiry et
+al. report 86.7–88.5 %, not ~89 %, and do not isolate whitening; MacNeil &
+Eliasmith 2011 is not the PES-convergence reference; Deep RFM gives no
+depth-versus-accuracy evidence.
+
+Still unverified: the deep stacking network MNIST errors (1.78 % one
+module, 0.83 % ten modules with fine-tuning) could not be checked against
+a primary PDF; the venue of arXiv 2506.22429; exact per-dataset values in
+the RFM and convolutional RFM figures.
