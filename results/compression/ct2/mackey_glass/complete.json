@@ -1,0 +1,483 @@
+{
+  "choices": {
+    "best3200": "refresh-3200",
+    "best800": "refresh-800",
+    "ridge_grid_end_hits": {
+      "T200": 1e-08,
+      "ar": 1e-08,
+      "fixed-200": 1e-08
+    },
+    "selected": {
+      "T100": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "turnover",
+          "name": "T100",
+          "width": 100
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "T200": {
+        "alpha": 1e-08,
+        "arm": {
+          "method": "turnover",
+          "name": "T200",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "T400": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "turnover",
+          "name": "T400",
+          "width": 400
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "T800": {
+        "alpha": 1e-05,
+        "arm": {
+          "method": "turnover",
+          "name": "T800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "ar": {
+        "alpha": 1e-08,
+        "arm": {
+          "method": "ar",
+          "name": "ar",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 32
+      },
+      "fixed-1600": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-1600",
+          "width": 1600
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "fixed-200": {
+        "alpha": 1e-08,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-200",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "fixed-3200": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-3200",
+          "width": 3200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "fixed-400": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-400",
+          "width": 400
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "fixed-800": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "recenter-800": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "recenter",
+          "name": "recenter-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "refresh-3200": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "refresh",
+          "name": "refresh-3200",
+          "width": 3200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      },
+      "refresh-800": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "refresh",
+          "name": "refresh-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 20
+      }
+    },
+    "window": 20
+  },
+  "evaluation_keys": {
+    "T100": [
+      "evaluate/300/T100:20:1e-07",
+      "evaluate/301/T100:20:1e-07",
+      "evaluate/302/T100:20:1e-07",
+      "evaluate/303/T100:20:1e-07",
+      "evaluate/304/T100:20:1e-07",
+      "evaluate/305/T100:20:1e-07",
+      "evaluate/306/T100:20:1e-07",
+      "evaluate/307/T100:20:1e-07",
+      "evaluate/308/T100:20:1e-07",
+      "evaluate/309/T100:20:1e-07"
+    ],
+    "T200": [
+      "evaluate/300/T200:20:1e-08",
+      "evaluate/301/T200:20:1e-08",
+      "evaluate/302/T200:20:1e-08",
+      "evaluate/303/T200:20:1e-08",
+      "evaluate/304/T200:20:1e-08",
+      "evaluate/305/T200:20:1e-08",
+      "evaluate/306/T200:20:1e-08",
+      "evaluate/307/T200:20:1e-08",
+      "evaluate/308/T200:20:1e-08",
+      "evaluate/309/T200:20:1e-08"
+    ],
+    "T200-ewma": [
+      "evaluate/300/T200-ewma:20:1e-08",
+      "evaluate/301/T200-ewma:20:1e-08",
+      "evaluate/302/T200-ewma:20:1e-08",
+      "evaluate/303/T200-ewma:20:1e-08",
+      "evaluate/304/T200-ewma:20:1e-08",
+      "evaluate/305/T200-ewma:20:1e-08",
+      "evaluate/306/T200-ewma:20:1e-08",
+      "evaluate/307/T200-ewma:20:1e-08",
+      "evaluate/308/T200-ewma:20:1e-08",
+      "evaluate/309/T200-ewma:20:1e-08"
+    ],
+    "T200-freeze": [
+      "evaluate/300/T200-freeze:20:1e-08",
+      "evaluate/301/T200-freeze:20:1e-08",
+      "evaluate/302/T200-freeze:20:1e-08",
+      "evaluate/303/T200-freeze:20:1e-08",
+      "evaluate/304/T200-freeze:20:1e-08",
+      "evaluate/305/T200-freeze:20:1e-08",
+      "evaluate/306/T200-freeze:20:1e-08",
+      "evaluate/307/T200-freeze:20:1e-08",
+      "evaluate/308/T200-freeze:20:1e-08",
+      "evaluate/309/T200-freeze:20:1e-08"
+    ],
+    "T200-rand": [
+      "evaluate/300/T200-rand:20:1e-08",
+      "evaluate/301/T200-rand:20:1e-08",
+      "evaluate/302/T200-rand:20:1e-08",
+      "evaluate/303/T200-rand:20:1e-08",
+      "evaluate/304/T200-rand:20:1e-08",
+      "evaluate/305/T200-rand:20:1e-08",
+      "evaluate/306/T200-rand:20:1e-08",
+      "evaluate/307/T200-rand:20:1e-08",
+      "evaluate/308/T200-rand:20:1e-08",
+      "evaluate/309/T200-rand:20:1e-08"
+    ],
+    "T200-w10k": [
+      "evaluate/300/T200-w10k:20:1e-08",
+      "evaluate/301/T200-w10k:20:1e-08",
+      "evaluate/302/T200-w10k:20:1e-08",
+      "evaluate/303/T200-w10k:20:1e-08",
+      "evaluate/304/T200-w10k:20:1e-08",
+      "evaluate/305/T200-w10k:20:1e-08",
+      "evaluate/306/T200-w10k:20:1e-08",
+      "evaluate/307/T200-w10k:20:1e-08",
+      "evaluate/308/T200-w10k:20:1e-08",
+      "evaluate/309/T200-w10k:20:1e-08"
+    ],
+    "T400": [
+      "evaluate/300/T400:20:1e-06",
+      "evaluate/301/T400:20:1e-06",
+      "evaluate/302/T400:20:1e-06",
+      "evaluate/303/T400:20:1e-06",
+      "evaluate/304/T400:20:1e-06",
+      "evaluate/305/T400:20:1e-06",
+      "evaluate/306/T400:20:1e-06",
+      "evaluate/307/T400:20:1e-06",
+      "evaluate/308/T400:20:1e-06",
+      "evaluate/309/T400:20:1e-06"
+    ],
+    "T800": [
+      "evaluate/300/T800:20:1e-05",
+      "evaluate/301/T800:20:1e-05",
+      "evaluate/302/T800:20:1e-05",
+      "evaluate/303/T800:20:1e-05",
+      "evaluate/304/T800:20:1e-05",
+      "evaluate/305/T800:20:1e-05",
+      "evaluate/306/T800:20:1e-05",
+      "evaluate/307/T800:20:1e-05",
+      "evaluate/308/T800:20:1e-05",
+      "evaluate/309/T800:20:1e-05"
+    ],
+    "ar": [
+      "evaluate/300/ar:32:1e-08",
+      "evaluate/301/ar:32:1e-08",
+      "evaluate/302/ar:32:1e-08",
+      "evaluate/303/ar:32:1e-08",
+      "evaluate/304/ar:32:1e-08",
+      "evaluate/305/ar:32:1e-08",
+      "evaluate/306/ar:32:1e-08",
+      "evaluate/307/ar:32:1e-08",
+      "evaluate/308/ar:32:1e-08",
+      "evaluate/309/ar:32:1e-08"
+    ],
+    "fixed-1600": [
+      "evaluate/300/fixed-1600:20:1e-07",
+      "evaluate/301/fixed-1600:20:1e-07",
+      "evaluate/302/fixed-1600:20:1e-07",
+      "evaluate/303/fixed-1600:20:1e-07",
+      "evaluate/304/fixed-1600:20:1e-07",
+      "evaluate/305/fixed-1600:20:1e-07",
+      "evaluate/306/fixed-1600:20:1e-07",
+      "evaluate/307/fixed-1600:20:1e-07",
+      "evaluate/308/fixed-1600:20:1e-07",
+      "evaluate/309/fixed-1600:20:1e-07"
+    ],
+    "fixed-200": [
+      "evaluate/300/fixed-200:20:1e-08",
+      "evaluate/301/fixed-200:20:1e-08",
+      "evaluate/302/fixed-200:20:1e-08",
+      "evaluate/303/fixed-200:20:1e-08",
+      "evaluate/304/fixed-200:20:1e-08",
+      "evaluate/305/fixed-200:20:1e-08",
+      "evaluate/306/fixed-200:20:1e-08",
+      "evaluate/307/fixed-200:20:1e-08",
+      "evaluate/308/fixed-200:20:1e-08",
+      "evaluate/309/fixed-200:20:1e-08"
+    ],
+    "fixed-400": [
+      "evaluate/300/fixed-400:20:1e-07",
+      "evaluate/301/fixed-400:20:1e-07",
+      "evaluate/302/fixed-400:20:1e-07",
+      "evaluate/303/fixed-400:20:1e-07",
+      "evaluate/304/fixed-400:20:1e-07",
+      "evaluate/305/fixed-400:20:1e-07",
+      "evaluate/306/fixed-400:20:1e-07",
+      "evaluate/307/fixed-400:20:1e-07",
+      "evaluate/308/fixed-400:20:1e-07",
+      "evaluate/309/fixed-400:20:1e-07"
+    ],
+    "fixed-800": [
+      "evaluate/300/fixed-800:20:1e-07",
+      "evaluate/301/fixed-800:20:1e-07",
+      "evaluate/302/fixed-800:20:1e-07",
+      "evaluate/303/fixed-800:20:1e-07",
+      "evaluate/304/fixed-800:20:1e-07",
+      "evaluate/305/fixed-800:20:1e-07",
+      "evaluate/306/fixed-800:20:1e-07",
+      "evaluate/307/fixed-800:20:1e-07",
+      "evaluate/308/fixed-800:20:1e-07",
+      "evaluate/309/fixed-800:20:1e-07"
+    ],
+    "order0": [
+      "evaluate/300/order0",
+      "evaluate/301/order0",
+      "evaluate/302/order0",
+      "evaluate/303/order0",
+      "evaluate/304/order0",
+      "evaluate/305/order0",
+      "evaluate/306/order0",
+      "evaluate/307/order0",
+      "evaluate/308/order0",
+      "evaluate/309/order0"
+    ],
+    "recenter-800": [
+      "evaluate/300/recenter-800:20:1e-07",
+      "evaluate/301/recenter-800:20:1e-07",
+      "evaluate/302/recenter-800:20:1e-07",
+      "evaluate/303/recenter-800:20:1e-07",
+      "evaluate/304/recenter-800:20:1e-07",
+      "evaluate/305/recenter-800:20:1e-07",
+      "evaluate/306/recenter-800:20:1e-07",
+      "evaluate/307/recenter-800:20:1e-07",
+      "evaluate/308/recenter-800:20:1e-07",
+      "evaluate/309/recenter-800:20:1e-07"
+    ],
+    "refresh-3200": [
+      "evaluate/300/refresh-3200:20:1e-06",
+      "evaluate/301/refresh-3200:20:1e-06",
+      "evaluate/302/refresh-3200:20:1e-06",
+      "evaluate/303/refresh-3200:20:1e-06",
+      "evaluate/304/refresh-3200:20:1e-06",
+      "evaluate/305/refresh-3200:20:1e-06",
+      "evaluate/306/refresh-3200:20:1e-06",
+      "evaluate/307/refresh-3200:20:1e-06",
+      "evaluate/308/refresh-3200:20:1e-06",
+      "evaluate/309/refresh-3200:20:1e-06"
+    ],
+    "refresh-800": [
+      "evaluate/300/refresh-800:20:1e-07",
+      "evaluate/301/refresh-800:20:1e-07",
+      "evaluate/302/refresh-800:20:1e-07",
+      "evaluate/303/refresh-800:20:1e-07",
+      "evaluate/304/refresh-800:20:1e-07",
+      "evaluate/305/refresh-800:20:1e-07",
+      "evaluate/306/refresh-800:20:1e-07",
+      "evaluate/307/refresh-800:20:1e-07",
+      "evaluate/308/refresh-800:20:1e-07",
+      "evaluate/309/refresh-800:20:1e-07"
+    ],
+    "refresh-800-ewma": [
+      "evaluate/300/refresh-800-ewma:20:1e-07",
+      "evaluate/301/refresh-800-ewma:20:1e-07",
+      "evaluate/302/refresh-800-ewma:20:1e-07",
+      "evaluate/303/refresh-800-ewma:20:1e-07",
+      "evaluate/304/refresh-800-ewma:20:1e-07",
+      "evaluate/305/refresh-800-ewma:20:1e-07",
+      "evaluate/306/refresh-800-ewma:20:1e-07",
+      "evaluate/307/refresh-800-ewma:20:1e-07",
+      "evaluate/308/refresh-800-ewma:20:1e-07",
+      "evaluate/309/refresh-800-ewma:20:1e-07"
+    ]
+  },
+  "external_keys": [],
+  "manifest": {
+    "affinity": [
+      6,
+      8,
+      10
+    ],
+    "calibration": {
+      "100": {
+        "raw_sha256": "6e6641f046e5aa7c1c1c71c2873e608433a03959c020d4d719f32d0d080a0765",
+        "saturated": 0,
+        "symbols_sha256": "4de9883a9b932faef732d2d4541d0536d81ed9d75be510d29d1cab27ebb822cf"
+      },
+      "101": {
+        "raw_sha256": "6782ed5e41f5e08ef846f455d651f96bdfb34114400a8abba099f1ed89d9f170",
+        "saturated": 0,
+        "symbols_sha256": "50355dd6b826fb80a90c45a53aa5e22d97d79dec265c58d92e9700885e0e037e"
+      },
+      "102": {
+        "raw_sha256": "29cc2655f9d5916582d5a788f07ed6044b86b5127a788cfd632b8e44e2d2c11a",
+        "saturated": 0,
+        "symbols_sha256": "0e141de023c3fc6ca4b73db01227a2c1a29865568c23541ac12cd3d6062b34d8"
+      }
+    },
+    "code_identity": "bb1e4864cca1b60fa375bf87328cf1b266093d17",
+    "cpu_model": "AMD Ryzen 5 PRO 5650U with Radeon Graphics",
+    "evaluation": {
+      "300": {
+        "raw_sha256": "b01705cdb7fc3c5ea6b28b10138195fce6e97f29523c0a18294a1dbee5fb3189",
+        "saturated": 0,
+        "symbols_sha256": "6c0e993c1e52fe28ca0381aa0cd44c6ce466bb85ca80d982502d42ca70e32ec0"
+      },
+      "301": {
+        "raw_sha256": "5fe17ddef54923ce1214ad3fb83e30f990b9eb5b60aa3ae59214ef5428adf97e",
+        "saturated": 0,
+        "symbols_sha256": "d05ca715307daef6d5f5b947de0cb617823b070975456d445ecf779f1d5c3f7b"
+      },
+      "302": {
+        "raw_sha256": "7aaccaf11c726ad1f92c48d59f2b724aa5d7768ac4bc8491901773ea1557c735",
+        "saturated": 0,
+        "symbols_sha256": "87b79059b29a9ed3fcb765a17836fd8a9d0ffb56bb207baa062edeb2ba498d59"
+      },
+      "303": {
+        "raw_sha256": "656b75ccb449c82477c8c3b024ca63e525cf88d7d6224164fec664bfcce47bf2",
+        "saturated": 0,
+        "symbols_sha256": "f4f7cca6c5b0756a7552cbc8ddad066febdbd94ffd48652b912b07b9f9b5b373"
+      },
+      "304": {
+        "raw_sha256": "8a65e513c72ee7368bfcfeef4b0bc02cc6b6a0e1d45146e6a4e39409843bd6fb",
+        "saturated": 0,
+        "symbols_sha256": "edf729de0485a2e8e83a5bb7dc36748f3acfd35835e90b76fc3b77b4433548a4"
+      },
+      "305": {
+        "raw_sha256": "0c1c272c39d2975a5aa0f6af5f61b8201d6992267143d0afd716e7a758056144",
+        "saturated": 0,
+        "symbols_sha256": "dddcb99a7f0177e4bf17486979ef5ae27e7c45080f2eb8bec24e44d5a0407757"
+      },
+      "306": {
+        "raw_sha256": "dad56ec4108ebdffe5e37d85fa82b1f3382f967799d27311efbd7a3371140af7",
+        "saturated": 0,
+        "symbols_sha256": "9c227ef21ed5c368063b991ca9f782a463902e98b41bcc762a5a19750ca5b720"
+      },
+      "307": {
+        "raw_sha256": "598c8d99692810f9de58dd8b1efe9b7e9200f3bfa94817c2192e42ecec0a8dc5",
+        "saturated": 0,
+        "symbols_sha256": "01402444f52ca8284ff53be8eec3a62d244a1336543f1120f2a0c66a97f84139"
+      },
+      "308": {
+        "raw_sha256": "074c55572913f8970ec9cdf2e362ea21fe63e5b931f780bf53747b6a3289d806",
+        "saturated": 0,
+        "symbols_sha256": "0e04a315d0384cfea8e5e755f0e3fb16e4524ee5a200610257a6b9faabde7537"
+      },
+      "309": {
+        "raw_sha256": "211180cf29e96b61222b38f7aa80643eb4eb0363a50412ab3ce7d6d8e4c82f12",
+        "saturated": 0,
+        "symbols_sha256": "b5361dc0f9b0911c2856f178c752eaca55f0b2897f47fb5a05c7b88f9cc0a2bf"
+      }
+    },
+    "external_coders": {},
+    "family": "mackey_glass",
+    "grid": {
+      "hi": 1.4231528087655405,
+      "lo": 0.304676499885282,
+      "n_bits": 12
+    },
+    "grid_archive_sha256": "30d035b75f1c69e7c99d0365cfc885bfddaa0ac71148f576cd21762f66d5f9e3",
+    "initial_variance": 0.0516831191200568,
+    "platform": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+    "skipped_records": [],
+    "threads": 3,
+    "torch": "2.10.0+cu128",
+    "torch_parallel": "ATen/Parallel:\n\tat::get_num_threads() : 3\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 3\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 3\nIntel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\nstd::thread::hardware_concurrency() : 12\nEnvironment variables:\n\tOMP_NUM_THREADS : 3\n\tMKL_NUM_THREADS : 3\nATen parallel backend: OpenMP\n"
+  },
+  "row_count": 504,
+  "rows_sha256": "771eb50c37d799c136b1fb7a4397dd9e6927a8cbca553d21328ce4bdaa33549b"
+}

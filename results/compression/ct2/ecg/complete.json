@@ -1,0 +1,564 @@
+{
+  "choices": {
+    "best3200": "fixed-3200",
+    "best800": "refresh-800",
+    "ridge_grid_end_hits": {
+      "T800": 0.001,
+      "fixed-3200": 0.001,
+      "refresh-3200": 0.001
+    },
+    "selected": {
+      "T100": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "turnover",
+          "name": "T100",
+          "width": 100
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "T200": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "turnover",
+          "name": "T200",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "T400": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "turnover",
+          "name": "T400",
+          "width": 400
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "T800": {
+        "alpha": 0.001,
+        "arm": {
+          "method": "turnover",
+          "name": "T800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "ar": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "ar",
+          "name": "ar",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "fixed-1600": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-1600",
+          "width": 1600
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "fixed-200": {
+        "alpha": 1e-05,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-200",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "fixed-3200": {
+        "alpha": 0.001,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-3200",
+          "width": 3200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "fixed-400": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-400",
+          "width": 400
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "fixed-800": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "recenter-800": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "recenter",
+          "name": "recenter-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "refresh-3200": {
+        "alpha": 0.001,
+        "arm": {
+          "method": "refresh",
+          "name": "refresh-3200",
+          "width": 3200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      },
+      "refresh-800": {
+        "alpha": 0.0001,
+        "arm": {
+          "method": "refresh",
+          "name": "refresh-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 8
+      }
+    },
+    "window": 8
+  },
+  "evaluation_keys": {
+    "T100": [
+      "evaluate/101/T100:8:0.0001",
+      "evaluate/209/T100:8:0.0001",
+      "evaluate/230/T100:8:0.0001",
+      "evaluate/102/T100:8:0.0001",
+      "evaluate/231/T100:8:0.0001",
+      "evaluate/207/T100:8:0.0001",
+      "evaluate/212/T100:8:0.0001",
+      "evaluate/222/T100:8:0.0001",
+      "evaluate/114/T100:8:0.0001",
+      "evaluate/107/T100:8:0.0001"
+    ],
+    "T200": [
+      "evaluate/101/T200:8:0.0001",
+      "evaluate/209/T200:8:0.0001",
+      "evaluate/230/T200:8:0.0001",
+      "evaluate/102/T200:8:0.0001",
+      "evaluate/231/T200:8:0.0001",
+      "evaluate/207/T200:8:0.0001",
+      "evaluate/212/T200:8:0.0001",
+      "evaluate/222/T200:8:0.0001",
+      "evaluate/114/T200:8:0.0001",
+      "evaluate/107/T200:8:0.0001"
+    ],
+    "T200-ewma": [
+      "evaluate/101/T200-ewma:8:0.0001",
+      "evaluate/209/T200-ewma:8:0.0001",
+      "evaluate/230/T200-ewma:8:0.0001",
+      "evaluate/102/T200-ewma:8:0.0001",
+      "evaluate/231/T200-ewma:8:0.0001",
+      "evaluate/207/T200-ewma:8:0.0001",
+      "evaluate/212/T200-ewma:8:0.0001",
+      "evaluate/222/T200-ewma:8:0.0001",
+      "evaluate/114/T200-ewma:8:0.0001",
+      "evaluate/107/T200-ewma:8:0.0001"
+    ],
+    "T200-freeze": [
+      "evaluate/101/T200-freeze:8:0.0001",
+      "evaluate/209/T200-freeze:8:0.0001",
+      "evaluate/230/T200-freeze:8:0.0001",
+      "evaluate/102/T200-freeze:8:0.0001",
+      "evaluate/231/T200-freeze:8:0.0001",
+      "evaluate/207/T200-freeze:8:0.0001",
+      "evaluate/212/T200-freeze:8:0.0001",
+      "evaluate/222/T200-freeze:8:0.0001",
+      "evaluate/114/T200-freeze:8:0.0001",
+      "evaluate/107/T200-freeze:8:0.0001"
+    ],
+    "T200-rand": [
+      "evaluate/101/T200-rand:8:0.0001",
+      "evaluate/209/T200-rand:8:0.0001",
+      "evaluate/230/T200-rand:8:0.0001",
+      "evaluate/102/T200-rand:8:0.0001",
+      "evaluate/231/T200-rand:8:0.0001",
+      "evaluate/207/T200-rand:8:0.0001",
+      "evaluate/212/T200-rand:8:0.0001",
+      "evaluate/222/T200-rand:8:0.0001",
+      "evaluate/114/T200-rand:8:0.0001",
+      "evaluate/107/T200-rand:8:0.0001"
+    ],
+    "T200-w10k": [
+      "evaluate/101/T200-w10k:8:0.0001",
+      "evaluate/209/T200-w10k:8:0.0001",
+      "evaluate/230/T200-w10k:8:0.0001",
+      "evaluate/102/T200-w10k:8:0.0001",
+      "evaluate/231/T200-w10k:8:0.0001",
+      "evaluate/207/T200-w10k:8:0.0001",
+      "evaluate/212/T200-w10k:8:0.0001",
+      "evaluate/222/T200-w10k:8:0.0001",
+      "evaluate/114/T200-w10k:8:0.0001",
+      "evaluate/107/T200-w10k:8:0.0001"
+    ],
+    "T400": [
+      "evaluate/101/T400:8:0.0001",
+      "evaluate/209/T400:8:0.0001",
+      "evaluate/230/T400:8:0.0001",
+      "evaluate/102/T400:8:0.0001",
+      "evaluate/231/T400:8:0.0001",
+      "evaluate/207/T400:8:0.0001",
+      "evaluate/212/T400:8:0.0001",
+      "evaluate/222/T400:8:0.0001",
+      "evaluate/114/T400:8:0.0001",
+      "evaluate/107/T400:8:0.0001"
+    ],
+    "T800": [
+      "evaluate/101/T800:8:0.001",
+      "evaluate/209/T800:8:0.001",
+      "evaluate/230/T800:8:0.001",
+      "evaluate/102/T800:8:0.001",
+      "evaluate/231/T800:8:0.001",
+      "evaluate/207/T800:8:0.001",
+      "evaluate/212/T800:8:0.001",
+      "evaluate/222/T800:8:0.001",
+      "evaluate/114/T800:8:0.001",
+      "evaluate/107/T800:8:0.001"
+    ],
+    "ar": [
+      "evaluate/101/ar:8:0.0001",
+      "evaluate/209/ar:8:0.0001",
+      "evaluate/230/ar:8:0.0001",
+      "evaluate/102/ar:8:0.0001",
+      "evaluate/231/ar:8:0.0001",
+      "evaluate/207/ar:8:0.0001",
+      "evaluate/212/ar:8:0.0001",
+      "evaluate/222/ar:8:0.0001",
+      "evaluate/114/ar:8:0.0001",
+      "evaluate/107/ar:8:0.0001"
+    ],
+    "fixed-1600": [
+      "evaluate/101/fixed-1600:8:0.0001",
+      "evaluate/209/fixed-1600:8:0.0001",
+      "evaluate/230/fixed-1600:8:0.0001",
+      "evaluate/102/fixed-1600:8:0.0001",
+      "evaluate/231/fixed-1600:8:0.0001",
+      "evaluate/207/fixed-1600:8:0.0001",
+      "evaluate/212/fixed-1600:8:0.0001",
+      "evaluate/222/fixed-1600:8:0.0001",
+      "evaluate/114/fixed-1600:8:0.0001",
+      "evaluate/107/fixed-1600:8:0.0001"
+    ],
+    "fixed-200": [
+      "evaluate/101/fixed-200:8:1e-05",
+      "evaluate/209/fixed-200:8:1e-05",
+      "evaluate/230/fixed-200:8:1e-05",
+      "evaluate/102/fixed-200:8:1e-05",
+      "evaluate/231/fixed-200:8:1e-05",
+      "evaluate/207/fixed-200:8:1e-05",
+      "evaluate/212/fixed-200:8:1e-05",
+      "evaluate/222/fixed-200:8:1e-05",
+      "evaluate/114/fixed-200:8:1e-05",
+      "evaluate/107/fixed-200:8:1e-05"
+    ],
+    "fixed-3200": [
+      "evaluate/101/fixed-3200:8:0.001",
+      "evaluate/209/fixed-3200:8:0.001",
+      "evaluate/230/fixed-3200:8:0.001",
+      "evaluate/102/fixed-3200:8:0.001",
+      "evaluate/231/fixed-3200:8:0.001",
+      "evaluate/207/fixed-3200:8:0.001",
+      "evaluate/212/fixed-3200:8:0.001",
+      "evaluate/222/fixed-3200:8:0.001",
+      "evaluate/114/fixed-3200:8:0.001",
+      "evaluate/107/fixed-3200:8:0.001"
+    ],
+    "fixed-400": [
+      "evaluate/101/fixed-400:8:0.0001",
+      "evaluate/209/fixed-400:8:0.0001",
+      "evaluate/230/fixed-400:8:0.0001",
+      "evaluate/102/fixed-400:8:0.0001",
+      "evaluate/231/fixed-400:8:0.0001",
+      "evaluate/207/fixed-400:8:0.0001",
+      "evaluate/212/fixed-400:8:0.0001",
+      "evaluate/222/fixed-400:8:0.0001",
+      "evaluate/114/fixed-400:8:0.0001",
+      "evaluate/107/fixed-400:8:0.0001"
+    ],
+    "fixed-800": [
+      "evaluate/101/fixed-800:8:0.0001",
+      "evaluate/209/fixed-800:8:0.0001",
+      "evaluate/230/fixed-800:8:0.0001",
+      "evaluate/102/fixed-800:8:0.0001",
+      "evaluate/231/fixed-800:8:0.0001",
+      "evaluate/207/fixed-800:8:0.0001",
+      "evaluate/212/fixed-800:8:0.0001",
+      "evaluate/222/fixed-800:8:0.0001",
+      "evaluate/114/fixed-800:8:0.0001",
+      "evaluate/107/fixed-800:8:0.0001"
+    ],
+    "order0": [
+      "evaluate/101/order0",
+      "evaluate/209/order0",
+      "evaluate/230/order0",
+      "evaluate/102/order0",
+      "evaluate/231/order0",
+      "evaluate/207/order0",
+      "evaluate/212/order0",
+      "evaluate/222/order0",
+      "evaluate/114/order0",
+      "evaluate/107/order0"
+    ],
+    "recenter-800": [
+      "evaluate/101/recenter-800:8:0.0001",
+      "evaluate/209/recenter-800:8:0.0001",
+      "evaluate/230/recenter-800:8:0.0001",
+      "evaluate/102/recenter-800:8:0.0001",
+      "evaluate/231/recenter-800:8:0.0001",
+      "evaluate/207/recenter-800:8:0.0001",
+      "evaluate/212/recenter-800:8:0.0001",
+      "evaluate/222/recenter-800:8:0.0001",
+      "evaluate/114/recenter-800:8:0.0001",
+      "evaluate/107/recenter-800:8:0.0001"
+    ],
+    "refresh-800": [
+      "evaluate/101/refresh-800:8:0.0001",
+      "evaluate/209/refresh-800:8:0.0001",
+      "evaluate/230/refresh-800:8:0.0001",
+      "evaluate/102/refresh-800:8:0.0001",
+      "evaluate/231/refresh-800:8:0.0001",
+      "evaluate/207/refresh-800:8:0.0001",
+      "evaluate/212/refresh-800:8:0.0001",
+      "evaluate/222/refresh-800:8:0.0001",
+      "evaluate/114/refresh-800:8:0.0001",
+      "evaluate/107/refresh-800:8:0.0001"
+    ],
+    "refresh-800-ewma": [
+      "evaluate/101/refresh-800-ewma:8:0.0001",
+      "evaluate/209/refresh-800-ewma:8:0.0001",
+      "evaluate/230/refresh-800-ewma:8:0.0001",
+      "evaluate/102/refresh-800-ewma:8:0.0001",
+      "evaluate/231/refresh-800-ewma:8:0.0001",
+      "evaluate/207/refresh-800-ewma:8:0.0001",
+      "evaluate/212/refresh-800-ewma:8:0.0001",
+      "evaluate/222/refresh-800-ewma:8:0.0001",
+      "evaluate/114/refresh-800-ewma:8:0.0001",
+      "evaluate/107/refresh-800-ewma:8:0.0001"
+    ]
+  },
+  "external_keys": [
+    "external/101",
+    "external/102",
+    "external/107",
+    "external/114",
+    "external/207",
+    "external/209",
+    "external/212",
+    "external/222",
+    "external/230",
+    "external/231"
+  ],
+  "manifest": {
+    "affinity": [
+      0,
+      2,
+      4
+    ],
+    "calibration": {
+      "100": {
+        "header_sha256": "60ebc904c7bf3e04d142638d3fd5c903e8dc9f10f1ea3264e07926aa089ee75e",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "b2ea3c250e56e48f4b7b90697832b8ecd1afa1e0bb31f2dcfea4ed6e1075a639",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "72bf97b0438379e42aa8521884176e9cd47b2fa32489612b4f16a2fbdc3cfa46"
+      },
+      "112": {
+        "header_sha256": "a78dc4b0907b3db806395cff76b3a2e9a70e889b9dc3702c7de55aa8b41abd7d",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "3c7af9758687314255b5d946a58d9509d53ecf2a300230684fa8ecf00b774bdb",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "523445426bba027c37e58e525c1cd28d53b6b4ffe157124994664b5435730790"
+      },
+      "208": {
+        "header_sha256": "5a27efda1bea972440a0b5f40a1c322898693e9602d5ce4722fe750b7dea46e9",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "22873623623c44ee413a5b60cacb15d4af2723734836fb3ae45d9ff96bdb36e7",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "1ed5263f13a83b33077e084579b8a32603ab3f5ec9e48982066ababb7d0acffc"
+      }
+    },
+    "code_identity": "bb1e4864cca1b60fa375bf87328cf1b266093d17",
+    "cpu_model": "AMD Ryzen 5 PRO 5650U with Radeon Graphics",
+    "evaluation": {
+      "101": {
+        "header_sha256": "d5f02fbe8673fa05465442191b98ca0d28a1670e7ef0e83fb9ef8723113a311c",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "698d1ea6f472d23ca50317c72c96cda2698badd8578220ed0380cdf241e39006",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "3ce126905bba5ec01e43c1413d517c1ac20fa50c44ebc5d5edd0a7040966836a"
+      },
+      "102": {
+        "header_sha256": "a22f09934ee1cfe339d1502f68eb3f0175815f47273b81ea55f75aeb5584cb0d",
+        "lead": "V5",
+        "paced": true,
+        "raw_sha256": "2b56039f9ece83b53511e0fc24e95f23b90712c8017fe4d915e040e78713c38e",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "c9d55b045815db3588599f94faeb87e739a22d43677a3f405bbd95a033a99b3f"
+      },
+      "107": {
+        "header_sha256": "7c9c70b4ccfd3e503b6d4d20eeb508aa89cfd3a5d2b530bc873aba6a2a503dd4",
+        "lead": "MLII",
+        "paced": true,
+        "raw_sha256": "ea2254006bb0503926bfb7f6ca3ccf0b3e1ae6bfa8f5eb702bab5d8e960af728",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "8007c2eb502ba862fb9cac54fdc15f4b6777059313aa3bf20d7baf66a5463479"
+      },
+      "114": {
+        "header_sha256": "830ba89cebf60945db0c78332e3cc6c64acbe218f6f16594660d4f17423ee889",
+        "lead": "V5",
+        "paced": false,
+        "raw_sha256": "2ae83463edcfec256b79ce93716dcb40f289bacbe9e5e7a66cd00d0a31099d4b",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "f27a223a5bfba5ccc5412c518622a54d36a294302c8bd24bd159986de112bfff"
+      },
+      "207": {
+        "header_sha256": "7645d488d4c304760aae0a709193ffa13692c317b551bcbdcbb37011032178d8",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "139f99250366fbf347cba4d8ea1fbe788f98cb1b93b70f50ccba70122d908605",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "079ed0ad3d2ec9c548af5358e636cf37e7a858322b4dfeeb58a6eec8f7567624"
+      },
+      "209": {
+        "header_sha256": "9ac1abedc17f898bf6a1db9c64c38ccf4f065ebc3989ee7740f4c0796655e590",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "e2516dd126ea85529d9a0e8442fef5d880a492d41f0692a76e648c8437f15c5f",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "28de804bf656a5f89d05bc643d6a9ea504ee1f68be709d3679317707cec58c42"
+      },
+      "212": {
+        "header_sha256": "f67d7c99a8ba055941e8aa98fd1f31dfd7dd1d957c85f40b488237eecba61aad",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "6b63d3e20c40073be852e8121196d5de2ede502168fcb6c10ca5af841418cc5c",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "69cb988eba2f467658d1cb80f78b8ca1e9b46f136d36c9369669e82a029b29a2"
+      },
+      "222": {
+        "header_sha256": "a395bf5e58492e6724616532aae1cca7c50626fd66fe61f843a92adadc27293d",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "0510bf39ed2925a83debd249492bdfe77c575148376aaabeba4c7b7a2451ac5d",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "ba8d349be861450d81cf5297550c23391039cbe8133df0657a0b38faac4d35ac"
+      },
+      "230": {
+        "header_sha256": "5738bb479316dcc324b27807bbbffd8878da6156707c6cfbc08dcd0fa4771671",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "fba09ea54d9caa342c54c46e0df247335345b02444f7d15162906adfef55d057",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "6dfe65e9caccf6d5b7f81ebf178204ac10b3cabea02a2e770b82336e3d45dca2"
+      },
+      "231": {
+        "header_sha256": "733195a792e806a897531475eabcdec71e96f7b6cd7bcf57f9f1b2538cb13503",
+        "lead": "MLII",
+        "paced": false,
+        "raw_sha256": "7d4f56d6c4b1d50322154381c1d8761457c2f2696973e915a3c19d8a5b789595",
+        "sample_rate": 360,
+        "saturated": 0,
+        "symbols_sha256": "b9c7faf3cb2e5cc9eb458cd0087ade9a7f9546baad5abb027b9e2cb3e5960ee2"
+      }
+    },
+    "external_coders": {
+      "bzip2": {
+        "status": "available",
+        "version": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019."
+      },
+      "flac": {
+        "status": "available",
+        "version": "flac 1.5.0"
+      },
+      "wavpack": {
+        "decoder_version": "wvunpack 5.8.1",
+        "status": "available",
+        "version": "wavpack 5.8.1"
+      },
+      "xz": {
+        "status": "available",
+        "version": "xz (XZ Utils) 5.8.1"
+      }
+    },
+    "family": "ecg",
+    "grid": {
+      "hi": 20.46,
+      "lo": -20.48,
+      "n_bits": 11
+    },
+    "grid_archive_sha256": null,
+    "initial_variance": 1.0,
+    "platform": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+    "skipped_records": [],
+    "threads": 3,
+    "torch": "2.10.0+cu128",
+    "torch_parallel": "ATen/Parallel:\n\tat::get_num_threads() : 3\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 3\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 3\nIntel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\nstd::thread::hardware_concurrency() : 12\nEnvironment variables:\n\tOMP_NUM_THREADS : 3\n\tMKL_NUM_THREADS : 3\nATen parallel backend: OpenMP\n"
+  },
+  "row_count": 514,
+  "rows_sha256": "c32d43220ce7973454dcdbf3733b0951569d7475fcc8a1bea29e0dba3aa224cf"
+}

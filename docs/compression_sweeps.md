@@ -656,3 +656,156 @@ rule, and softened post hoc statements) are included above.
 - In the descriptive fixed ladder, `T200` uses the whole stream and
   `T200-freeze` uses the F suffix. Incomplete families have no reported
   tests and occupy three conservative $p=1$ slots in Holm.
+
+### Execution and registered outcomes (2026-12-06)
+
+Run from the pinned worktree `run/ct-2` at code identity
+`bb1e4864cca1b60fa375bf87328cf1b266093d17`: one journal per family, two
+three-thread workers on disjoint physical cores, about 15.5 h in total.
+2612 rows (ECG 514, Hénon 586, the others 504); no failed or replaced
+cell, no clipped observation in any stream, no skipped ECG record.  The
+pinned runner regenerates `summary.json` byte-for-byte from the journals
+(SHA-256 `8cd76321…bf9f8`).  Archive: `results/compression/ct2/`.
+
+**Calibration choices** (frozen before evaluation).
+
+| family | window | best-800 | best-3200 | ridge T200 / fixed-800 / T800 / best-3200 | grid-end selections |
+|---|---:|---|---|---|---|
+| Mackey–Glass | 20 | refresh | refresh | $10^{-8}$ / $10^{-7}$ / $10^{-5}$ / $10^{-6}$ | T200, fixed-200, ar (low end) |
+| Lorenz | 8 | refresh | refresh | $10^{-7}$ / $10^{-7}$ / $10^{-5}$ / $10^{-6}$ | T100, fixed-200, ar (low end) |
+| Rössler | 20 | refresh | refresh | $10^{-7}$ / $10^{-7}$ / $10^{-5}$ / $10^{-5}$ | T100, fixed-200, fixed-400 (low end) |
+| Hénon | 4 | refresh | fixed | $10^{-7}$ / $10^{-7}$ / $10^{-6}$ / $10^{-6}$ | fixed-400, ar2 (low end); ar (high end) |
+| ECG | 8 | refresh | fixed | $10^{-4}$ / $10^{-4}$ / $10^{-3}$ / $10^{-3}$ | T800, fixed-3200, refresh-3200 (high end) |
+
+**Primary contrasts** (ideal bits per symbol, negative favors turnover;
+ten pairs; Holm over all fifteen).
+
+| family | contrast | mean | paired sd | pairs won | Holm $p$ | verdict |
+|---|---|---:|---:|---:|---:|---|
+| Mackey–Glass | S | −0.558 | 0.254 | 10 | $3.0\times10^{-4}$ | supported |
+| Mackey–Glass | F | −0.506 | 0.258 | 10 | $4.8\times10^{-4}$ | supported |
+| Mackey–Glass | C | −0.060 | 0.029 | 10 | $4.2\times10^{-4}$ | supported |
+| Lorenz | S | −0.086 | 0.032 | 10 | $7.6\times10^{-5}$ | supported |
+| Lorenz | F | −0.051 | 0.037 | 9 | $4.4\times10^{-3}$ | supported |
+| Lorenz | C | +0.013 | 0.005 | 0 | 1 | non-pass |
+| Rössler | S | −0.198 | 0.043 | 10 | $8.6\times10^{-7}$ | supported |
+| Rössler | F | −0.171 | 0.045 | 10 | $4.6\times10^{-6}$ | supported |
+| Rössler | C | −0.059 | 0.007 | 10 | $3.5\times10^{-9}$ | supported |
+| Hénon | S | +0.018 | 0.012 | 1 | 1 | non-pass |
+| Hénon | F | +0.057 | 0.015 | 0 | 1 | non-pass |
+| Hénon | C | −0.020 | 0.003 | 10 | $8.6\times10^{-8}$ | supported |
+| ECG | S | −0.109 | 0.044 | 10 | $1.4\times10^{-4}$ | supported |
+| ECG | F | −0.057 | 0.051 | 9 | $1.3\times10^{-2}$ | supported |
+| ECG | C | −0.062 | 0.029 | 10 | $3.8\times10^{-4}$ | supported |
+
+Twelve of fifteen hypotheses are supported.  The three non-passes are
+real reversals, not underpowered ties: on Hénon the 200-unit turnover
+bank is slightly worse than the 800-unit random bank, and on Lorenz the
+800-unit turnover bank is slightly worse than the refreshed 3200-unit
+bank.  The two Hénon non-passes were the stated expectation; the Lorenz
+one was listed as close.
+
+**Mean codelength** (ideal bits per symbol, whole stream, ten streams).
+
+| arm | Mackey–Glass | Lorenz | Rössler | Hénon | ECG |
+|---|---:|---:|---:|---:|---:|
+| order0 | 11.658 | 11.558 | 11.734 | 11.624 | 7.594 |
+| ar | 4.677 | 5.089 | 4.379 | 11.595 | 4.010 |
+| ar2 | | | | 3.166 | |
+| fixed-200 | 4.433 | 3.711 | 3.666 | 4.439 | 3.900 |
+| fixed-400 | 3.529 | 2.939 | 2.826 | 3.455 | 3.711 |
+| fixed-800 | 2.818 | 2.579 | 2.388 | 3.045 | 3.625 |
+| refresh-800 | 2.844 | 2.547 | 2.411 | 3.037 | 3.614 |
+| recenter-800 | 2.779 | 2.561 | 2.396 | 3.037 | 3.627 |
+| fixed-1600 | 2.433 | 2.432 | 2.246 | 2.912 | 3.559 |
+| fixed-3200 / refresh-3200 | 2.262 (r) | 2.323 (r) | 2.225 (r) | 2.899 (f) | 3.557 (f) |
+| T200-rand | 4.776 | 3.726 | 3.713 | 4.523 | 3.907 |
+| T100 | 2.621 | 2.715 | 2.365 | 3.579 | 3.555 |
+| T200 | 2.285 | 2.461 | 2.213 | 3.055 | 3.505 |
+| T200-freeze | 2.349 | 2.495 | 2.241 | 3.096 | 3.552 |
+| T200-w10k | 2.320 | 2.503 | 2.244 | 3.092 | 3.533 |
+| T400 | 2.201 | 2.345 | 2.174 | 2.924 | 3.471 |
+| T800 | 2.202 | 2.337 | 2.166 | 2.879 | 3.496 |
+| T200-ewma | 2.311 | 2.506 | 2.248 | 3.156 | 3.576 |
+| refresh-800-ewma | 2.958 | 2.595 | 2.470 | 3.144 | 3.768 |
+
+**Secondary outcomes** (descriptive; no test).
+
+- *Selection, not replacement, carries the effect.*  `T200-rand`
+  equals or is slightly worse than `fixed-200` in every family.
+- *Position on the fixed ladder.*  `T200` crosses the fixed ladder at
+  754–822 units on Hénon and 1215–1518 on Lorenz (one stream beyond
+  1600); it is beyond the widest evaluated fixed bank on 9 of 10
+  Mackey–Glass streams (ladder to 1600), all Rössler streams (to 1600)
+  and all ECG records (to 3200).  `T200-freeze` on the F segment: 706–761
+  (Hénon), 894–1408 (Lorenz), beyond 1600 on 6 of 10 streams for
+  Mackey–Glass and Rössler, beyond 3200 on 5 of 10 ECG records.
+- *Against the unselected 800-unit arm.*  `refresh-800` was selected in
+  every family but was the worse 800-unit arm at evaluation on
+  Mackey–Glass and Rössler.  `T200` − `fixed-800` is −0.533, −0.118,
+  −0.175, +0.010, −0.120 (Mackey–Glass, Lorenz, Rössler, Hénon, ECG), so
+  the S verdicts do not depend on the comparator's identity.
+- *Wider turnover saturates.*  `T800` − `T400` is +0.001, −0.008,
+  −0.007, −0.045, +0.025.  `T400` − best-3200 is −0.061, +0.022,
+  −0.052, +0.026, −0.086: a 400-unit turnover bank is within 0.03 bits
+  of the 3200-unit comparator everywhere and better in three families.
+- *Stopping turnover.*  On the F segment `T200-freeze` − `T200` is
+  +0.080, +0.043, +0.036, +0.051, +0.059.  Turnover after 20000 targets
+  is worth 0.04–0.08 bits and about 49 s of the 53 s.
+- *Windowed replay.*  `T200-w10k` − `T200` is +0.034, +0.043, +0.032,
+  +0.037, +0.027 at 12 s instead of 53 s.
+- *Conditional variance.*  The second decoder column lowers the rate of
+  `T200` by 0.025–0.101 and of `refresh-800` by 0.049–0.154 bits.
+- *Learning curves.*  Per 5000-symbol segment the fixed banks are flat
+  after about 15000 symbols; `T200` still improves at the end of the
+  stream (Mackey–Glass: 2.39 at 5000–10000, 2.19 at 35000–40000, 2.12
+  at 95000–100000, where `refresh-3200` is at 2.13).
+- *Simple predictors.*  Linear `ar` is near the 200-unit random banks
+  on Mackey–Glass (4.68 against 4.43) and 0.7–7 bits behind them on the
+  other synthetic sources; on ECG it is 0.1 bits behind `fixed-200` and
+  0.5 behind `T200`.
+  On Hénon the quadratic `ar2` (3.166) is now worse than `fixed-800`
+  (3.045) and `T200` (3.055); CT-1 had it ahead of both.
+
+**ECG** (conditional on the ten records).  Per-record S differences:
+101 −0.178, 209 −0.058, 230 −0.106, 102 −0.083 (V5, paced), 231 −0.110,
+207 −0.149, 212 −0.052, 222 −0.067, 114 −0.127 (V5), 107 −0.161
+(paced); the others are lead MLII, not paced.  Leave-one-record-out
+means: S −0.115 to −0.101, F −0.066 to −0.048, C −0.064 to −0.053.  F
+is positive on one record (101, +0.031).  All three 3200-wide and
+800-turnover ECG arms selected the largest ridge of the grid, so the C
+comparison on ECG, and any statement that a small turnover bank beats a
+3200-unit bank there, holds only for this ridge grid; `T800` is also
+worse than `T400` on 9 of 10 records.
+
+Ideal bits against real lossless file bits, mean over the ten records
+(bits per sample): FLAC 4.807 (4.110 without padding and seek table),
+WavPack 4.093, bzip2 4.473, xz 5.407; `ar` 4.010, `fixed-800` 3.625,
+`fixed-3200` 3.557, `T200-freeze` 3.552, `T200` 3.505, `T400` 3.471.
+`T400` is below WavPack on every record (−0.37 to −0.74, mean −0.62,
+15 %).  The leenef figures are ideal codelengths including the 11-bit
+prefix; no encoded file exists, so this is not a file-size claim.
+
+**Time** (median end-to-end scorer seconds per 100000-symbol stream,
+three threads, synthetic and ECG alike within 5 % except Rössler, which
+ran alone at the end and was about 28 % faster): `fixed-200` 1.7,
+`fixed-400` 4.3, `T200-freeze` 4.5, `T200-w10k` 12, `fixed-800` 16,
+`T100` 22, `T200` 53, `fixed-1600` 78, `T400` 152, `T800` 499,
+3200-unit banks 525–540.  Deployed state: `T200` holds 2 × 200² Gram
+entries and 1200 predictor multiply–adds per symbol at window 4; the
+800- and 3200-unit banks hold 16 and 256 times the Gram entries.  These
+times describe this scorer, which re-solves both columns every 100
+targets (the dominant cost of the wide banks) and replays history twice
+per turnover (once per column; the two Gram matrices differ only by the
+warmup rows).  Neither is necessary, so the ratios are not properties
+of the methods.
+
+**Verdict.**  With every arm's ridge tuned and at 100000 symbols, a
+200-unit bank under OBS turnover codes better than the registered
+800-unit random bank on Mackey–Glass, Lorenz, Rössler and held-out ECG,
+also when turnover stops after 20000 targets, and an 800-unit turnover
+bank codes better than the registered 3200-unit bank on all families
+but Lorenz.  It does not on Hénon at 200 units, where turnover is worth
+slightly less than a fourfold width.  Nothing here establishes a
+width-equivalence factor, a rate floor, a time advantage or a file
+size.

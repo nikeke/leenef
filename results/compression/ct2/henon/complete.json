@@ -1,0 +1,507 @@
+{
+  "choices": {
+    "best3200": "fixed-3200",
+    "best800": "refresh-800",
+    "ridge_grid_end_hits": {
+      "ar": 0.001,
+      "ar2": 1e-08,
+      "fixed-400": 1e-08
+    },
+    "selected": {
+      "T100": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "turnover",
+          "name": "T100",
+          "width": 100
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "T200": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "turnover",
+          "name": "T200",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "T400": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "turnover",
+          "name": "T400",
+          "width": 400
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "T800": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "turnover",
+          "name": "T800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "ar": {
+        "alpha": 0.001,
+        "arm": {
+          "method": "ar",
+          "name": "ar",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "ar2": {
+        "alpha": 1e-08,
+        "arm": {
+          "method": "ar2",
+          "name": "ar2",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "fixed-1600": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-1600",
+          "width": 1600
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "fixed-200": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-200",
+          "width": 200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "fixed-3200": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-3200",
+          "width": 3200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "fixed-400": {
+        "alpha": 1e-08,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-400",
+          "width": 400
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "fixed-800": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "fixed",
+          "name": "fixed-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "recenter-800": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "recenter",
+          "name": "recenter-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "refresh-3200": {
+        "alpha": 1e-06,
+        "arm": {
+          "method": "refresh",
+          "name": "refresh-3200",
+          "width": 3200
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      },
+      "refresh-800": {
+        "alpha": 1e-07,
+        "arm": {
+          "method": "refresh",
+          "name": "refresh-800",
+          "width": 800
+        },
+        "freeze": null,
+        "replay_window": null,
+        "variance": true,
+        "window": 4
+      }
+    },
+    "window": 4
+  },
+  "evaluation_keys": {
+    "T100": [
+      "evaluate/300/T100:4:1e-06",
+      "evaluate/301/T100:4:1e-06",
+      "evaluate/302/T100:4:1e-06",
+      "evaluate/303/T100:4:1e-06",
+      "evaluate/304/T100:4:1e-06",
+      "evaluate/305/T100:4:1e-06",
+      "evaluate/306/T100:4:1e-06",
+      "evaluate/307/T100:4:1e-06",
+      "evaluate/308/T100:4:1e-06",
+      "evaluate/309/T100:4:1e-06"
+    ],
+    "T200": [
+      "evaluate/300/T200:4:1e-07",
+      "evaluate/301/T200:4:1e-07",
+      "evaluate/302/T200:4:1e-07",
+      "evaluate/303/T200:4:1e-07",
+      "evaluate/304/T200:4:1e-07",
+      "evaluate/305/T200:4:1e-07",
+      "evaluate/306/T200:4:1e-07",
+      "evaluate/307/T200:4:1e-07",
+      "evaluate/308/T200:4:1e-07",
+      "evaluate/309/T200:4:1e-07"
+    ],
+    "T200-ewma": [
+      "evaluate/300/T200-ewma:4:1e-07",
+      "evaluate/301/T200-ewma:4:1e-07",
+      "evaluate/302/T200-ewma:4:1e-07",
+      "evaluate/303/T200-ewma:4:1e-07",
+      "evaluate/304/T200-ewma:4:1e-07",
+      "evaluate/305/T200-ewma:4:1e-07",
+      "evaluate/306/T200-ewma:4:1e-07",
+      "evaluate/307/T200-ewma:4:1e-07",
+      "evaluate/308/T200-ewma:4:1e-07",
+      "evaluate/309/T200-ewma:4:1e-07"
+    ],
+    "T200-freeze": [
+      "evaluate/300/T200-freeze:4:1e-07",
+      "evaluate/301/T200-freeze:4:1e-07",
+      "evaluate/302/T200-freeze:4:1e-07",
+      "evaluate/303/T200-freeze:4:1e-07",
+      "evaluate/304/T200-freeze:4:1e-07",
+      "evaluate/305/T200-freeze:4:1e-07",
+      "evaluate/306/T200-freeze:4:1e-07",
+      "evaluate/307/T200-freeze:4:1e-07",
+      "evaluate/308/T200-freeze:4:1e-07",
+      "evaluate/309/T200-freeze:4:1e-07"
+    ],
+    "T200-rand": [
+      "evaluate/300/T200-rand:4:1e-07",
+      "evaluate/301/T200-rand:4:1e-07",
+      "evaluate/302/T200-rand:4:1e-07",
+      "evaluate/303/T200-rand:4:1e-07",
+      "evaluate/304/T200-rand:4:1e-07",
+      "evaluate/305/T200-rand:4:1e-07",
+      "evaluate/306/T200-rand:4:1e-07",
+      "evaluate/307/T200-rand:4:1e-07",
+      "evaluate/308/T200-rand:4:1e-07",
+      "evaluate/309/T200-rand:4:1e-07"
+    ],
+    "T200-w10k": [
+      "evaluate/300/T200-w10k:4:1e-07",
+      "evaluate/301/T200-w10k:4:1e-07",
+      "evaluate/302/T200-w10k:4:1e-07",
+      "evaluate/303/T200-w10k:4:1e-07",
+      "evaluate/304/T200-w10k:4:1e-07",
+      "evaluate/305/T200-w10k:4:1e-07",
+      "evaluate/306/T200-w10k:4:1e-07",
+      "evaluate/307/T200-w10k:4:1e-07",
+      "evaluate/308/T200-w10k:4:1e-07",
+      "evaluate/309/T200-w10k:4:1e-07"
+    ],
+    "T400": [
+      "evaluate/300/T400:4:1e-06",
+      "evaluate/301/T400:4:1e-06",
+      "evaluate/302/T400:4:1e-06",
+      "evaluate/303/T400:4:1e-06",
+      "evaluate/304/T400:4:1e-06",
+      "evaluate/305/T400:4:1e-06",
+      "evaluate/306/T400:4:1e-06",
+      "evaluate/307/T400:4:1e-06",
+      "evaluate/308/T400:4:1e-06",
+      "evaluate/309/T400:4:1e-06"
+    ],
+    "T800": [
+      "evaluate/300/T800:4:1e-06",
+      "evaluate/301/T800:4:1e-06",
+      "evaluate/302/T800:4:1e-06",
+      "evaluate/303/T800:4:1e-06",
+      "evaluate/304/T800:4:1e-06",
+      "evaluate/305/T800:4:1e-06",
+      "evaluate/306/T800:4:1e-06",
+      "evaluate/307/T800:4:1e-06",
+      "evaluate/308/T800:4:1e-06",
+      "evaluate/309/T800:4:1e-06"
+    ],
+    "ar": [
+      "evaluate/300/ar:4:0.001",
+      "evaluate/301/ar:4:0.001",
+      "evaluate/302/ar:4:0.001",
+      "evaluate/303/ar:4:0.001",
+      "evaluate/304/ar:4:0.001",
+      "evaluate/305/ar:4:0.001",
+      "evaluate/306/ar:4:0.001",
+      "evaluate/307/ar:4:0.001",
+      "evaluate/308/ar:4:0.001",
+      "evaluate/309/ar:4:0.001"
+    ],
+    "ar2": [
+      "evaluate/300/ar2:4:1e-08",
+      "evaluate/301/ar2:4:1e-08",
+      "evaluate/302/ar2:4:1e-08",
+      "evaluate/303/ar2:4:1e-08",
+      "evaluate/304/ar2:4:1e-08",
+      "evaluate/305/ar2:4:1e-08",
+      "evaluate/306/ar2:4:1e-08",
+      "evaluate/307/ar2:4:1e-08",
+      "evaluate/308/ar2:4:1e-08",
+      "evaluate/309/ar2:4:1e-08"
+    ],
+    "fixed-1600": [
+      "evaluate/300/fixed-1600:4:1e-07",
+      "evaluate/301/fixed-1600:4:1e-07",
+      "evaluate/302/fixed-1600:4:1e-07",
+      "evaluate/303/fixed-1600:4:1e-07",
+      "evaluate/304/fixed-1600:4:1e-07",
+      "evaluate/305/fixed-1600:4:1e-07",
+      "evaluate/306/fixed-1600:4:1e-07",
+      "evaluate/307/fixed-1600:4:1e-07",
+      "evaluate/308/fixed-1600:4:1e-07",
+      "evaluate/309/fixed-1600:4:1e-07"
+    ],
+    "fixed-200": [
+      "evaluate/300/fixed-200:4:1e-07",
+      "evaluate/301/fixed-200:4:1e-07",
+      "evaluate/302/fixed-200:4:1e-07",
+      "evaluate/303/fixed-200:4:1e-07",
+      "evaluate/304/fixed-200:4:1e-07",
+      "evaluate/305/fixed-200:4:1e-07",
+      "evaluate/306/fixed-200:4:1e-07",
+      "evaluate/307/fixed-200:4:1e-07",
+      "evaluate/308/fixed-200:4:1e-07",
+      "evaluate/309/fixed-200:4:1e-07"
+    ],
+    "fixed-3200": [
+      "evaluate/300/fixed-3200:4:1e-06",
+      "evaluate/301/fixed-3200:4:1e-06",
+      "evaluate/302/fixed-3200:4:1e-06",
+      "evaluate/303/fixed-3200:4:1e-06",
+      "evaluate/304/fixed-3200:4:1e-06",
+      "evaluate/305/fixed-3200:4:1e-06",
+      "evaluate/306/fixed-3200:4:1e-06",
+      "evaluate/307/fixed-3200:4:1e-06",
+      "evaluate/308/fixed-3200:4:1e-06",
+      "evaluate/309/fixed-3200:4:1e-06"
+    ],
+    "fixed-400": [
+      "evaluate/300/fixed-400:4:1e-08",
+      "evaluate/301/fixed-400:4:1e-08",
+      "evaluate/302/fixed-400:4:1e-08",
+      "evaluate/303/fixed-400:4:1e-08",
+      "evaluate/304/fixed-400:4:1e-08",
+      "evaluate/305/fixed-400:4:1e-08",
+      "evaluate/306/fixed-400:4:1e-08",
+      "evaluate/307/fixed-400:4:1e-08",
+      "evaluate/308/fixed-400:4:1e-08",
+      "evaluate/309/fixed-400:4:1e-08"
+    ],
+    "fixed-800": [
+      "evaluate/300/fixed-800:4:1e-07",
+      "evaluate/301/fixed-800:4:1e-07",
+      "evaluate/302/fixed-800:4:1e-07",
+      "evaluate/303/fixed-800:4:1e-07",
+      "evaluate/304/fixed-800:4:1e-07",
+      "evaluate/305/fixed-800:4:1e-07",
+      "evaluate/306/fixed-800:4:1e-07",
+      "evaluate/307/fixed-800:4:1e-07",
+      "evaluate/308/fixed-800:4:1e-07",
+      "evaluate/309/fixed-800:4:1e-07"
+    ],
+    "order0": [
+      "evaluate/300/order0",
+      "evaluate/301/order0",
+      "evaluate/302/order0",
+      "evaluate/303/order0",
+      "evaluate/304/order0",
+      "evaluate/305/order0",
+      "evaluate/306/order0",
+      "evaluate/307/order0",
+      "evaluate/308/order0",
+      "evaluate/309/order0"
+    ],
+    "recenter-800": [
+      "evaluate/300/recenter-800:4:1e-07",
+      "evaluate/301/recenter-800:4:1e-07",
+      "evaluate/302/recenter-800:4:1e-07",
+      "evaluate/303/recenter-800:4:1e-07",
+      "evaluate/304/recenter-800:4:1e-07",
+      "evaluate/305/recenter-800:4:1e-07",
+      "evaluate/306/recenter-800:4:1e-07",
+      "evaluate/307/recenter-800:4:1e-07",
+      "evaluate/308/recenter-800:4:1e-07",
+      "evaluate/309/recenter-800:4:1e-07"
+    ],
+    "refresh-800": [
+      "evaluate/300/refresh-800:4:1e-07",
+      "evaluate/301/refresh-800:4:1e-07",
+      "evaluate/302/refresh-800:4:1e-07",
+      "evaluate/303/refresh-800:4:1e-07",
+      "evaluate/304/refresh-800:4:1e-07",
+      "evaluate/305/refresh-800:4:1e-07",
+      "evaluate/306/refresh-800:4:1e-07",
+      "evaluate/307/refresh-800:4:1e-07",
+      "evaluate/308/refresh-800:4:1e-07",
+      "evaluate/309/refresh-800:4:1e-07"
+    ],
+    "refresh-800-ewma": [
+      "evaluate/300/refresh-800-ewma:4:1e-07",
+      "evaluate/301/refresh-800-ewma:4:1e-07",
+      "evaluate/302/refresh-800-ewma:4:1e-07",
+      "evaluate/303/refresh-800-ewma:4:1e-07",
+      "evaluate/304/refresh-800-ewma:4:1e-07",
+      "evaluate/305/refresh-800-ewma:4:1e-07",
+      "evaluate/306/refresh-800-ewma:4:1e-07",
+      "evaluate/307/refresh-800-ewma:4:1e-07",
+      "evaluate/308/refresh-800-ewma:4:1e-07",
+      "evaluate/309/refresh-800-ewma:4:1e-07"
+    ]
+  },
+  "external_keys": [],
+  "manifest": {
+    "affinity": [
+      0,
+      2,
+      4
+    ],
+    "calibration": {
+      "100": {
+        "raw_sha256": "f89c84eed739e1f2c2bc79a16ed04349ca3c82613ff0b6a3f649db874444263a",
+        "saturated": 0,
+        "symbols_sha256": "3db393867ae02e979bd925f487c28fbb81b6e96fce521e7fb52473f62303cc96"
+      },
+      "101": {
+        "raw_sha256": "441502f4959467d985111df96a9c98cbd956f1cb274bd6967dd99161ad53119f",
+        "saturated": 0,
+        "symbols_sha256": "449ca857597a898b6d1f97898392bac7b9e6d78023128b1cf066db9d990cbad7"
+      },
+      "102": {
+        "raw_sha256": "7f30082128121033db0c3c581eebb027e74a069988c5abdd73a55b72dee4f818",
+        "saturated": 0,
+        "symbols_sha256": "011801319a123c669203303bbf1602473fbc7c82bd1ab5105fe8c668c82be27e"
+      }
+    },
+    "code_identity": "bb1e4864cca1b60fa375bf87328cf1b266093d17",
+    "cpu_model": "AMD Ryzen 5 PRO 5650U with Radeon Graphics",
+    "evaluation": {
+      "300": {
+        "raw_sha256": "d32bc4f33404e266447d61ec778db89857f817caca747a23b6b2dcb214d7d6ca",
+        "saturated": 0,
+        "symbols_sha256": "bc563ea15aaea1b5f2196bc0b24e43212bebf6b9c19da2d5d7d9cfc8ff8da84e"
+      },
+      "301": {
+        "raw_sha256": "32b7084418923dbe630099f9846fca2959928562bb14c8fc4c3f34f3a5b22973",
+        "saturated": 0,
+        "symbols_sha256": "0bb2fe461573ddbafbf361446525d00d968535fc68e3adbb504c0c0d3ce0925f"
+      },
+      "302": {
+        "raw_sha256": "a3b0ef0274383de9f568566be1b7acfcb74b53a6fedeae415a3b59edd1d2f7bd",
+        "saturated": 0,
+        "symbols_sha256": "9a25d9c0e34bc988b3340e1af21f856642fd698d9b09a6dcff216433b23365b3"
+      },
+      "303": {
+        "raw_sha256": "0b6d1039230fff1ce35cc7c25b23ae86c29a33f01913adde0b1a66b712fa2053",
+        "saturated": 0,
+        "symbols_sha256": "18b48c78fffb1ceb813af275e0a9efd0706e3c52fa4251a71b9cb8c2824d49a9"
+      },
+      "304": {
+        "raw_sha256": "8deb214b8fc4416c8ce1bd4dd83bd038bb41ddd52acddc395ebee2ab2357811c",
+        "saturated": 0,
+        "symbols_sha256": "d78e7071de8cf4028123d289a7c3b9d6d8c93988eeb2343362480c26803057cf"
+      },
+      "305": {
+        "raw_sha256": "766f4c43efd6539c68a05dcc6bc8cbe58710575a4a7be618287f15ca21994337",
+        "saturated": 0,
+        "symbols_sha256": "8665c6a840cfb705571632da6d6e867542ce06ebed30e71de40ab92ab943d273"
+      },
+      "306": {
+        "raw_sha256": "2e5589fc0266df39d47eb3c9475a57a7722d434990e67bf476480aff4d40d72c",
+        "saturated": 0,
+        "symbols_sha256": "b635ab0abb68997cfc1a38df150288941a942d26fd8cf00bfaab5a5cc61be75e"
+      },
+      "307": {
+        "raw_sha256": "b0d79451a35bfa18826a709dfce311792902ecc1f2217e8ab2c7ffd5d904694a",
+        "saturated": 0,
+        "symbols_sha256": "12cf46e3230d57ef3b08c50081b35981601e5a9082c5c627af1f9cd07246edd9"
+      },
+      "308": {
+        "raw_sha256": "acee693b24fec60e6a24496cb5f12b923347989cf73057e0a9b1c6ca5a1e948a",
+        "saturated": 0,
+        "symbols_sha256": "e098941f11f7665a34ede82a114a537a80101ebd5c8fe2e2dcd97dbfa0137b53"
+      },
+      "309": {
+        "raw_sha256": "e56849d7abab60bc6c1ba91ce98d56848052065d5e3e85681e3cc1fbc9fdeb3e",
+        "saturated": 0,
+        "symbols_sha256": "debda6584483dd75c79751ad92b5940aa6eb12be0a32cd2f2f914eeda0e1eee0"
+      }
+    },
+    "external_coders": {},
+    "family": "henon",
+    "grid": {
+      "hi": 1.5529016441181702,
+      "lo": -1.566373595936141,
+      "n_bits": 12
+    },
+    "grid_archive_sha256": "30d035b75f1c69e7c99d0365cfc885bfddaa0ac71148f576cd21762f66d5f9e3",
+    "initial_variance": 0.518932391957227,
+    "platform": "Linux-6.12.118+deb13-amd64-x86_64-with-glibc2.41",
+    "skipped_records": [],
+    "threads": 3,
+    "torch": "2.10.0+cu128",
+    "torch_parallel": "ATen/Parallel:\n\tat::get_num_threads() : 3\n\tat::get_num_interop_threads() : 1\nOpenMP 201511 (a.k.a. OpenMP 4.5)\n\tomp_get_max_threads() : 3\nIntel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n\tmkl_get_max_threads() : 3\nIntel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\nstd::thread::hardware_concurrency() : 12\nEnvironment variables:\n\tOMP_NUM_THREADS : 3\n\tMKL_NUM_THREADS : 3\nATen parallel backend: OpenMP\n"
+  },
+  "row_count": 586,
+  "rows_sha256": "e49894887143969c1cd7521029ba824692f1ac4a5e1f8e60d35af27358b7cdfe"
+}

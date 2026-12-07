@@ -1,0 +1,180 @@
+{
+  "best3200": "fixed-3200",
+  "best800": "refresh-800",
+  "ridge_grid_end_hits": {
+    "ar": 0.001,
+    "ar2": 1e-08,
+    "fixed-400": 1e-08
+  },
+  "selected": {
+    "T100": {
+      "alpha": 1e-06,
+      "arm": {
+        "method": "turnover",
+        "name": "T100",
+        "width": 100
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "T200": {
+      "alpha": 1e-07,
+      "arm": {
+        "method": "turnover",
+        "name": "T200",
+        "width": 200
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "T400": {
+      "alpha": 1e-06,
+      "arm": {
+        "method": "turnover",
+        "name": "T400",
+        "width": 400
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "T800": {
+      "alpha": 1e-06,
+      "arm": {
+        "method": "turnover",
+        "name": "T800",
+        "width": 800
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "ar": {
+      "alpha": 0.001,
+      "arm": {
+        "method": "ar",
+        "name": "ar",
+        "width": 200
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "ar2": {
+      "alpha": 1e-08,
+      "arm": {
+        "method": "ar2",
+        "name": "ar2",
+        "width": 200
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "fixed-1600": {
+      "alpha": 1e-07,
+      "arm": {
+        "method": "fixed",
+        "name": "fixed-1600",
+        "width": 1600
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "fixed-200": {
+      "alpha": 1e-07,
+      "arm": {
+        "method": "fixed",
+        "name": "fixed-200",
+        "width": 200
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "fixed-3200": {
+      "alpha": 1e-06,
+      "arm": {
+        "method": "fixed",
+        "name": "fixed-3200",
+        "width": 3200
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "fixed-400": {
+      "alpha": 1e-08,
+      "arm": {
+        "method": "fixed",
+        "name": "fixed-400",
+        "width": 400
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "fixed-800": {
+      "alpha": 1e-07,
+      "arm": {
+        "method": "fixed",
+        "name": "fixed-800",
+        "width": 800
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "recenter-800": {
+      "alpha": 1e-07,
+      "arm": {
+        "method": "recenter",
+        "name": "recenter-800",
+        "width": 800
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "refresh-3200": {
+      "alpha": 1e-06,
+      "arm": {
+        "method": "refresh",
+        "name": "refresh-3200",
+        "width": 3200
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    },
+    "refresh-800": {
+      "alpha": 1e-07,
+      "arm": {
+        "method": "refresh",
+        "name": "refresh-800",
+        "width": 800
+      },
+      "freeze": null,
+      "replay_window": null,
+      "variance": true,
+      "window": 4
+    }
+  },
+  "window": 4
+}
