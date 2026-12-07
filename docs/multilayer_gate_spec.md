@@ -1,6 +1,8 @@
 # Multi-layer gate G1 — synthetic falsification spec
 
-Status: **spec, not yet implemented or run.**  Background and vocabulary:
+Status: **implemented at `dd7d09f` against the pre-amendment text; not
+yet run.**  Amendment 1 (§12) changes the composition rule and is not
+yet implemented.  Background and vocabulary:
 [`multilayer_ideas.md`](multilayer_ideas.md).  This file is the single
 source of truth for the implementer and the reviewers.  It incorporates
 one science review (§10).
@@ -48,6 +50,7 @@ Reported, not part of pass/fail:
 - cross-fit: `B-loo` vs `B` and `AB-loo` vs `AB` (non-inferiority 0.02;
   does the cheap leave-one-out suffice);
 - energy sensitivity: `B-e-lo`, `B-e-hi` vs `B`;
+- belief smoothness: `B-smooth` vs `B`;
 - references: `MLP` (a tuned reference, not a ceiling), `G`, oracles.
 
 Overall: GO if PASS-A, PASS-B and NO-HARM all pass; PASS-U decides
@@ -128,9 +131,9 @@ arm, pass, fold, or `M`.
 Fit: accumulate `A^T A`, `A^T Y` in chunks; decoders by
 `leenef.solvers.solve_regularized_normal_equations`, `alpha = (a,
 "trace")`, with `a` chosen per fit from
-`{1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1}` by validation MSE of that fit's
-own prediction.  No raw `torch.linalg` solve/inverse/Cholesky outside
-`solvers.py` (`eigh` and `qr` are fine).
+`{1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1}` by validation MSE of that
+fit's own prediction.  No raw `torch.linalg` solve/inverse/Cholesky
+outside `solvers.py` (`eigh` and `qr` are fine).
 
 ### 3.1 Closed-form gradient outer product (metric update)
 
@@ -147,14 +150,31 @@ respect to `(x, ŷ_{l−1})`, treating the belief as a free coordinate.
 ### 3.2 Composition
 
 Layer 1 input is `x`.  Layer `l ≥ 2` input is `u_l = (x, ŷ_{l−1})`.
-Each layer runs `1 + T` fits: an initial fit with metric `M^{(0)}`, then
-`T` times {metric update §3.1, re-derive encoders and biases from the
-same `V, g, c`, refit}.  The layer's output is its last fit.
+Each layer runs an initial fit with metric `M^{(0)}`, then up to `T`
+times {metric update §3.1 from the layer's current accepted fit,
+re-derive encoders and biases from the same `V, g, c`, refit}.
+
+**Acceptance rule (one rule for every composition step).**  A step is
+kept only if it lowers validation MSE (the fit's validation MSE at its
+selected alpha, strict inequality); the first rejection stops.
+
+- Metric update: the refit replaces the layer's accepted fit only if its
+  validation MSE is lower; otherwise the layer keeps its accepted fit and
+  attempts no further updates.  The layer's output is its accepted fit.
+- Added layer: layer `l + 1` (its accepted fit) is kept only if its
+  validation MSE is lower than layer `l`'s; otherwise the stack ends at
+  layer `l`.  The stack's output is its last accepted layer.
+
+Rejected fits are recorded with `accepted = false`.  The rule is part of
+every model, including every fold model of §3.3: "the upstream prefix of
+depth `l − 1`" means the output of the last accepted layer among its
+first `l − 1` layers.
 
 Initial metric: layer 1 uses `M^{(0)} = I`.  Layer `l ≥ 2` uses
 `M^{(0)} = blockdiag(M_x, s · I_k)` where `M_x` is the `x`-block of
-the metric update of the previous layer's last fit (arms with metric
-learning) or `I_d` (arms without), and `s > 0` is found by bisection on
+the metric **used by the previous layer's accepted fit** (arms with
+metric learning; only validated metrics propagate) or `I_d` (arms
+without), and `s > 0` is found by bisection on
 `log s` so that the **realized** block energies of the resulting unit
 encoders satisfy `energy_ŷ / energy_x = ρ`, with `ρ` the arm's energy
 ratio (1 unless stated):
@@ -174,7 +194,7 @@ model fitted on the full training set.  Training inputs come from one of:
   inputs for layer `l` of a model fitted on index set `I`, split `I`
   into 5 folds (`folds` stream; a deterministic function of the seed and
   `|I|`), and for each fold fit the **entire upstream prefix** (layers
-  `1 … l−1`, including all metric updates, alpha selection, and its own
+  `1 … l−1`, including all metric updates, acceptance decisions, alpha selection, and its own
   nested cross-fitting) on the other four folds and predict the held-out
   fold.  A held-out label never influences the prediction for its own
   row.
@@ -197,6 +217,7 @@ model fitted on the full training set.  Training inputs come from one of:
 | `B` | three layers, `T = 0`, `M_x = I`, `kfold` |
 | `B-loo` | as `B` with `loo` |
 | `B-e-lo`, `B-e-hi` | as `B` with `ρ = 1/16`, `ρ = 16` |
+| `B-smooth` | as `B`, but the belief a layer forwards (train, validation, test, and in every fold model) is its prediction at `min(10 · a*, 1)`, one grid step smoother than its selected alpha `a*`; the layer's own output and acceptance still use `a*` |
 | `A+B` | three layers, `kfold`; layer 1 `T = 2`; layers 2–3 `T = 0` with `M_x` from the previous layer |
 | `AB` | three layers, `kfold`, `T = 2` in every layer |
 | `AB-loo` | as `AB` with `loo` |
@@ -216,8 +237,10 @@ two realized block energies; metric spectrum summary (effective rank
 `exp(entropy of normalized eigenvalues)`, top-eigenvalue share);
 where defined, subspace alignment `tr(U M_x U^T) / tr(M_x)` **and**
 `r · λ_min(U M_x U^T) / tr(M_x)` (T1, T3), and the Pearson correlation
-of the layer's test prediction with `h` (T2, T3).  The headline number
-is the last fit of the last layer.
+of the layer's test prediction with `h` (T2, T3), and whether the fit
+was accepted.  The headline number (the row's `validation_r2` and
+`test_r2`) is the stack's output: the accepted fit of its last accepted
+layer.  `T` in the table above is the maximum number of metric updates.
 
 ## 5. Arm `G` — batch gated-regression surrogate
 
@@ -319,11 +342,22 @@ INCONCLUSIVE / INCOMPLETE per criterion.
 9. Determinism: the smoke cell run twice gives identical rows (excluding
    timing fields).
 10. Learning sanity: on a tiny single-index task (`d = 10`, `y = z^2`,
-    `N = 500`, `n = 300`) the alignment after two metric updates exceeds
-    both 0.5 and the alignment after zero.
+    `N = 500`, `n = 300`) two metric updates are accepted and the
+    alignment after them exceeds both 0.5 and the alignment after zero.
 11. Resume: a second run over an existing JSON recomputes nothing.
 12. Analyzer: the paired-interval verdict logic on hand-made rows
     (one PASS, one FAIL, one INCONCLUSIVE, one INCOMPLETE).
+13. Acceptance rule: with the metric update replaced by a harmful one
+    (e.g. a random rank-1 metric), the update is rejected, recorded with
+    `accepted = false`, no further update is attempted, and the layer's
+    output and the row's headline equal the initial fit; with a harmful
+    second layer (e.g. belief replaced by noise and `ρ` large) the stack
+    output equals layer 1 and no third layer is fitted; the next layer's
+    `M_x` is the metric used by the accepted fit, not a fresh update; a
+    fold model that stops early forwards its last accepted layer's
+    prediction.
+14. `B-smooth`: the forwarded belief uses `min(10 · a*, 1)` in the full
+    model and in fold models, while the layer's record uses `a*`.
 
 ## 9. Acceptance commands
 
@@ -394,3 +428,54 @@ gained over the best single layer but stayed far below the oracle, and
 the correlation of the forwarded belief with `h` fell as the belief got
 better at predicting `y` (0.87 at layer 1); layers 2–3 selected the
 largest alpha in the grid.
+
+## 12. Amendment 1 (2026-12-07, before any design-seed or gate-seed row)
+
+Motivated by the off-protocol probe of §11 and one follow-up pilot on the
+same seed (777).  No design seed (100, 101) and no gate seed (0–9) had
+been run when this amendment was written.  The §1 criteria, tasks,
+primary sizes and seeds are unchanged.
+
+Changes:
+
+1. **Acceptance rule (§3.2).**  Every composition step — a metric update
+   or an added layer — is kept only if it lowers validation error; the
+   first rejection stops.  Reason: in the probe, metric updates lowered
+   accuracy pass by pass on the isotropic hierarchical cell (0.363 →
+   0.319).  A rule that cannot decline a harmful step is not a usable
+   composition rule, and "keep a step only if it helps" is the same
+   validation-based selection already used for alpha.  NO-HARM stays a
+   criterion: it now tests whether validation-based acceptance carries
+   over to the test set.
+2. **Only validated metrics propagate (§3.2).**  The next layer's `M_x`
+   is the metric used by the previous layer's accepted fit, not a fresh,
+   unvalidated update computed from it.
+3. **Alpha grid extended to 1 (§3).**  Layers 2–3 selected the largest
+   grid value in the probe.
+4. **New reported arm `B-smooth` (§4)** and tests 13–14 (§8).
+
+Considered and **not** adopted: forwarding a heavily regularized ("smooth")
+decode as the belief.  The pilot contradicted its premise.  Seed 777,
+`N = 4000`, width 1000, layer-1 alpha forced, layer 2 trained on the
+leave-one-out belief:
+
+| Layer-1 alpha | belief corr. with `h` (`t2b_sin`) | layer-2 test `R^2` (`t2b_sin`) | layer-2 test `R^2` (`t2a_cubic`) |
+|---|---|---|---|
+| 1e-3 | 0.820 | 0.556 | 0.333 |
+| 1e-2 | 0.869 | 0.626 | 0.384 |
+| 1e-1 | 0.889 | 0.680 | 0.447 |
+| 1 | 0.801 | 0.557 | 0.351 |
+| 10 | 0.553 | 0.347 | 0.222 |
+
+Belief quality peaks within one grid step of the alpha that validation
+selects anyway, and heavier smoothing destroys it.  `B-smooth` registers
+the one-step effect cheaply instead of building a selection mechanism
+around it.
+
+What the pilot does suggest, recorded as a hypothesis for after the gate:
+layer 2 is close to the best achievable given the belief it receives
+(a belief correlated 0.89 with `h` supports roughly `R^2 ≈ 0.6` on
+`sin(1.5 h)`), so stacking is limited by how well layer 1's decode
+estimates the hidden feature, not by the reader.  Forwarding the
+prediction of `y` cannot fix that; improving the hidden represented
+variable itself would.
