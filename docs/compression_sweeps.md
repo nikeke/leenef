@@ -998,3 +998,221 @@ registered CT-2 verdict).
   priors); a prior is silently dropped by a later turnover; the first
   PhysioNet download attempt wrote empty files because redirects were
   not followed (caught by the checksum reader, not by the download).
+
+## Phase CT-3 — banks selected on other streams, deployed frozen
+
+### Pre-registration (written before any CT-3 result exists)
+
+**Questions**, each asked separately for the five CT-2 families, on
+streams never used for selection or tuning, at 100000 symbols:
+
+- P: does a 200-unit bank selected offline on training streams and used
+  frozen, with a decoder that starts cold, code better than the
+  registered random bank of 800?
+- W: does a 400-unit bank selected and used likewise code better than
+  the registered random bank of 3200?
+- O: does that frozen 200-unit bank code better than a 200-unit bank
+  under online turnover from a random start (CT-2's `T200`)?
+- M: does the mutation recipe for candidates improve that online
+  turnover?
+- A: does resuming turnover on the test stream, on the registered
+  schedule, improve on the frozen pretrained bank?
+
+These are comparisons of specified procedures with registered
+comparators.  P and W address two width budgets, not a width law.  O
+compares two deployment procedures; the offline arm also differs in
+having seen other streams and in using mutation.  M tests the whole
+recipe (inherited gains and offsets included).  The tests concern one
+pretrained bank per family and width, fixed before evaluation: the ten
+streams replicate the deployment of that bank, not pretraining.  The
+ideal rates assume that coder and decoder share the bank; its
+serialized size is reported separately.  No width-equivalence factor,
+rate floor, time or file-size claim, and no claim about gradient
+training.
+
+**Streams.**
+
+- *Synthetic.*  Training: seeds 100–102 at 100000 symbols (the CT-2
+  calibration seeds, extended).  Evaluation: seeds 400–409.  CT-2
+  grids, low noise; clipped observations counted, grid unchanged.
+- *ECG.*  Training: the first 100000 samples of thirteen records, in
+  this order: 100, 112, 208, 101, 209, 230, 102, 231, 207, 212, 222,
+  114, 107.  Evaluation: the next ten records of the CT-2 permutation:
+  219, 105, 119, 217, 121, 234, 115, 116, 210, 233.  Only a record
+  whose first 100000 samples leave $[0, 2047]$ is replaced (next: 113,
+  108, 203), and the replacement is logged; a failed fit is a failed
+  cell.  Lead and pacing status are reported (217 is paced).
+  Conclusions are limited to these generators and this database.
+
+**Scorer.**  The CT-2 scorer.  Windows and ridges are CT-2's
+calibration choices, fixed and not re-tuned (not claimed to be
+conservative): every 200-unit turnover or pretrained arm uses `T200`'s
+ridge, every 400-unit arm `T400`'s, comparators their own.  One
+recalibration: all wide ECG arms selected the largest ridge of the CT-2
+grid, so the ECG 3200-unit comparator is re-selected, arm and ridge
+together, among `fixed-3200` and `refresh-3200` over
+$\{10^{-4}, 10^{-3}, 10^{-2}, 10^{-1}\}$ by mean whole-stream
+codelength on the three calibration records at 20000 samples (ties by
+lexicographic key), and reported as recalibrated; a selection at
+$10^{-1}$ is reported, the grid not extended again.
+
+**Offline selection (pretraining).**  For a family, a width $n$ and a
+pretraining seed:
+
+- rows: all lag windows of the training streams, none straddling two
+  streams; if there are more than 300000, each round uses its own
+  seeded sample of 300000 rows without replacement;
+- round zero: $n$ random units (hypersphere directions, gains
+  U(0.5, 2), centers from 1000 seeded random rows);
+- 100 rounds; each draws 1000 seeded random rows as its center pool,
+  appends $n$ mutation candidates, accumulates the joint statistics of
+  the $2n$ units over the round's rows and prunes to $n$ by batched OBS
+  on the mean target (CT-2 convention: downdating, 10 % per round, the
+  arm's ridge evaluated on the joint statistics);
+- *mutation*: a parent drawn uniformly with replacement from the bank
+  before growth; direction $e' \propto e + \rho u$ with $u$ uniform on
+  the unit sphere and $\rho = 0.3$; gain unchanged; offset
+  $o' = o + \rho\,(x_c \cdot e' - o)$ with $o = -b/g$ and $x_c$ a
+  random row of the center pool; RNG streams keyed by round.
+
+Pretraining seed 0 gives the bank of the primary contrasts at each
+width.  Two further 200-unit banks (seeds 1, 2) are scored on the same
+streams and shown beside it, never pooled as replicates; W has no such
+check.  Training identifiers, seeds and the SHA-256 of every bank are
+fixed in the manifest before evaluation and carried by every row that
+uses a bank.
+
+**Arms** on every evaluation stream.
+
+- `pre200`, `pre400`: pretrained bank, frozen; decoder refit every 100
+  targets from the test stream only; CT-2 prefix (window + 500).
+- `pre200+T`: `pre200` with turnover at 5000, 6000, … scored targets
+  (mutation candidates, center pool the most recent 1000 windows, full
+  replay, OBS as CT-2), none after the final block.
+- `T200` (CT-2: fresh candidates, CT-2 schedule) and `T200-mut` (the
+  same with mutation candidates; identical initial bank).
+- Comparators: `refresh-800` (the CT-2 selection in every family) and
+  `fixed-800`; the CT-2-selected 3200 arm (`refresh-3200` for
+  Mackey–Glass, Lorenz, Rössler; `fixed-3200` for Hénon; the
+  recalibrated arm for ECG).
+- Descriptive: `init200` (the exact round-zero bank of `pre200`,
+  frozen: separates selection from drawing centers on the training
+  streams; it does not separate OBS from mutation); `pre200` at seeds
+  1, 2; `pre200+prior` and the pair `pre200-p100`,
+  `pre200+prior-p100` (prefix window + 100), so that prior and prefix
+  are not confounded; `bp200`; `fixed-200`, `ar`, `order0`; on ECG the
+  CT-2 external coders.
+
+**Decoder prior** (descriptive arms).  The frozen bank is run through
+the scorer over each training stream separately, each from its own
+cold start with the CT-2 prefix.  The mean column's Gram and
+cross-product are summed over all absorbed rows, final block included;
+the variance column's over its eligible rows with that run's coding
+errors.  Each column's sums are divided by its own row count,
+multiplied by 1000, and added to the test stream's initial statistics;
+the variance column is then active from the first scored block.  A
+prior is never combined with turnover.
+
+**Gradient comparator `bp200`** (descriptive; one recipe, not a tuned
+frontier of gradient methods; it compares frozen representations under
+one scorer).  A one-hidden-layer abs network with 200 hidden units and
+a linear readout, squared error on the next value, lags standardized
+by one scalar mean and scale from the fit rows (folded back into the
+bank), hidden layer initialized from a random bank.  Stage 1: Adam,
+batch 1024, hidden rate $\eta$, readout rate $10\eta$, cosine schedule
+to zero over $E$ epochs; every 200 steps the readout is re-solved by
+ridge (the arm's ridge) on all fit rows and its Adam state reset.
+Stage 2: full-batch L-BFGS (strong Wolfe, history 20) on the hidden
+parameters, minimizing the ridge objective with the readout re-solved
+before every evaluation and the readout and ridge strength treated as
+constants in the gradient (exact for a fixed ridge by the envelope
+theorem, approximate for the trace-scaled one), until the relative
+decrease is below $10^{-9}$ or 500 iterations.  $(\eta, E)$ from
+$\{10^{-3}, 3\times10^{-3}\} \times \{40, 120\}$ by whole-stream
+codelength of the resulting frozen bank on the last-listed training
+stream, fitted on the others (seed 0, ties by lexicographic key); then
+refitted with that configuration on all training streams at seeds 0,
+1, 2.  All three are reported with their training time; no evaluation
+stream influences any choice.
+
+**Primary contrasts** (paired by stream; mean whole-stream ideal bits
+per symbol): P `pre200` − `refresh-800`; W `pre400` − the 3200
+comparator; O `pre200` − `T200`; M `T200-mut` − `T200`; A `pre200+T`
+− `pre200`.
+
+**Tests.**  Twenty-five one-sided paired Student-t tests (five
+contrasts, five families, ten pairs each) of a nonnegative mean
+difference, Holm-adjusted at a family-wise 5 %.  A claim is supported
+for a family only if Holm rejects; a non-pass is not equivalence, harm
+or absence of adaptation.  All twenty-five hypotheses stay in the
+correction; a contrast with a missing or failed cell takes $p = 1$.
+Reported for every contrast: all ten differences, mean, paired standard
+deviation, unadjusted one-sided 95 % bound; for ECG also leave-one-
+record-out means.  Expectations from the probes, for the record and not
+criteria: P, W, O and M pass on the synthetic families; on ECG P and A
+pass and O is open; A on the stationary synthetic families is small
+and of either sign.
+
+**Secondary (descriptive).**  `pre200` − `T200-mut`; `init200`; bank
+seeds 1 and 2; `bp200` − `pre200` at each seed; prior and prefix arms
+on identical symbol ranges; rates of the first 5000 symbols and per
+5000-symbol segment; ECG per-record table with lead, pacing and one
+similarity measure fixed here (Euclidean distance between the record's
+autocorrelation at lags 1–32 over its first 20000 samples and the mean
+of the training records' vectors; no subgroup test); external coders
+as "ideal bits against real lossless file bits"; scorer time and
+deployed state as in CT-2; pretraining time; serialized bank size.
+
+**Acceptance tests for the implementation.**  (i) With fresh
+candidates and the CT-2 schedule, archived CT-2 rows are reproduced
+exactly.  (ii) Injecting a bank's own leading units reproduces
+`fixed-n`; an injected bank without events never changes.  (iii)
+Suffix causality with an injected bank, with resumed turnover and with
+a prior.  (iv) Mutation: parents from the pre-growth bank, unit-norm
+directions, the stated offset rule on a hand example, round- or
+event-keyed RNG, `T200` and `T200-mut` share the initial bank.  (v)
+Pretraining: deterministic; no window across a stream boundary; the
+round statistics equal a direct recomputation; round-zero bank saved;
+no dependence on evaluation streams.  (vi) The prior equals directly
+recomputed and scaled statistics per column, final block included, and
+is rejected in combination with turnover.  (vii) `bp200`: the bank
+reproduces the network's hidden activations to rounding; explicit
+generators only; the selection uses training streams only.  (viii) The
+recalibration touches only the ECG 3200 comparator.
+
+**Execution.**  As CT-2: pinned code identity; one journal per family;
+rows flushed per cell with `code_identity`, configuration hash, input
+hashes and bank hash; pretraining and all selections completed and
+frozen in the manifest before the first evaluation cell.  Estimated
+cost: about 730 scorer-seconds per evaluation stream, 530 of them the
+3200-unit comparator; 50 streams on two three-thread workers, 5–6 h,
+plus 2–3 h of pretraining, comparator recalibration and `bp200`
+training.  The scorer may compute both columns' statistics in one
+replay pass if acceptance test (i) still holds.
+
+### Design review
+
+The draft was reviewed before freezing by GPT-6.2 Astra, after a
+correctness review of the probe code by GPT-6.2 Sol.  Adopted from the
+design review: the explicit decision and failure rules; all five
+contrasts kept with A also on the synthetic families, and their
+wording as procedure comparisons; the artifact (one-bank) scope with
+bank hashes frozen and seeds 1, 2 shown unpooled; "fixed" instead of
+"conservative" for inherited ridges; re-selection of the ECG 3200
+comparator's arm as well as its ridge; the `init200` attribution
+control; the pinned `bp200` recipe and the bound on what it shows; the
+per-column prior definition; one ECG similarity measure.  From the code
+review: the prior and prefix arms on identical symbol ranges; the
+stronger gradient recipe (standardization, separate rates, full-batch
+polish); no prior with turnover.
+
+### Queued after CT-3 (not registered)
+
+- *Regime switch.*  Frozen and resumed banks crossed with full and
+  10000-row statistics, rebuilt at identical times, including a fixed
+  bank that forgets at the same rate; a window covering every delay; a
+  grid calibrated on the drift streams; saturation counted from the
+  raw values.
+- *Codec.*  A range coder over the frozen pretrained model with the
+  decoder prior on ECG: bit-exact round trip and real file sizes
+  against the external coders.
