@@ -143,16 +143,17 @@ def test_initial_block_metric():
 
 
 def test_no_label_leak_under_kfold():
-    cell = smoke_cell()
+    cell = replace(smoke_cell(), task=smoke_task(TASK_TABLE["t1b_smooth"]), seed=1)
     data = make_data(cell.task, cell.n, cell.seed)
     _, held = fold_indices(cell.n, 2, cell.seed)[0]
     y = data.train.y.clone()
-    y[held] += 50 * normal((len(held), 1))
+    y[held] += 0.1 * normal((len(held), 1))
     changed = replace(data, train=replace(data.train, y=y))
     for arm in ("B", "AB"):
         config = stack_config(arm, smoke=True)
         left = fit_stack(data, cell.seed, config).training_inputs
         right = fit_stack(changed, cell.seed, config).training_inputs
+        assert len(left) == len(right) == 3, arm
         for a, b in zip(left[1:], right[1:], strict=True):
             assert torch.equal(a[held], b[held]), arm
             assert not torch.equal(a, b), arm
@@ -160,7 +161,7 @@ def test_no_label_leak_under_kfold():
         outer_keep, _ = fold_indices(cell.n, config.folds, cell.seed)[0]
         _, inner_held = fold_indices(len(outer_keep), config.folds, cell.seed)[0]
         inner_y = data.train.y.clone()
-        inner_y[outer_keep[inner_held]] += 50 * normal((len(inner_held), 1))
+        inner_y[outer_keep[inner_held]] += 0.1 * normal((len(inner_held), 1))
         inner_changed = replace(data, train=replace(data.train, y=inner_y))
 
         def nested_layer_two(inputs):
@@ -179,17 +180,34 @@ def test_no_label_leak_under_kfold():
         assert not torch.equal(a, b), arm
 
 
+def capture_stack_fits(monkeypatch, validation_offset=None):
+    original = coupled.fit_layer
+    fits = {}
+    calls = []
+    indices = layer = None
+
+    def observe(rows, layer_index, _u):
+        nonlocal indices, layer
+        indices, layer = tuple(rows.tolist()), layer_index
+
+    def track(x, y, xv, yv, *args, **kwargs):
+        candidate = original(x, y, xv, yv, *args, **kwargs)
+        captures = fits.setdefault((indices, layer), [])
+        if validation_offset is not None:
+            offset = validation_offset(indices, layer, len(captures))
+            candidate = replace(candidate, validation=yv + offset)
+        captures.append((candidate, x, xv))
+        calls.append(kwargs["loo"])
+        return candidate
+
+    monkeypatch.setattr(coupled, "fit_layer", track)
+    return observe, fits, calls
+
+
 def test_crossfit_only_layers_feeding_a_belief(monkeypatch):
     cell = smoke_cell()
     data = make_data(cell.task, cell.n, cell.seed)
-    original_fit = coupled.fit_layer
-    calls = []
-
-    def track_fit(*args, **kwargs):
-        calls.append(kwargs["loo"])
-        return original_fit(*args, **kwargs)
-
-    monkeypatch.setattr(coupled, "fit_layer", track_fit)
+    observe, fits, calls = capture_stack_fits(monkeypatch, lambda _, layer, p: 12 - 4 * layer - p)
     for arm, folds, expected in (
         ("S-1000", 2, 1),
         ("A", 2, 4),
@@ -200,12 +218,18 @@ def test_crossfit_only_layers_feeding_a_belief(monkeypatch):
         ("AB-loo", 2, 9),
     ):
         calls.clear()
+        fits.clear()
         config = replace(stack_config(arm, smoke=True), folds=folds)
-        result = fit_stack(data, cell.seed, config)
+        result = fit_stack(data, cell.seed, config, observe_inputs=observe)
         assert len(calls) == expected, (arm, folds)
         for record in result.records:
             score = record["oof_train_r2"]
-            if config.oracle_h or record["layer"] == len(config.updates):
+            layer = record["layer"] - 1
+            if (
+                config.oracle_h
+                or layer == len(config.updates) - 1
+                or record["pass"] != config.updates[layer]
+            ):
                 assert score is None, record
             else:
                 assert math.isfinite(score), record
@@ -310,21 +334,148 @@ def test_determinism():
     assert torch.equal(before, torch.random.get_rng_state())
 
 
-def test_learning_sanity():
-    seed = 2
+def single_index_data():
     U = torch.nn.functional.normalize(normal((1, 10), 40))
     splits = [
         Split(x, (x @ U.T).square(), None)
-        for x in (normal((n, 10), i + 41) for i, n in enumerate((500, 150, 150)))
+        for x in (normal((n, 10), scope) for n, scope in ((500, 41), (100, 50), (150, 43)))
     ]
-    result = fit_stack(Data(*splits, U), seed, StackConfig(300, (2,)))
-    before, after = result.records[0]["alignment"], result.records[-1]["alignment"]
+    return Data(*splits, U)
+
+
+def test_learning_sanity():
+    result = fit_stack(single_index_data(), 2, StackConfig(300, (2,)))
+    assert [r["accepted"] for r in result.records] == [True, True, True]
+    before, after = result.records[0]["alignment"], result.output_record["alignment"]
     assert after > max(0.5, before)
+
+
+def test_acceptance_rejects_harmful_metric_and_preserves_row_headline(monkeypatch):
+    cell = smoke_cell(("A",))
+    data = single_index_data()
+    base = fit_stack(data, cell.seed, StackConfig(300, (0,)))
+    q = torch.eye(10, dtype=DTYPE)[0] - data.U[0, 0] * data.U[0]
+    updates = []
+
+    def harmful(fit, _x):
+        updates.append(fit)
+        return torch.outer(q, q)
+
+    monkeypatch.setattr(coupled, "gradient_metric", harmful)
+    monkeypatch.setattr(run_gate, "make_data", lambda *_: data)
+    monkeypatch.setattr(run_gate, "stack_config", lambda *_: StackConfig(300, (3,)))
+    [row] = run_gate.run_cell((cell, 1, "test"))
+    initial, rejected = row["fits"]
+    assert len(updates) == 1
+    assert initial["accepted"] and not rejected["accepted"]
+    assert rejected["validation_r2"] < initial["validation_r2"]
+    for key in ("validation_r2", "test_r2"):
+        assert row[key] == initial[key] == base.output_record[key]
+
+
+def test_acceptance_stops_harmful_layer_and_propagates_used_metric(monkeypatch):
+    cell = smoke_cell()
+    data = make_data(cell.task, cell.n, cell.seed)
+    offsets = ((3, 2, 2), (7, 6, 6))
+    observe, _, _ = capture_stack_fits(monkeypatch, lambda _, layer, p: offsets[layer][p])
+    metrics = []
+    propagated = []
+    original_block = coupled.initial_block_metric
+
+    def update(_fit, x):
+        metric = torch.diag(torch.arange(1, x.shape[1] + 1, dtype=DTYPE)) + len(metrics)
+        metrics.append(metric)
+        return metric
+
+    def capture_block(v, M_x, *args):
+        propagated.append(M_x)
+        return original_block(v, M_x, *args)
+
+    monkeypatch.setattr(coupled, "gradient_metric", update)
+    monkeypatch.setattr(coupled, "initial_block_metric", capture_block)
+    result = fit_stack(data, cell.seed, stack_config("AB-loo", True), observe_inputs=observe)
+    assert len(result.layers) == 1
+    assert len(result.training_inputs) == 2
+    assert [r["accepted"] for r in result.records] == [True, True, False, False, False, False]
+    assert result.output_record is result.records[1]
+    assert all(r["oof_train_r2"] is None for r in result.records)
+    assert len(metrics) == 4
+    assert len(propagated) == 1 and torch.equal(propagated[0], metrics[0])
+
+
+def test_acceptance_fold_falls_back_to_last_accepted_layer(monkeypatch):
+    cell = smoke_cell()
+    data = make_data(cell.task, cell.n, cell.seed)
+    (keep, held), (other_keep, other_held) = fold_indices(cell.n, 2, cell.seed)
+    stopped = tuple(keep.tolist())
+    other = tuple(other_keep.tolist())
+
+    def validation_offset(indices, layer, _pass):
+        return 4 if indices == stopped and layer == 1 else 3 - layer
+
+    observe, fits, _ = capture_stack_fits(monkeypatch, validation_offset)
+    result = fit_stack(data, cell.seed, stack_config("B", True), observe_inputs=observe)
+    assert len(result.layers) == 3
+    x = data.train.x
+    fallback = fits[stopped, 0][0][0].output.predict(x[held])
+    other_layer1 = fits[other, 0][0][0].output.predict(x[other_held])
+    other_layer2 = fits[other, 1][0][0].output.predict(torch.cat((x[other_held], other_layer1), 1))
+    assert torch.equal(result.training_inputs[2][held, -1:], fallback)
+    assert torch.equal(result.training_inputs[2][other_held, -1:], other_layer2)
+
+
+def test_b_smooth_forwarded_belief_uses_next_alpha(monkeypatch):
+    task = smoke_task(TASK_TABLE["t1b_smooth"])
+    n, seed = 64, 1
+    data = make_data(task, n, seed)
+    config = stack_config("B-smooth", True)
+    observe, fits, _ = capture_stack_fits(monkeypatch)
+    result = fit_stack(data, seed, config, observe_inputs=observe)
+    root = tuple(range(n))
+    first, _, _ = fits[root, 0][0]
+    second, _, validation_inputs = fits[root, 1][0]
+    assert first.output.alpha < 1 == second.output.alpha
+    assert result.records[0]["alpha"] == first.output.alpha
+    assert result.records[0]["validation_r2"] == r2(first.validation, data.val.y)
+    assert result.records[0]["test_r2"] == r2(first.output.predict(data.test.x), data.test.y)
+
+    def smooth_reference(candidate, train_x, y, x):
+        fit = candidate.output
+        A = fit.preact(train_x).abs()
+        alpha = min(10 * fit.alpha, 1)
+        decoder = solve_regularized_normal_equations(A.T @ A, A.T @ y, alpha=(alpha, "trace"))
+        return fit.preact(x).abs() @ decoder
+
+    def check_folds(indices):
+        parent = tuple(indices.tolist())
+        _, layer_two_inputs, _ = fits[parent, 1][0]
+        for keep, held in fold_indices(len(indices), config.folds, seed):
+            keep_rows = indices[keep]
+            candidate, train_x, _ = fits[tuple(keep_rows.tolist()), 0][0]
+            expected = smooth_reference(
+                candidate, train_x, data.train.y[keep_rows], data.train.x[indices[held]]
+            )
+            torch.testing.assert_close(
+                layer_two_inputs[held, -1:], expected, rtol=1e-12, atol=1e-12
+            )
+
+    indices = torch.arange(n)
+    check_folds(indices)
+    for keep, _ in fold_indices(n, config.folds, seed):
+        check_folds(indices[keep])
+    expected_val = smooth_reference(first, data.train.x, data.train.y, data.val.x)
+    torch.testing.assert_close(validation_inputs[:, -1:], expected_val, rtol=1e-12, atol=1e-12)
+    expected_test = smooth_reference(first, data.train.x, data.train.y, data.test.x)
+    test_inputs = torch.cat((data.test.x, expected_test), dim=1)
+    assert result.records[1]["test_r2"] == pytest.approx(
+        r2(second.output.predict(test_inputs), data.test.y)
+    )
+    assert second.forward is second.output
 
 
 def test_resume(monkeypatch):
     cell = smoke_cell(("S-1000",))
-    path = Path(f".ml_gate_resume_{os.getpid()}.json")
+    path = Path(__file__).with_name(f".ml_gate_resume_{os.getpid()}.json")
     try:
         args = {"workers": 1, "threads": 1, "identity": "test"}
         assert run_gate.run_cells([cell], path, {"rows": []}, **args) == 1

@@ -1,8 +1,8 @@
 """Absolute-value layers with analytic metrics and nested cross-fitting."""
 
 import math
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass, field
 from time import perf_counter
 
 import torch
@@ -12,7 +12,7 @@ from leenef.solvers import inverse_from_normal_equations, solve_regularized_norm
 
 from .tasks import DTYPE, Data, subrng
 
-ALPHAS = (1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1)
+ALPHAS = (1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0)
 S_ARMS = ("S-1000", "S-2000", "S-4000", "S-8000")
 ARMS = (
     *S_ARMS,
@@ -21,6 +21,7 @@ ARMS = (
     "B-loo",
     "B-e-lo",
     "B-e-hi",
+    "B-smooth",
     "A+B",
     "AB",
     "AB-loo",
@@ -44,6 +45,7 @@ class StackConfig:
     oracle_x: bool = False
     oracle_h: bool = False
     alphas: tuple[float, ...] = ALPHAS
+    smooth_belief: bool = False
 
 
 def stack_config(arm: str, smoke: bool = False) -> StackConfig:
@@ -57,6 +59,7 @@ def stack_config(arm: str, smoke: bool = False) -> StackConfig:
         "B-loo": ((0, 0, 0), False, False, False),
         "B-e-lo": ((0, 0, 0), False, False, False),
         "B-e-hi": ((0, 0, 0), False, False, False),
+        "B-smooth": ((0, 0, 0), False, False, False),
         "A+B": ((2, 0, 0), True, False, False),
         "AB": ((2, 2, 2), True, False, False),
         "AB-loo": ((2, 2, 2), True, False, False),
@@ -73,6 +76,7 @@ def stack_config(arm: str, smoke: bool = False) -> StackConfig:
         learned_x,
         oracle_x,
         oracle_h,
+        smooth_belief=arm == "B-smooth",
     )
 
 
@@ -186,6 +190,25 @@ def loo_prediction(A: Tensor, D: Tensor, P: Tensor, y: Tensor) -> Tensor:
     return (A @ D - leverage * y) / (1 - leverage).clamp_min_(1e-6)
 
 
+@dataclass
+class LayerFit:
+    output: AbsFit
+    validation: Tensor
+    forward: AbsFit
+    forward_validation: Tensor
+    gram: Tensor | None = None
+
+    def leave_one_out(self, x: Tensor, y: Tensor) -> Tensor:
+        fit = self.forward
+        P = inverse_from_normal_equations(self.gram, alpha=(fit.alpha, "trace"))
+        return torch.cat(
+            [
+                loo_prediction(fit.preact(u).abs_(), fit.D, P, t)
+                for u, t in zip(x.split(CHUNK), y.split(CHUNK), strict=True)
+            ]
+        )
+
+
 def fit_layer(
     x: Tensor,
     y: Tensor,
@@ -197,7 +220,8 @@ def fit_layer(
     alphas: tuple[float, ...],
     *,
     loo: bool = False,
-) -> tuple[AbsFit, Tensor, Tensor | None]:
+    smooth: bool = False,
+) -> LayerFit:
     W = e * g[:, None]
     b = -(W * x[(c * len(x)).long()]).sum(dim=1)
     gram = x.new_zeros((len(e), len(e)))
@@ -211,16 +235,12 @@ def fit_layer(
     pv = pv.reshape(len(xv), len(alphas), y.shape[1])
     best = (pv - yv[:, None]).square().mean(dim=(0, 2)).argmin().item()
     fit = AbsFit(W, b, Ds[best], alphas[best])
-    pt = None
-    if loo:
-        P = inverse_from_normal_equations(gram, alpha=(fit.alpha, "trace"))
-        pt = torch.cat(
-            [
-                loo_prediction(fit.preact(u).abs_(), fit.D, P, t)
-                for u, t in zip(x.split(CHUNK), y.split(CHUNK), strict=True)
-            ]
-        )
-    return fit, pv[:, best], pt
+    belief_fit, belief_pv = fit, pv[:, best]
+    if smooth and fit.alpha < 1:
+        target_alpha = min(10 * fit.alpha, 1.0)
+        j = next(i for i, alpha in enumerate(alphas) if math.isclose(alpha, target_alpha))
+        belief_fit, belief_pv = AbsFit(W, b, Ds[j], alphas[j]), pv[:, j]
+    return LayerFit(fit, pv[:, best], belief_fit, belief_pv, gram if loo else None)
 
 
 def fold_indices(n: int, folds: int, seed: int) -> list[tuple[Tensor, Tensor]]:
@@ -262,24 +282,15 @@ def layer_input(x: Tensor, belief: Tensor | None) -> Tensor:
     return x if belief is None else torch.cat((x, belief), dim=1)
 
 
-def prefix_predictions(
-    stages: list[list[AbsFit]], x: Tensor, h: Tensor | None, *, all_passes: bool = True
-) -> list[list[Tensor]]:
-    belief = None
-    out = []
-    for stage in stages:
-        u = layer_input(x, belief)
-        pred = [fit.predict(u) for fit in (stage if all_passes else stage[-1:])]
-        out.append(pred)
-        belief = h if h is not None else pred[-1]
-    return out
-
-
 @dataclass
 class StackResult:
-    stages: list[list[AbsFit]]
-    records: list[dict]
-    training_inputs: list[Tensor]
+    layers: list[AbsFit] = field(default_factory=list)
+    records: list[dict] = field(default_factory=list)
+    training_inputs: list[Tensor] = field(default_factory=list)
+
+    @property
+    def output_record(self) -> dict:
+        return next(record for record in reversed(self.records) if record["accepted"])
 
 
 def fit_stack(
@@ -297,57 +308,47 @@ def fit_stack(
     xv, yv, hv = data.val.x, data.val.y, data.val.h
     xt, yt, ht = data.test.x, data.test.y, data.test.h
 
-    def train(indices: Tensor, depth: int, *, record: bool = False) -> StackResult:
+    def train(indices: Tensor, depth: int, result: StackResult | None = None) -> Iterator[AbsFit]:
         x_fit, y_fit = x[indices], y[indices]
-        h_fit = h[indices] if config.oracle_h else None
-        oof_depth = 0 if config.oracle_h else depth - 1
-        oof = []
-        if config.crossfit == "kfold" and oof_depth:
-            oof = [
-                [torch.empty_like(y_fit) for _ in range(t + 1 if record else 1)]
-                for t in config.updates[:oof_depth]
-            ]
-            for keep, held in fold_indices(len(indices), config.folds, seed):
-                upstream = train(indices[keep], oof_depth)
-                predictions = prefix_predictions(
-                    upstream.stages,
-                    x_fit[held],
-                    None if h_fit is None else h_fit[held],
-                    all_passes=record,
-                )
-                for layer_oof, layer_pred in zip(oof, predictions, strict=True):
-                    for pass_oof, pass_pred in zip(layer_oof, layer_pred, strict=True):
-                        pass_oof[held] = pass_pred
-
-        stages, records, training_inputs = [], [], []
+        folds = []
         belief = val_belief = test_belief = None
+        best_layer_mse = float("inf")
+        C_x = covariance(x_fit) if result is not None or depth > 1 else None
         M_x = identity
-        C_x = covariance(x_fit) if record or depth > 1 else None
         for layer, updates in enumerate(config.updates[:depth]):
             u, uv = layer_input(x_fit, belief), layer_input(xv, val_belief)
-            ut = layer_input(xt, test_belief) if record else None
+            ut = layer_input(xt, test_belief) if result is not None else None
             v, g, c = shared_features(seed, layer, config.width, u.shape[1])
             C_h = covariance(belief) if layer else None
             M = initial_block_metric(v, M_x, C_x, C_h, config.rho) if layer else oracle_metric
-            stage = []
-            if record:
-                training_inputs.append(u)
+            layer_records = []
+            best_fit_mse = float("inf")
+            if result is not None:
+                result.training_inputs.append(u)
             if observe_inputs is not None:
                 observe_inputs(indices, layer, u)
-            feeds_belief = layer < oof_depth
             for pass_index in range(updates + 1):
                 start = perf_counter()
                 e = encoders(v, M)
-                need_loo = config.crossfit == "loo" and feeds_belief
-                fit, pv, loo = fit_layer(u, y_fit, uv, yv, e, g, c, config.alphas, loo=need_loo)
+                candidate = fit_layer(
+                    u,
+                    y_fit,
+                    uv,
+                    yv,
+                    e,
+                    g,
+                    c,
+                    config.alphas,
+                    loo=config.crossfit == "loo" and layer < depth - 1 and not config.oracle_h,
+                    smooth=config.smooth_belief,
+                )
                 seconds = perf_counter() - start
-                stage.append(fit)
-                if record:
+                fit, pv = candidate.output, candidate.validation
+                mse = (pv - yv).square().mean().item()
+                accepted = pass_index == 0 or mse < best_fit_mse
+                if result is not None:
                     pred_test = fit.predict(ut)
-                    pred_oof = (
-                        (loo if need_loo else oof[layer][pass_index]) if feeds_belief else None
-                    )
-                    records.append(
+                    layer_records.append(
                         {
                             "layer": layer + 1,
                             "pass": pass_index,
@@ -355,7 +356,8 @@ def fit_stack(
                             "fit_seconds": seconds,
                             "validation_r2": r2(pv, yv),
                             "test_r2": r2(pred_test, yt),
-                            "oof_train_r2": None if pred_oof is None else r2(pred_oof, y_fit),
+                            "accepted": accepted,
+                            "oof_train_r2": None,
                             "energy_x": row_energy(e[:, :d], C_x).mean().item(),
                             "energy_belief": None
                             if C_h is None
@@ -364,20 +366,64 @@ def fit_stack(
                             "h_correlation": None if ht is None else pearson(pred_test, ht),
                         }
                     )
+                if not accepted:
+                    break
+                selected, best_fit_mse, used_metric = candidate, mse, M
+                if result is not None:
+                    selected_test = pred_test
                 if pass_index < updates:
                     M = gradient_metric(fit, u)
-            stages.append(stage)
-            if layer < depth - 1:
-                if config.oracle_h:
-                    belief, val_belief, test_belief = h_fit, hv, ht
+            keep_layer = layer == 0 or best_fit_mse < best_layer_mse
+            if result is not None:
+                if not keep_layer:
+                    for record in layer_records:
+                        record["accepted"] = False
+                elif layer and not config.oracle_h:
+                    result.output_record["oof_train_r2"] = r2(belief, y_fit)
+                result.records.extend(layer_records)
+            if not keep_layer:
+                return
+            if result is not None:
+                result.layers.append(selected.output)
+            best_layer_mse = best_fit_mse
+            yield selected.forward
+            if layer == depth - 1:
+                return
+            if config.oracle_h:
+                belief, val_belief, test_belief = h[indices], hv, ht
+            else:
+                if config.crossfit == "loo":
+                    belief = selected.leave_one_out(u, y_fit)
                 else:
-                    belief = loo if config.crossfit == "loo" else oof[layer][-1]
-                    val_belief = pv
-                    test_belief = pred_test if record else None
-                if config.oracle_x:
-                    M_x = oracle_metric
-                elif config.learned_x:
-                    M_x = gradient_metric(fit, u)[:d, :d]
-        return StackResult(stages, records, training_inputs)
+                    if not folds:
+                        folds = [
+                            (held, train(indices[keep], depth - 1))
+                            for keep, held in fold_indices(len(indices), config.folds, seed)
+                        ]
+                    oof = torch.empty_like(y_fit)
+                    for held, upstream in folds:
+                        # An exhausted fold keeps forwarding its last accepted belief.
+                        fold_fit = next(upstream, None)
+                        prior = None if belief is None else belief[held]
+                        oof[held] = (
+                            prior
+                            if fold_fit is None
+                            else fold_fit.predict(layer_input(x_fit[held], prior))
+                        )
+                    belief = oof
+                val_belief = selected.forward_validation
+                if result is not None:
+                    test_belief = (
+                        selected_test
+                        if selected.forward is selected.output
+                        else selected.forward.predict(ut)
+                    )
+            if config.oracle_x:
+                M_x = oracle_metric
+            elif config.learned_x:
+                M_x = identity if used_metric is None else used_metric[:d, :d]
 
-    return train(torch.arange(len(x)), len(config.updates), record=True)
+    result = StackResult()
+    for _ in train(torch.arange(len(x)), len(config.updates), result):
+        pass
+    return result

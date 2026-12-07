@@ -61,7 +61,11 @@ def run_cell(job: tuple[Cell, int, str]) -> list[dict]:
         elif arm == "G":
             records = [fit_gated(data, cell.seed, config)]
         else:
-            records = fit_stack(data, cell.seed, config).records
+            stack = fit_stack(data, cell.seed, config)
+            records, output = stack.records, stack.output_record
+        if arm in ("MLP", "G"):
+            output = records[0]
+            output["accepted"] = True
         wall = perf_counter() - start
         rows.append(
             {
@@ -74,8 +78,8 @@ def run_cell(job: tuple[Cell, int, str]) -> list[dict]:
                 "code_identity": identity,
                 "hardware": hardware,
                 "wall_seconds": wall,
-                "validation_r2": records[-1]["validation_r2"],
-                "test_r2": records[-1]["test_r2"],
+                "validation_r2": output["validation_r2"],
+                "test_r2": output["test_r2"],
                 "fits": records,
             }
         )

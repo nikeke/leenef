@@ -209,6 +209,7 @@ def criteria(rows: list[dict], table: dict[str, Task]) -> list[tuple[str, str, s
             add("Cross-fit", f"{arm}-loo", arm, margin=0.02)
         for arm in ("B-e-lo", "B-e-hi"):
             add("Energy", arm, "B")
+        add("Belief smoothness", "B-smooth", "B")
     return out
 
 
