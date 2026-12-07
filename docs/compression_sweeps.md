@@ -1227,6 +1227,64 @@ unchanged.  Both were intended probes that did not run.
   $\rho = 0.1$ and $\rho = 0.6$ and scored frozen (`pre200-rho0.1`,
   `pre200-rho0.6`).
 
+### Implementation and launch
+
+- Center pools draw with replacement from the pooled training rows;
+  the separate round-specific 300000-row statistics cap draws without
+  replacement. Round snapshots and fits are checkpointed independently.
+  Saved banks are encoder rows, biases, and gains in that order
+  (little-endian float64); the reported size is for those tensors, not
+  a standalone codec file.
+- `bp200` initializes its readout with the full training ridge solve and
+  includes the final partial minibatch in each shuffled epoch. L-BFGS
+  uses the per-row ridge objective with the detached ridge and readout
+  for its gradient; it checks relative decrease on accepted iterates.
+  The ECG autocorrelations use centered samples and normalize every
+  lag by the lag-zero sum of squares. Prefix/prior differences use a
+  common suffix starting at `window + 500`, alongside per-segment rates
+  that include the uniform prefix's cost.
+- The commands `prepare`, `freeze`, `evaluate`, and `summarize` can
+  run separately. `prepare` never reads evaluation streams. `freeze`
+  verifies all five preparation journals and artifact hashes and seals
+  them in `frozen.json`; `evaluate` refuses to score without that file.
+  Numerical fit failures are persisted and affect only contrasts with
+  a missing or failed pair. Checkpoint verification and unexpected
+  errors stop the runner rather than being counted as statistical
+  failures.
+
+The pre-launch check revises the earlier cost estimate. With three
+threads, a 200-unit, 100-round selection on unregistered Hénon streams
+took 210 s; frozen and resumed-turnover scoring took 1.6 s and 66 s
+per 100000 symbols, respectively. At the full ECG training-row count,
+an unregistered recipe using shifted training prefixes took about
+19 s per steady-state Adam epoch and 6 s per L-BFGS iteration after
+startup, including extra line-search trials. Extrapolating those
+measurements and CT-2 scorer times to the fixed two-lane schedule
+suggests roughly 17–19 hours if most polishes approach the 500-iteration
+cap; early convergence can shorten preparation, and later line-search
+costs may vary. No CT-3 evaluation stream was used for these checks.
+
+From the pinned `run/ct-3` checkout, launch on AC with output and ECG
+data outside that checkout:
+
+```bash
+env -u LD_PRELOAD PYTHON=/absolute/path/to/leenef/venv/bin/python \
+  bash benchmarks/compression/run_ct3.sh /absolute/path/to/ct3-output \
+  /absolute/path/to/leenef/.worktrees/compression/data/physionet_mitdb
+```
+
+The driver uses two three-thread lanes on this host, runs all preparation
+before any evaluation, and writes per-family stage logs. Resume with the same
+command, checkout, affinity, and output directory. Run the watchdog separately
+from the same pinned checkout; it watches the active phase, reports stalls,
+and verifies the final summary against the journals:
+
+```bash
+env -u LD_PRELOAD PYTHONPATH="$PWD/src:$PWD" /absolute/path/to/leenef/venv/bin/python \
+  -u -m benchmarks.compression.watch_ct3 --out /absolute/path/to/ct3-output \
+  --identity "$(git rev-parse HEAD)"
+```
+
 ### Queued after CT-3 (not registered)
 
 - *Regime switch.*  Frozen and resumed banks crossed with full and

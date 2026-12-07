@@ -36,6 +36,77 @@ def _rng(seed: int, domain: str) -> torch.Generator:
 
 
 @dataclass(frozen=True)
+class Bank:
+    encoders: Tensor
+    bias: Tensor
+    gain: Tensor
+
+    @classmethod
+    def from_layer(cls, layer: NEFLayer) -> Bank:
+        return cls(*(value.detach().clone() for value in (layer.encoders, layer.bias, layer.gain)))
+
+    def load_into(self, layer: NEFLayer) -> None:
+        for source, target in zip(
+            (self.encoders, self.bias, self.gain),
+            (layer.encoders, layer.bias, layer.gain),
+            strict=True,
+        ):
+            if source.shape != target.shape or not torch.isfinite(source).all():
+                raise ValueError("invalid initial bank tensor")
+            target.copy_(source)
+        if not (layer.gain > 0).all():
+            raise ValueError("initial bank gains must be positive")
+
+
+def _initial_layer(cfg: BlockConfig, windows: Tensor, bank: Bank | None) -> NEFLayer:
+    layer = NEFLayer(
+        cfg.window,
+        cfg.bank_width if bank is None else cfg.width,
+        1,
+        gain=(0.5, 2.0),
+        rng=_rng(cfg.model_seed, "initial_bank"),
+        centers=windows[: cfg.warmup] if bank is None else None,
+    ).double()
+    if bank is None:
+        layer.prune(torch.arange(cfg.width))
+    else:
+        bank.load_into(layer)
+    return layer
+
+
+def _mutation(
+    bank: Bank, parents: Tensor, directions: Tensor, centers: Tensor, rho: float
+) -> Bank:
+    enc = bank.encoders[parents] + rho * directions
+    enc = enc / enc.norm(dim=1, keepdim=True)
+    gain = bank.gain[parents]
+    offset = -bank.bias[parents] / gain
+    new_offset = offset + rho * ((centers * enc).sum(dim=1) - offset)
+    return Bank(enc, -gain * new_offset, gain)
+
+
+def append_mutation(
+    layer: NEFLayer,
+    n: int,
+    centers: Tensor,
+    seed: int,
+    event: int,
+    rho: float,
+    *,
+    domain: str = "",
+) -> None:
+    directions = _rng(seed, f"{domain}directions:{event}")
+    center_rng = _rng(seed, f"{domain}centers_gains:{event}")
+    parents = torch.randint(layer.n_neurons, (n,), generator=directions)
+    noise = make_encoders(n, layer.d_in, rng=directions).to(layer.encoders)
+    chosen = centers[torch.randint(len(centers), (n,), generator=center_rng)]
+    bank = _mutation(Bank(layer.encoders, layer.bias, layer.gain), parents, noise, chosen, rho)
+    layer.grow(bank.encoders, bias=bank.bias, gain=bank.gain)
+    # grow validates tensor gains via float32; restore the exact parent gains.
+    layer.gain[-n:].copy_(bank.gain)
+
+
+@dataclass(frozen=True)
 class BlockConfig:
     window: int
     width: int
@@ -119,6 +190,20 @@ class BlockResult:
     variance_replay_rows: int = 0
     refreshes: int = 0
     max_replay_feature_elements: int = 0
+    stats: DecoderStats | None = None
+
+
+@dataclass(frozen=True)
+class Moments:
+    gram: Tensor
+    cross: Tensor
+    rows: int
+
+
+@dataclass(frozen=True)
+class DecoderStats:
+    mean: Moments
+    variance: Moments
 
 
 def _mixed_bits(grid: UniformQuantizer, symbols: Tensor, mean: Tensor, variance: Tensor) -> Tensor:
@@ -134,8 +219,27 @@ def score_blocks(
     cfg: BlockConfig,
     *,
     block_finished: Callable[[int], None] | None = None,
+    initial_bank: Bank | None = None,
+    turnover_start: int | None = None,
+    mutation_scale: float | None = None,
+    prior: DecoderStats | None = None,
+    capture_stats: bool = False,
 ) -> BlockResult:
     _validate_stream(symbols)
+    if initial_bank is not None and cfg.method not in ("fixed", "turnover", "randkeep"):
+        raise ValueError("initial banks require a fixed or turnover method")
+    if turnover_start is not None and (
+        cfg.method not in _TURNOVER or turnover_start < 1 or turnover_start % cfg.block
+    ):
+        raise ValueError("turnover_start requires turnover and block alignment")
+    if mutation_scale is not None and (cfg.method != "turnover" or not 0 < mutation_scale < 1):
+        raise ValueError("mutation requires OBS turnover and a scale in (0, 1)")
+    if (prior is not None or capture_stats) and (
+        cfg.method != "fixed" or cfg.history is not None or cfg.variance_alpha is None
+    ):
+        raise ValueError("a prior or captured statistics requires a fixed bank with variance")
+    if prior is not None and capture_stats:
+        raise ValueError("capture statistics from a cold run, not a run with a prior")
     reconstructed = grid.reconstruct(symbols)
     n_prefix = min(len(symbols), cfg.window + cfg.warmup)
     bits = torch.full((len(symbols),), grid.n_bits, dtype=torch.float64)
@@ -146,6 +250,8 @@ def score_blocks(
     variance_factorizations: Counter[int] = Counter()
     replay_rows = variance_replay_rows = floor_hits = refreshes = max_replay_features = turn = 0
     if not mean.numel():
+        if capture_stats:
+            raise ValueError("cannot capture variance statistics without scored targets")
         return BlockResult(PrequentialResult(bits, mean, variance), retained, 0, {}, 0)
 
     x = reconstructed[:-1].unfold(0, cfg.window, 1)
@@ -153,15 +259,7 @@ def score_blocks(
     layer = None
     pairs = torch.triu_indices(cfg.window, cfg.window) if cfg.method == "ar2" else None
     if cfg.method not in ("ar", "ar2"):
-        layer = NEFLayer(
-            cfg.window,
-            cfg.bank_width,
-            1,
-            gain=(0.5, 2.0),
-            rng=_rng(cfg.model_seed, "initial_bank"),
-            centers=x[: cfg.warmup],
-        ).double()
-        layer.prune(torch.arange(cfg.width))
+        layer = _initial_layer(cfg, x, initial_bank)
 
     def encode(windows: Tensor) -> Tensor:
         if layer is not None:
@@ -194,6 +292,13 @@ def score_blocks(
     variance_alpha = (cfg.variance_alpha, "trace") if cfg.variance_alpha is not None else None
     log_errors = y.new_empty(len(y)) if variance_alpha is not None else None
     var_gram = var_cross = None
+    if prior is not None:
+        for col in (prior.mean, prior.variance):
+            if col.gram.shape != gram.shape or col.cross.shape != cross.shape or col.rows < 1:
+                raise ValueError("invalid decoder prior")
+        gram.add_(prior.mean.gram)
+        cross.add_(prior.mean.cross)
+        var_gram, var_cross = prior.variance.gram.clone(), prior.variance.cross.clone()
     state = cfg.initial_variance
     floor = grid.delta**2 / 12
     if variance_alpha is not None:
@@ -230,7 +335,7 @@ def score_blocks(
         bits[token_slice] = _mixed_bits(grid, symbols[token_slice], predict, var)
         mean[start - cfg.warmup : stop - cfg.warmup] = predict
         variance[start - cfg.warmup : stop - cfg.warmup] = var
-        if stop == len(x):
+        if stop == len(x) and not capture_stats:
             if block_finished is not None:
                 block_finished(cfg.window + stop)
             break
@@ -244,19 +349,22 @@ def score_blocks(
         if (
             layer is not None
             and cfg.method in _TURNOVER
+            and (turnover_start is None or scored >= turnover_start)
             and scored % period == 0
             and (cfg.freeze_after is None or scored <= cfg.freeze_after)
         ):
             turn += 1
             candidates = cfg.width if cfg.candidates is None else cfg.candidates
-            proposals = make_encoders(
-                candidates, cfg.window, rng=_rng(cfg.model_seed, f"directions:{turn}")
-            )
-            layer.grow(
-                proposals,
-                centers=x[max(first, stop - cfg.period) : stop],
-                rng=_rng(cfg.model_seed, f"centers_gains:{turn}"),
-            )
+            centers = x[max(first, stop - cfg.period) : stop]
+            if mutation_scale is None:
+                proposals = make_encoders(
+                    candidates, cfg.window, rng=_rng(cfg.model_seed, f"directions:{turn}")
+                )
+                layer.grow(
+                    proposals, centers=centers, rng=_rng(cfg.model_seed, f"centers_gains:{turn}")
+                )
+            else:
+                append_mutation(layer, candidates, centers, cfg.model_seed, turn, mutation_scale)
             if cfg.replay_window is not None:
                 first = max(0, stop - cfg.replay_window)
             gram, cross = moments(first, stop, y, chunk=cfg.replay_chunk)
@@ -309,6 +417,10 @@ def score_blocks(
         if block_finished is not None:
             block_finished(cfg.window + stop)
 
+    stats = None
+    if capture_stats:
+        assert var_gram is not None and var_cross is not None
+        stats = DecoderStats(Moments(gram, cross, len(x)), Moments(var_gram, var_cross, len(mean)))
     return BlockResult(
         PrequentialResult(bits, mean, variance),
         retained,
@@ -319,4 +431,5 @@ def score_blocks(
         variance_replay_rows,
         refreshes,
         max_replay_features,
+        stats,
     )

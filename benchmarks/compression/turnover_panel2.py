@@ -24,7 +24,7 @@ from . import ecg
 from .baselines import AdaptiveCategorical
 from .quantization import UniformQuantizer
 from .run_henon_pilot import _ROOT, _bytes, _clean_identity, _write_atomic
-from .turnover import BlockConfig, Method, score_blocks, sub_seed
+from .turnover import Bank, BlockConfig, DecoderStats, Method, score_blocks, sub_seed
 from .turnover_panel import (
     CAL_SEEDS,
     SOURCES,
@@ -183,7 +183,19 @@ def _load_inputs(family: str, data: Path) -> Inputs:
     return Inputs(ecg.GRID, 1.0, cal, eval_streams, tuple(skipped))
 
 
-def _score(cell: Cell | None, symbols: Tensor, inputs: Inputs, seed: int) -> dict:
+def _score(
+    cell: Cell | None,
+    symbols: Tensor,
+    inputs: Inputs,
+    seed: int,
+    *,
+    bank: Bank | None = None,
+    mutation_scale: float | None = None,
+    turnover_start: int | None = None,
+    prior: DecoderStats | None = None,
+    warmup: int | None = None,
+    common_suffix: int | None = None,
+) -> dict:
     started = perf_counter()
     split_at = min(TIMING_SPLIT, len(symbols))
     boundary_seconds = None
@@ -203,7 +215,20 @@ def _score(cell: Cell | None, symbols: Tensor, inputs: Inputs, seed: int) -> dic
         bits = torch.cat((head, coder.score_symbols(symbols[split_at:])))
     else:
         cfg = cell.config(inputs.variance, seed)
-        result = score_blocks(symbols, inputs.grid, cfg, block_finished=finished)
+        if warmup is not None:
+            cfg = replace(cfg, warmup=warmup)
+        if turnover_start is not None:
+            cfg = replace(cfg, early_until=0)
+        result = score_blocks(
+            symbols,
+            inputs.grid,
+            cfg,
+            block_finished=finished,
+            initial_bank=bank,
+            mutation_scale=mutation_scale,
+            turnover_start=turnover_start,
+            prior=prior,
+        )
         bits = result.scores.bits
         extra = {
             "mean_factorizations": result.factorizations,
@@ -223,6 +248,8 @@ def _score(cell: Cell | None, symbols: Tensor, inputs: Inputs, seed: int) -> dic
             extra["steady_state_cross_elements"] = columns * cfg.width
             extra["predictor_madds_per_symbol"] = cfg.width * (cfg.window + columns)
     seconds = perf_counter() - started
+    if common_suffix is not None:
+        extra["common_suffix_bps"] = float(bits[common_suffix:].mean())
     return {
         **extra,
         "bps": float(bits.mean()),
