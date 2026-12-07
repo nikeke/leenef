@@ -204,6 +204,57 @@ with global mean pooling.  Generalize: local windows → fixed neurons →
   which directly attacks the "feedback noise compounds" failure of greedy
   recurrent NEF.
 
+### Idea E — learn the hidden represented variable by sensitivity feedback
+
+Status: one feasibility pilot (below); not specified, not in gate G1.
+
+B forwards the layer's prediction of `y`.  That is the wrong variable
+for a composition `y = g(h(x))`: the reader needs `h`, and a belief gets
+*worse* as a proxy for `h` as it gets better at predicting `y`.  E lets
+the hidden population decode its own variable `z = A_1 D_z` (encoders
+still fixed), initialized at the ridge decode of `y`, and improves `D_z`
+by Gauss–Newton steps:
+
+1. fit layer 2 on `(x, z)`; take its leave-one-out residual `r` and its
+   closed-form sensitivity `J_i = ∂f_2/∂z` at each training point (the
+   belief column of the same per-sample gradient that §Idea A averages);
+2. solve one weighted ridge problem for a decoder correction,
+   `ΔD_z = (B^T B + reg I)^{-1} B^T r` with `B = diag(J) A_1`;
+3. keep the step only if validation improves (the acceptance rule),
+   else stop.
+
+Every step is a ridge solve on fixed activities, and `B^T B`, `B^T r`
+are additive statistics.  This is target propagation aimed at the
+low-dimensional *represented variable* instead of at activities — the
+part of NEF the earlier target-prop attempts skipped, and the reason
+they needed gradient steps on encoders and an inverse of `abs`.  It does
+send a `k`-dimensional signal from layer 2 to layer 1, so P2's "no
+gradient flow between layers" becomes "no gradient *steps*"; that
+change of wording has to be owned if E is adopted.  In NEF terms it is
+an error signal on a decoded variable, scaled by the downstream
+population's local gain.
+
+Pilot (seed 777, off-protocol; `N = 4000`, width 1000 per layer, layer-1
+alpha 0.1, in-sample corrections on top of a leave-one-out start):
+
+| Task | Step | test `R^2` | corr(`z`, `h`) on test |
+|---|---|---|---|
+| `t2b_sin` | 0 (B with the best belief) | 0.680 | 0.889 |
+| `t2b_sin` | 1 | 0.773 | 0.937 |
+| `t2b_sin` | 2–8 | 0.772–0.774 | 0.939–0.940 |
+| `t2a_cubic` | 0 | 0.447 | 0.864 |
+| `t2a_cubic` | 1 | rejected | — |
+
+Ceiling check on `t2b_sin`: regressing the **true** `h` on the same
+fixed layer gives test correlation 0.951 at width 1000 and 0.986 at
+width 4000.  So one closed-form step took the hidden variable from 0.889
+almost to what that layer can represent at all (0.94 of 0.951), and the
+remaining gap to the oracle belongs to the fixed layer's capacity for
+the hidden feature, not to the feedback rule.  Open points: why the
+first step is rejected on the heavy-tailed cubic target; honest
+cross-fitting of the corrected variable; whether widening layer 1 or a
+second hidden coordinate moves the ceiling; a `k > 1` hidden variable.
+
 ### NEF and biological readings
 
 Read against the guiding preference in §0:
