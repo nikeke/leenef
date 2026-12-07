@@ -228,11 +228,12 @@ model fitted on the full training set.  Training inputs come from one of:
 | `MLP` | gradient-trained reference, §6 |
 
 Recorded after **every** fit of the full-data model (layer, pass):
-selected alpha; validation and test `R^2`; for layers that feed a next
-layer, `R^2` of the cross-fitted training prediction against the noisy
-training targets next to the validation `R^2` against noisy validation
-targets (optimism check; `None` for the last layer, which is never
-cross-fitted, and for layers followed by an oracle belief); the
+selected alpha; validation and test `R^2`; for the accepted fit of a
+layer that feeds a next layer, `R^2` of the cross-fitted training
+prediction (the belief actually forwarded) against the noisy training
+targets next to the validation `R^2` against noisy validation targets
+(optimism check; `None` for every other fit, for the last layer, which
+is never cross-fitted, and for layers followed by an oracle belief); the
 two realized block energies; metric spectrum summary (effective rank
 `exp(entropy of normalized eigenvalues)`, top-eigenvalue share);
 where defined, subspace alignment `tr(U M_x U^T) / tr(M_x)` **and**
