@@ -1,8 +1,9 @@
 # Multi-layer gate G1 — synthetic falsification spec
 
-Status: **implemented at `dd7d09f` against the pre-amendment text; not
-yet run.**  Amendment 1 (§12) changes the composition rule and is not
-yet implemented.  Background and vocabulary:
+Status: **implemented at `cc36a18`, including Amendment 1 (§12); not yet
+run.**  A timing-only probe after the amendment (scores not read) took
+72 s for one `N = 4000` cell with 16 arms, 3 threads, idle machine.
+Background and vocabulary:
 [`multilayer_ideas.md`](multilayer_ideas.md).  This file is the single
 source of truth for the implementer and the reviewers.  It incorporates
 one science review (§10).
