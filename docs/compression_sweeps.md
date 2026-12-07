@@ -809,3 +809,192 @@ but Lorenz.  It does not on Hénon at 200 units, where turnover is worth
 slightly less than a fourfold width.  Nothing here establishes a
 width-equivalence factor, a rate floor, a time advantage or a file
 size.
+
+### Post hoc reading of CT-2 and exploratory probes 17–20 (2026-12-07)
+
+Everything in this subsection is exploratory.  The probes
+(`explorations/compression/probe17…20`, shared code in `ct3lib.py`)
+used non-evaluation streams only: calibration seeds 100–102 at 100000
+symbols and ECG records 100, 112, 208.  These are not held-out streams:
+the grids, windows and ridges were calibrated on the same identifiers,
+and each number below rests on one or two test streams.  The probe
+scorer reproduces archived CT-2 rows to rounding with CT-2 settings;
+its other paths were reviewed for correctness after the runs (GPT-6.2
+Sol: causality, replay, mutation and offline selection verified; the
+findings that limit interpretation are stated where they apply).
+
+**Reading of CT-2.**
+
+- The effect is selection: random retention with the same candidates
+  gives nothing, and the gain grows with time while random banks stop
+  improving after about 15000 symbols.
+- Turnover at 200 units is worth a random bank of roughly 4 (Hénon,
+  window 4) to more than 8 times the width (Mackey–Glass and Rössler,
+  window 20; ECG).  The ordering by window length is suggestive only
+  (four sources, confounded with the source).
+- Capacity is no longer the limit above about 400 units; `T800` adds at
+  most 0.05 bits to `T400` and loses on ECG.
+- Absolute level: the entropy of the observation noise alone is about
+  1.8, 1.6, 1.8 and 2.0 bits (Mackey–Glass, Lorenz, Rössler, Hénon;
+  quantized Gaussian of the registered noise scale), a bound no
+  predictor from noisy lags can reach.  The best arms are at 2.06–2.22
+  in the last segment on the first three and 2.78 on Hénon.  On Hénon
+  `ar2`'s 3.17 is what the exact map applied to noisy lags gives
+  (noise amplified by the map's derivative); the leenef arms beat it by
+  filtering, and the remaining gap is largest there.
+
+**Probe 17: what turnover needs** (whole-stream bits; mean of two test
+streams, ECG records 112 / 208 shown separately).
+
+| arm | Mackey–Glass | Lorenz | Rössler | Hénon | ECG 112 / 208 |
+|---|---:|---:|---:|---:|---:|
+| `fixed-800` | 2.889 | 2.609 | 2.364 | 3.036 | 3.401 / 3.796 |
+| `T200` (CT-2) | 2.290 | 2.452 | 2.208 | 3.046 | 3.257 / 3.745 |
+| `T200-freeze` | 2.372 | 2.492 | 2.242 | 3.073 | 3.276 / 3.761 |
+| one-shot prune 3200→200 at 4000 | 2.674 | 2.637 | 2.370 | 3.156 | 3.333 / 3.838 |
+| one-shot prune 3200→200 at 20000 | 2.562 | 2.539 | 2.326 | 3.069 | 3.329 / 3.827 |
+| `T200`, events at 200…4000, then 8000, 16000, … | 2.455 | 2.549 | 2.274 | 3.123 | 3.282 / 3.793 |
+| `T200`, mutation candidates | 2.173 | 2.418 | 2.197 | 3.027 | 3.222 / 3.706 |
+| `T200`, half fresh, half mutation | 2.187 | 2.413 | 2.189 | 3.024 | 3.225 / 3.704 |
+| `T200`, AGOP-shaped directions | 2.391 | 2.563 | 2.306 | 2.972 | 3.240 / 3.699 |
+| `T200`, AGOP with power 1/2 | 2.228 | 2.456 | 2.223 | 3.000 | 3.241 / 3.700 |
+| donor bank (other stream's `T200`), frozen | 2.181 | 2.398 | 2.164 | 3.008 | 3.250 / 3.878 |
+| donor bank, CT-2 early events, then doubling | 2.268 | 2.483 | 2.228 | 3.082 | 3.242 / 3.761 |
+
+- *Iteration matters.*  Pruning a 3200-unit random bank once to 200
+  units after 20000 targets is worse than `T200-freeze` after that
+  point in all ten comparisons (+0.03 to +0.31 bits), at about thirty
+  times the time.  The earlier failed attempts at "remove the
+  low-contributing neurons" were of this one-shot kind.
+- *The number of screening events matters.*  Replacing the 96 late
+  events by 4 loses more than freezing at 20000 does; the events
+  between 4000 and 20000 targets carry most of the gain.
+- *Where candidates come from matters.*  Perturbing surviving units
+  (direction $e + 0.3u$, offset moved 30 % towards a recent center)
+  beats fresh random candidates in all ten comparisons, by 0.004 to
+  0.12 bits; with it a 200-unit bank reaches the CT-2 level of 400
+  units on Mackey–Glass.  AGOP-shaped directions help at window 4 and
+  on ECG record 208 and hurt at windows 8–20.
+- *Selected banks transfer.*  The final `T200` bank of one stream,
+  frozen and given a cold decoder on another seed of the same
+  generator, beats `T200` run on that stream itself on all four
+  synthetic sources, in the time of `fixed-200`.  From ECG record 100
+  it transfers to record 112 (3.250 against 3.257 online) and fails on
+  record 208 (3.878, worse than `fixed-800`).
+- *Early turnover damages a good bank.*  Resuming turnover from the
+  donor bank with CT-2's early schedule (every 200 targets from the
+  start) is worse than leaving it frozen on the synthetic sources: OBS
+  on a few hundred rows discards units that are good in the long run.
+
+**Probes 18 and 20: banks selected offline on two other streams** (100
+rounds of 200 mutation candidates and OBS on the pooled rows; frozen;
+cold decoder).  Probe 18 completed only its first fold (test stream
+100; a scripting error stopped the later arms); probe 20 covers test
+stream 102 / record 208.
+
+| test stream | arm | Mackey–Glass | Lorenz | Rössler | Hénon | ECG |
+|---|---|---:|---:|---:|---:|---:|
+| 100 | `T200` online (probe 17) | 2.273 | 2.461 | 2.220 | 3.047 | 3.124 |
+| 100 | `T200` online, mutation | 2.168 | 2.442 | 2.235 | 3.020 | 3.081 |
+| 100 | offline 200, fresh candidates | 2.199 | 2.381 | 2.169 | 2.998 | 3.225 |
+| 100 | offline 200, mutation (`pre200`) | 2.131 | 2.368 | 2.166 | 2.969 | 3.157 |
+| 100 | `pre200`, turnover resumed at 5000 | 2.135 | 2.381 | 2.170 | 2.969 | 3.062 |
+| 100 | offline 400 (`pre400`) | 2.108 | 2.264 | 2.130 | 2.883 | 3.125 |
+| 102 / 208 | `fixed-800` (probe 17) | 2.744 | 2.578 | 2.371 | 3.023 | 3.796 |
+| 102 / 208 | `T200` online (probe 17) | 2.291 | 2.450 | 2.205 | 3.048 | 3.745 |
+| 102 / 208 | `pre200` | 2.123 | 2.379 | 2.153 | 2.971 | 3.733 |
+| 102 / 208 | `pre200`, turnover resumed at 5000 | 2.136 | 2.385 | 2.154 | 2.982 | 3.681 |
+| 102 / 208 | backprop-trained 200 (best of three) | 2.980 | 2.575 | 2.252 | 3.251 | 3.875 |
+
+- Offline selection on other streams gives, on the synthetic sources,
+  a frozen 200-unit bank better than online turnover on the test stream
+  and a frozen 400-unit bank at or below the CT-2 means of the
+  3200-unit banks (which were measured on other seeds), in 5–13 s per
+  100000 symbols.
+- On ECG, pooling two records and using mutation repairs most of the
+  failed transfer to record 208 (3.733 against 3.878 from one record),
+  and resuming turnover from the pretrained bank is the best ECG arm on
+  both records while doing nothing on the stationary synthetic sources.
+  That is the pattern expected of adaptation to a stream that differs
+  from the training streams.
+- Decoder statistics carried over from the training streams lowered
+  the whole-stream rate by about 0.05 bits on the synthetic sources and
+  0.03 on ECG record 208 at a weight of 1000 rows, and raised it at
+  100000 rows on ECG.  The probe also shortened the uncoded prefix from
+  window + 500 to window + 100 in those arms, so the two effects are
+  not separated.
+- *The gradient comparison is not established.*  The hidden layer of a
+  one-hidden-layer abs network trained by Adam with periodic exact
+  readout solves, used as a frozen bank in the same scorer, was 0.10 to
+  0.86 bits worse than `pre200` and improved with training length.  The
+  reviewer showed the recipe to be weak: raw unstandardized lags, one
+  rate for all parameters, no full-batch polish; adding a ridge and
+  L-BFGS polish alone moved a short Hénon check from 4.60 to 3.89 bits.
+  Nothing may be concluded yet about selection against gradient
+  training.
+
+**Probe 19: regime switch** (Mackey–Glass, delay 17 → 30 → 22 at thirds
+of 150000 symbols, window 32 so that every delay is inside the window;
+bits per third).  A first run at CT-2's window of 20 was discarded:
+the later regimes are then limited by the missing delayed term for
+every arm.
+
+| stream | arm | first third (delay 17) | second (30) | third (22) |
+|---|---|---:|---:|---:|
+| switch | `fixed-800`, all history | 3.054 | 6.796 | 6.818 |
+| switch | bank pretrained on delay 17, frozen | 2.235 | 7.553 | 6.907 |
+| switch | pretrained, turnover resumed, full replay | 2.266 | 5.094 | 4.832 |
+| switch | pretrained, turnover resumed, 10000-row replay | 2.285 | 3.940 | 3.194 |
+| switch | `T200` with mutation, full replay | 2.388 | 4.997 | 4.801 |
+| switch | `T200` with mutation, 10000-row replay | 2.410 | 3.879 | 3.140 |
+| stationary | `fixed-800` | 3.054 | 2.827 | 2.812 |
+| stationary | pretrained, frozen | 2.235 | 2.088 | 2.085 |
+| stationary | pretrained, turnover resumed, full replay | 2.266 | 2.076 | 2.064 |
+| stationary | pretrained, turnover resumed, 10000-row replay | 2.285 | 2.118 | 2.117 |
+| stationary | `T200` with mutation, full replay | 2.388 | 2.101 | 2.077 |
+| stationary | `T200` with mutation, 10000-row replay | 2.410 | 2.132 | 2.120 |
+
+- A bank selected for one regime is specific to it: frozen, it is the
+  worst arm after the switch, worse than the random 800-unit bank.
+- Turnover with a bounded replay window recovers: 3.2 and 2.5 bits in
+  the last 25000 symbols of the second and third regime, where every
+  full-history arm stays above 4.4.  In the stationary control the
+  bounded window costs 0.03–0.05 bits.
+- Missing control: a fixed bank whose statistics forget at the same
+  rate.  Without it the recovery cannot be divided between forgetting
+  in the decoder statistics and replacement of units.  The run used the
+  stationary grid; 1509 symbols of the switch stream fall in the two
+  end cells (an upper bound on clipping, not a count of it).
+
+**Implications for the next phase.**
+
+- The object worth testing is a small bank *selected on other streams*
+  and deployed frozen: it removes the time cost of turnover from the
+  coder, and the probes put it at or beyond online turnover on
+  stationary sources.
+- Resumed turnover is then the adaptation mechanism for streams unlike
+  the training streams (ECG patients, regime switches), started late
+  enough that OBS has data.
+- A comparison with gradient-trained features needs a properly trained
+  comparator before anything is said.
+
+**Defects and improvement opportunities noticed** (none changes a
+registered CT-2 verdict).
+
+- The CT-2 scorer replays history twice per turnover, once per decoder
+  column, although the two Gram matrices differ only by the warmup rows;
+  one pass suffices (the probe scorer does this and agrees to rounding).
+- Re-solving both columns from scratch every 100 targets dominates the
+  time of the wide banks; all CT-2 time ratios are properties of this
+  scorer.
+- Calibrating at 20000 symbols selected `refresh-800` in every family;
+  at 100000 symbols it was the worse 800-unit arm on two.
+- The ECG ridge grid ends at $10^{-3}$, which all wide ECG arms
+  selected.
+- CT-2's early turnover schedule (every 200 targets from the start) is
+  a cold-start device and is harmful from a good initial bank.
+- Probe library: exported decoder statistics omit the final block
+  while counting its rows (a slight underweighting of the probe's
+  priors); a prior is silently dropped by a later turnover; the first
+  PhysioNet download attempt wrote empty files because redirects were
+  not followed (caught by the checksum reader, not by the download).

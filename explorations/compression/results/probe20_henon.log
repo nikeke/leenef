@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+henon: selected bank in 426s
+henon 102 fixed-200          all=4.3422 first5k=5.3761 after20k=4.2887 last25k=4.2812 7s
+henon 102 pre200             all=2.9712 first5k=4.0985 after20k=2.9119 last25k=2.9027 6s
+henon 102 pre200+late        all=2.9816 first5k=4.0985 after20k=2.9189 last25k=2.8952 140s
+henon 102 pre200+prior1000   all=2.9221 first5k=3.1345 after20k=2.9112 last25k=2.9025 5s
+henon 102 pre200+prior10000  all=2.9181 first5k=3.1017 after20k=2.9099 last25k=2.9019 6s
+henon 102 pre200+prior100000 all=2.9161 first5k=3.0981 after20k=2.9081 last25k=2.9002 6s
+/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/ct3lib.py:381: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+henon 102 bp200-e40      all=3.3838 after20k=3.3301 last25k=3.3214 train=77s loss 2.29e-05->6.49e-06
+henon 102 bp200-e40-lr3  all=3.3554 after20k=3.3002 last25k=3.2888 train=76s loss 2.52e-05->6.22e-06
+henon 102 bp200-e120     all=3.2505 after20k=3.1946 last25k=3.1880 train=180s loss 2.28e-05->5.64e-06

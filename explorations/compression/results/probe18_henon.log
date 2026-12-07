@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+henon fold 100: banks ready
+henon 100 T200-mutate        all=3.0200 first5k=4.4389 after20k=2.9299 last25k=2.9170 112s
+henon 100 pre200             all=2.9693 first5k=4.1222 after20k=2.9032 last25k=2.9031 5s
+henon 100 pre200-fresh       all=2.9982 first5k=4.1219 after20k=2.9369 last25k=2.9367 5s
+henon 100 pre400             all=2.8828 first5k=4.0612 after20k=2.8174 last25k=2.8140 11s
+henon 100 pre200+late        all=2.9686 first5k=4.1222 after20k=2.8997 last25k=2.8995 108s
+Traceback (most recent call last):
+  File "/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/probe18_transfer.py", line 71, in <module>
+    p200 = prior_of(b200, train, a200)
+  File "/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/probe18_transfer.py", line 48, in prior_of
+    _, s = L.run(*streams[i], window=window, width=len(bank[1]), alpha=alpha, init=bank)
+    ^^^^
+ValueError: too many values to unpack (expected 2)

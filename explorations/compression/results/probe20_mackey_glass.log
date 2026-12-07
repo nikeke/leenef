@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+mackey_glass: selected bank in 433s
+mackey_glass 102 fixed-200          all=3.9223 first5k=5.0489 after20k=3.8592 last25k=3.8598 6s
+mackey_glass 102 pre200             all=2.1229 first5k=3.3932 after20k=2.0538 last25k=2.0597 7s
+mackey_glass 102 pre200+late        all=2.1356 first5k=3.3932 after20k=2.0638 last25k=2.0604 140s
+mackey_glass 102 pre200+prior1000   all=2.0700 first5k=2.3453 after20k=2.0540 last25k=2.0597 6s
+mackey_glass 102 pre200+prior10000  all=2.0666 first5k=2.3174 after20k=2.0530 last25k=2.0593 6s
+mackey_glass 102 pre200+prior100000 all=2.0649 first5k=2.3150 after20k=2.0515 last25k=2.0583 6s
+/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/ct3lib.py:381: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+mackey_glass 102 bp200-e40      all=3.0624 after20k=2.9977 last25k=3.0074 train=92s loss 5.05e-05->5.23e-06
+mackey_glass 102 bp200-e40-lr3  all=3.0338 after20k=2.9677 last25k=2.9671 train=80s loss 2.17e-04->4.83e-06
+mackey_glass 102 bp200-e120     all=2.9797 after20k=2.9166 last25k=2.9247 train=196s loss 5.05e-05->4.65e-06

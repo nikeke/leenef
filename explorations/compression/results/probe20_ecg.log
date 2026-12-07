@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+ecg: selected bank in 420s
+ecg 208 fixed-200          all=4.0230 first5k=4.9658 after20k=3.8904 last25k=3.8476 7s
+ecg 208 pre200             all=3.7334 first5k=4.5456 after20k=3.6257 last25k=3.6297 7s
+ecg 208 pre200+late        all=3.6806 first5k=4.5456 after20k=3.5610 last25k=3.5642 140s
+ecg 208 pre200+prior1000   all=3.7040 first5k=4.0015 after20k=3.6265 last25k=3.6307 6s
+ecg 208 pre200+prior10000  all=3.7198 first5k=4.0131 after20k=3.6379 last25k=3.6401 6s
+ecg 208 pre200+prior100000 all=3.8026 first5k=4.2168 after20k=3.7057 last25k=3.6952 6s
+/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/ct3lib.py:381: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+ecg 208 bp200-e40      all=3.8750 after20k=3.7622 last25k=3.7561 train=83s loss 2.56e-03->1.23e-03
+ecg 208 bp200-e40-lr3  all=3.8851 after20k=3.7707 last25k=3.7613 train=76s loss 2.63e-03->1.13e-03
+ecg 208 bp200-e120     all=3.8842 after20k=3.7804 last25k=3.7710 train=186s loss 2.55e-03->1.47e-03

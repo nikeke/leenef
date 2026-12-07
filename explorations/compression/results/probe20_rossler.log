@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+rossler: selected bank in 469s
+rossler 102 fixed-200          all=3.4842 first5k=4.6121 after20k=3.4220 last25k=3.4220 7s
+rossler 102 pre200             all=2.1525 first5k=3.4207 after20k=2.0845 last25k=2.0854 6s
+rossler 102 pre200+late        all=2.1542 first5k=3.4207 after20k=2.0825 last25k=2.0808 118s
+rossler 102 pre200+prior1000   all=2.1009 first5k=2.3939 after20k=2.0844 last25k=2.0855 6s
+rossler 102 pre200+prior10000  all=2.0980 first5k=2.3689 after20k=2.0837 last25k=2.0853 6s
+rossler 102 pre200+prior100000 all=2.0967 first5k=2.3663 after20k=2.0828 last25k=2.0844 6s
+/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/ct3lib.py:381: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+rossler 102 bp200-e40      all=2.3883 after20k=2.3238 last25k=2.3282 train=80s loss 1.07e-05->2.28e-06
+rossler 102 bp200-e40-lr3  all=2.2906 after20k=2.2255 last25k=2.2231 train=67s loss 2.35e-05->1.76e-06
+rossler 102 bp200-e120     all=2.2520 after20k=2.1863 last25k=2.1851 train=137s loss 1.07e-05->1.77e-06

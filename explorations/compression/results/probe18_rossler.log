@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+rossler fold 100: banks ready
+rossler 100 T200-mutate        all=2.2352 first5k=3.9366 after20k=2.1277 last25k=2.1104 100s
+rossler 100 pre200             all=2.1660 first5k=3.4464 after20k=2.0976 last25k=2.0996 2s
+rossler 100 pre200-fresh       all=2.1688 first5k=3.4307 after20k=2.1014 last25k=2.1034 2s
+rossler 100 pre400             all=2.1296 first5k=3.4653 after20k=2.0574 last25k=2.0601 5s
+rossler 100 pre200+late        all=2.1699 first5k=3.4464 after20k=2.0973 last25k=2.0994 46s
+Traceback (most recent call last):
+  File "/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/probe18_transfer.py", line 71, in <module>
+    p200 = prior_of(b200, train, a200)
+  File "/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/probe18_transfer.py", line 48, in prior_of
+    _, s = L.run(*streams[i], window=window, width=len(bank[1]), alpha=alpha, init=bank)
+    ^^^^
+ValueError: too many values to unpack (expected 2)

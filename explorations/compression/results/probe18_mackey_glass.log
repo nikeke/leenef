@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+mackey_glass fold 100: banks ready
+mackey_glass 100 T200-mutate        all=2.1682 first5k=3.8532 after20k=2.0700 last25k=2.0517 110s
+mackey_glass 100 pre200             all=2.1314 first5k=3.3984 after20k=2.0643 last25k=2.0537 5s
+mackey_glass 100 pre200-fresh       all=2.1991 first5k=3.4651 after20k=2.1309 last25k=2.1255 6s
+mackey_glass 100 pre400             all=2.1076 first5k=3.3693 after20k=2.0403 last25k=2.0321 13s
+mackey_glass 100 pre200+late        all=2.1346 first5k=3.3984 after20k=2.0641 last25k=2.0482 102s
+Traceback (most recent call last):
+  File "/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/probe18_transfer.py", line 71, in <module>
+    p200 = prior_of(b200, train, a200)
+  File "/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/probe18_transfer.py", line 48, in prior_of
+    _, s = L.run(*streams[i], window=window, width=len(bank[1]), alpha=alpha, init=bank)
+    ^^^^
+ValueError: too many values to unpack (expected 2)

@@ -1,0 +1,14 @@
+[proxychains] DLL init: proxychains-ng 4.17
+lorenz: selected bank in 450s
+lorenz 102 fixed-200          all=3.4145 first5k=4.7419 after20k=3.3393 last25k=3.3522 6s
+lorenz 102 pre200             all=2.3787 first5k=3.6485 after20k=2.3124 last25k=2.3102 6s
+lorenz 102 pre200+late        all=2.3851 first5k=3.6485 after20k=2.3154 last25k=2.3075 110s
+lorenz 102 pre200+prior1000   all=2.3257 first5k=2.5962 after20k=2.3125 last25k=2.3103 5s
+lorenz 102 pre200+prior10000  all=2.3225 first5k=2.5683 after20k=2.3117 last25k=2.3101 5s
+lorenz 102 pre200+prior100000 all=2.3209 first5k=2.5655 after20k=2.3105 last25k=2.3090 5s
+/home/amnesia/Persistent/src/leenef/.worktrees/compression/explorations/compression/ct3lib.py:381: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  losses.append(float(loss))
+lorenz 102 bp200-e40      all=2.6856 after20k=2.6173 last25k=2.6168 train=64s loss 1.94e-05->4.46e-06
+lorenz 102 bp200-e40-lr3  all=2.6600 after20k=2.5937 last25k=2.5996 train=59s loss 2.35e-05->4.30e-06
+lorenz 102 bp200-e120     all=2.5750 after20k=2.5090 last25k=2.5102 train=97s loss 1.94e-05->4.11e-06
