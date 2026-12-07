@@ -277,6 +277,44 @@ before any wall-clock claim.
 | P40 | **Selection on both decoder columns.**  OBS currently ranks units by the mean target only; the variance column's saliency is free. | sketch | — |
 | P41 | **Codelength as the admission rule.**  Admit a candidate only if it saves more bits than its description costs, which would also set the width (relates P9, P15, N18). | sketch | Natural in coding, where fitness is the codelength itself. |
 
+**2026-12-07, prior art and anchors** (bounded literature search by a
+delegate, GPT-6 Luna; references as reported, not independently
+checked; "nothing found" is not proof of absence).
+
+- *Nearest methods.*  Evolutionary ELM (Zhu et al. 2005; self-adaptive:
+  Cao et al. 2012) evolves a whole hidden-parameter vector by
+  differential evolution with an analytic readout.  OP-ELM (Miche et
+  al. 2010) prunes an oversized random layer by LARS ranking and
+  leave-one-out error.  EI-ELM (Huang and Chen 2008) and EM-ELM (Feng
+  et al. 2009) add random units.  SANE and ESP (Moriarty and
+  Miikkulainen 1996; Gomez and Miikkulainen 1997) evolve single neurons
+  but credit them through the networks they take part in.  Also
+  cascade-correlation, orthogonal least squares for RBF centers, and
+  forward–backward greedy selection (Zhang 2011), whose backward step
+  removes earlier mistakes and which has conditional guarantees.
+- *The combination.*  No source was found that combines mutation of
+  surviving units, exact deletion by OBS saliency from joint sufficient
+  statistics, and an analytic refit in one loop; nor an ELM,
+  random-feature or reservoir predictor with an analytic online readout
+  used for lossless coding.  The most threatening references for a
+  novelty claim are OP-ELM, evolutionary ELM and SANE/ESP.
+- *Reusable evolutionary techniques* (P38, P39): self-adaptive step
+  sizes and CMA-ES-style proposal distributions, quality-diversity
+  archives (MAP-Elites), lexicase selection and island models for
+  stream-specific specialists, aging.
+- *ECG anchors* (P36).  Reported lossless compression ratios on MIT-BIH
+  are 2.8–3.5 (Tsai and Kuo 2018; Tseng et al. 2017; Bannajak et al.
+  2023), with channel and original-size conventions often unclear.  The
+  database stores 11-bit samples in 12-bit packed form.  For
+  orientation only: CT-2's ideal 3.47 bits per sample corresponds to a
+  ratio of 3.2 against 11 bits and 3.5 against 12, the WavPack files to
+  2.7 and 2.9.  The ideal rates are thus in the range of specialized
+  coders, not beyond it; no like-for-like comparison exists.
+- *Online gradient baseline* (P35).  Neural compressors (NNCP, the LSTM
+  mixers of CMIX and lstm-compress, TRACE) update causally after each
+  coded segment, mirrored by the decoder; a fair baseline does the same
+  and reports headers and compute.
+
 ### Paper and code follow-ups
 
 | # | Item |
