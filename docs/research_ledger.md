@@ -122,6 +122,37 @@ External coders on the same samples (real bytes): FLAC 4.68 / 4.98,
 WavPack 3.87 / 4.32 bits per sample; leenef ideal codelengths are
 0.4–0.8 below WavPack.  No codec exists yet (P14).
 
+### 1.6 Turnover at a long horizon (CT-2, 2026-12-06) and probes 17–20
+
+See `docs/compression_sweeps.md` and `results/compression/ct2/` on
+`research/compression` at `c9b64ba` (probes at `e0fcd68`).  CT-2 is
+confirmatory: 2612 rows, ten held-out streams per family, tuned ridges,
+Holm over fifteen tests; twelve were supported (turnover at 200 units
+against a random 800 on Mackey–Glass, Lorenz, Rössler and ECG, also
+when frozen after 20000 targets; turnover at 800 against a random 3200
+on all families but Lorenz).  The negative and null parts:
+
+| # | Claim tested | Outcome |
+|---|---|---|
+| N32 | Turnover at 200 beats the registered random 800 on Hénon (confirmatory) | **Not supported**, as expected from N30: +0.018 bits whole stream (1 of 10 streams won), +0.057 when frozen after 20000 targets (0 of 10).  Turnover at 200 sits at a random bank of 754–822 units there. |
+| N33 | Turnover at 800 beats the registered random 3200 on Lorenz (confirmatory) | **Not supported**: +0.013 bits, 0 of 10 streams won. |
+| N34 | Retention without selection (random survivors, same candidates) | No gain over a fixed bank of the same width in any family; slightly worse. |
+| N35 | Wider turnover keeps paying (descriptive) | Saturates: 800 against 400 units is +0.001 to −0.045 on the synthetic sources and +0.025 (worse) on ECG. |
+| N36 | Windowed replay (10000 rows) is free (descriptive; revises N26) | Costs 0.03–0.04 bits in every family at 100000 symbols. |
+
+Exploratory (probes 17–20; calibration seeds and ECG records 100, 112,
+208, one or two test streams per family; code reviewed after the runs):
+
+| # | Idea | Outcome | Script |
+|---|---|---|---|
+| N37 | One-shot pruning of a 3200-unit random bank to 200 instead of iterated turnover | Worse than turnover frozen at the same time in 10 of 10 comparisons after that time (+0.03 to +0.31 bits), at about 30 times the cost.  The original "remove low-contributing neurons" attempts were of this kind. | `probe17_mechanism.py` |
+| N38 | Annealed (doubling) turnover cadence after 4000 targets (P22) | Worse than simply freezing at 20000: the events between 4000 and 20000 targets carry most of the gain. | `probe17_mechanism.py` |
+| N39 | AGOP-shaped candidate directions | Help at window 4 (Hénon) and on one ECG record, hurt at windows 8–20 (+0.10 on Mackey–Glass, Lorenz, Rössler); softened or mixed variants are near neutral.  Mutation of survivors is the consistent winner instead. | `probe17_mechanism.py` |
+| N40 | Resuming turnover immediately on a transferred bank (CT-2 early schedule) | Worse than leaving the bank frozen on all four synthetic sources: OBS on a few hundred rows discards good units. | `probe17_mechanism.py` |
+| N41 | A bank selected on one ECG record used on another patient | Works for a similar record (3.250 against 3.257 online), fails for a dissimilar one (3.878, worse than a random 800).  Pooling two records with mutation repairs most of it (3.733). | `probe17`, `probe20` |
+| N42 | A bank selected for one regime, frozen, after a regime switch | Collapses (7.6 and 6.9 bits against 2.2 before), worse than a random 800.  Turnover with a 10000-row window recovers to 3.2 and 2.5; the forgetting-only control is missing. | `probe19_switch.py` |
+| N43 | Selected against backprop-trained hidden layer of equal width | Unresolved.  The first comparator was 0.10–0.86 bits worse than the selected bank, but its recipe was shown to be weak; no conclusion. | `probe20_backprop.py` |
+
 ## 2. Known defects in completed panels
 
 - **CT-1 ridge grid truncated.**  Every source selected the smallest
@@ -144,6 +175,21 @@ WavPack 3.87 / 4.32 bits per sample; leenef ideal codelengths are
   finalist's fit time.  A wider control would only strengthen N12.
 - **Exposed test sets.**  NS-2 and the MLP comparator were designed
   after NS-1 and Paper I results on the same official test sets.
+
+- **CT-2 time ratios are properties of the scorer.**  It re-solves both
+  decoder columns from scratch every 100 targets (the dominant cost of
+  wide banks) and replays history twice per turnover although the two
+  Gram matrices differ only by the warmup rows.
+- **CT-2 calibration horizon.**  Choices made at 20000 symbols selected
+  the refreshed 800-unit bank in every family; at 100000 symbols it was
+  the worse 800-unit arm on two.  The verdicts do not depend on it.
+- **CT-2 ECG ridge grid truncated above.**  All 3200-unit and
+  800-turnover ECG arms selected $10^{-3}$, the largest value; the ECG
+  comparison of turnover at 800 with a random 3200 holds for that grid
+  only (recalibrated in CT-3).
+- **Probes 17–20 are not held out** (grids, windows and ridges were
+  calibrated on the same streams), their decoder prior is confounded
+  with a shorter prefix, and their gradient comparator is weak.
 
 ## 3. Parked ideas
 
@@ -194,6 +240,23 @@ parked as ways to reduce full-history replay costs. P14 was not tested.
 (`docs/compression_sweeps.md` on `research/compression`): 100000
 symbols, per-arm tuned ridge, frozen-bank and width-800 arms, ten
 held-out ECG records.
+
+**2026-12-07, compression update.**  CT-2 is complete (N32–N36); P13
+is confirmed in the form "turnover at 200 beats a random 800 on four of
+five families".  New items from probes 17–20:
+
+| # | Idea | Status | Evidence so far and what is missing |
+|---|---|---|---|
+| P25 | **Banks selected on other streams, deployed frozen** (supersedes the two-part code P21: the bank is shared in advance instead of transmitted). | **registered as CT-3** (`094fced`) | Probes: a frozen 200-unit bank selected on two other streams beats online turnover on the test stream on all four synthetic sources at the cost of a fixed 200-unit bank; a frozen 400 is at the CT-2 level of random 3200.  ECG depends on how alike the patients are (N41). |
+| P26 | **Mutation candidates** (perturb surviving units instead of drawing fresh ones). | in CT-3 | Better than fresh candidates in 10 of 10 online comparisons (0.004–0.12 bits) and in offline selection. |
+| P27 | **Plasticity under a regime switch**: frozen and resumed banks crossed with full and windowed statistics, with a forgetting-only control (revisits N24 and P4). | sketch, queued after CT-3 | N42. |
+| P28 | **Decoder prior** from training-stream statistics. | in CT-3 (descriptive) | About 0.05 bits on synthetic sources, small weights only on ECG; confounded with the prefix in the probe. |
+| P29 | **Gradient-trained comparator** of equal width under the same scorer, with a properly trained network. | in CT-3 (descriptive) | N43. |
+| P30 | **ECG codec** over the frozen pretrained model: range coder, bit-exact round trip, real file sizes.  CT-2 ideal rates are 3.47–3.55 bits against 4.09 for WavPack files (updates P14). | queued after CT-3 | Frozen banks remove selection from the decoder, which makes bit-exactness a matter of the decoder solve only. |
+
+P22 (annealed cadence) is answered negatively by N38; a uniform
+reservoir remains untested.  P23 (lazy re-solves) is still needed
+before any wall-clock claim.
 
 ### Paper and code follow-ups
 
