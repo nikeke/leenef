@@ -705,6 +705,14 @@ bank is slightly worse than the 800-unit random bank, and on Lorenz the
 bank.  The two Hénon non-passes were the stated expectation; the Lorenz
 one was listed as close.
 
+The non-passes are narrow.  They amount to +0.018 and +0.057 bits on
+Hénon (0.6 % and 1.9 % of the rate) and +0.013 bits on Lorenz (0.6 %),
+against supported differences of 0.02 to 0.56 bits.  They say that a
+comparator of four times the width was not beaten in those cells, not
+that selection has no effect there: on Hénon the 200-unit turnover bank
+still codes like a random bank of 754–822 units (secondary outcomes
+below).
+
 **Mean codelength** (ideal bits per symbol, whole stream, ten streams).
 
 | arm | Mackey–Glass | Lorenz | Rössler | Hénon | ECG |
@@ -1205,6 +1213,19 @@ per-column prior definition; one ECG similarity measure.  From the code
 review: the prior and prefix arms on identical symbol ranges; the
 stronger gradient recipe (standardization, separate rates, full-batch
 polish); no prior with turnover.
+
+### Amendment 1 (2026-12-07; before implementation, no CT-3 result exists)
+
+Descriptive additions only; contrasts, tests and comparators are
+unchanged.  Both were intended probes that did not run.
+
+- *Selection length.*  The seed-0 200-unit bank is also saved after 25
+  and 50 rounds and continued to 200 rounds; `pre200@25`, `pre200@50`
+  and `pre200@200` are scored frozen like `pre200`.  This shows whether
+  100 rounds is near saturation.
+- *Mutation scale.*  Two further seed-0 200-unit banks are selected with
+  $\rho = 0.1$ and $\rho = 0.6$ and scored frozen (`pre200-rho0.1`,
+  `pre200-rho0.6`).
 
 ### Queued after CT-3 (not registered)
 
