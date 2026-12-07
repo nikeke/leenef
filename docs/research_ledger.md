@@ -130,7 +130,9 @@ confirmatory: 2612 rows, ten held-out streams per family, tuned ridges,
 Holm over fifteen tests; twelve were supported (turnover at 200 units
 against a random 800 on Mackey–Glass, Lorenz, Rössler and ECG, also
 when frozen after 20000 targets; turnover at 800 against a random 3200
-on all families but Lorenz).  The negative and null parts:
+on all families but Lorenz).  The negative and null parts follow.
+N32 and N33 are narrow misses of a comparator four times as wide (0.6
+to 1.9 % of the rate), not evidence that selection fails there:
 
 | # | Claim tested | Outcome |
 |---|---|---|
@@ -257,6 +259,23 @@ five families".  New items from probes 17–20:
 P22 (annealed cadence) is answered negatively by N38; a uniform
 reservoir remains untested.  P23 (lazy re-solves) is still needed
 before any wall-clock claim.
+
+**2026-12-07, leads noticed while reading CT-2 and not yet followed**
+(none has evidence beyond what is stated):
+
+| # | Idea | Status | Note |
+|---|---|---|---|
+| P31 | **Window chosen for the turnover arm.**  CT-2 tunes the window on the random 800-unit bank; selection may tolerate longer windows. | sketch | Most relevant on Hénon (window 4), whose gap to the noise entropy is the largest (about 0.8 bits); longer windows allow filtering of the noisy lags. |
+| P32 | **Sparse long-lag candidates.**  Candidates supported on a few lags of a long window (ECG: up to one beat back), with OBS finding which lags matter. | sketch | Random banks cannot use long windows (calibration always picked the shortest); selection might.  Extends P24. |
+| P33 | **Selection gain against input dimension.**  The width a 200-unit turnover bank is worth was about 4 at window 4 and above 8 at window 20. | sketch | Confounded with the source; needs one source at several windows. |
+| P34 | **Density misfit.**  Codelength lost by the Gaussian cell code against the empirical distribution of standardized residuals. | sketch | A cheap diagnostic; matters for the codec (P30) and P15. |
+| P35 | **Online gradient compressor at matched time** (NNCP-style online SGD). | sketch | CT-3's `bp200` compares frozen representations only. |
+| P36 | **External anchors**: specialized lossless ECG coders and strong general compressors on the same samples. | chore | Needed before any codec claim; literature search delegated 2026-12-07. |
+| P37 | **Mutation candidates on the static supervised track** (NS-1 used pHd proposals with OBS). | sketch | Mutation was the consistent winner in the coding probes (P26). |
+| P38 | **Evolutionary refinements of the candidate step**: self-adaptive step size from the observed survival rate, recombination of two parents, proposals sampled from a distribution fitted to survivors, one gradient step on a survivor as the candidate (memetic), heterogeneous unit types (products of lags) under one selection. | sketch | Mutation scale is hand-set (0.3); CT-3 Amendment 1 shows 0.1 and 0.6. |
+| P39 | **Memory for plasticity**: an archive of discarded good units re-proposed later (recurring regimes), removal by age rather than saliency under drift, selection that protects units needed by single records rather than on average. | sketch | Belongs with P27; N41 and N42 motivate it. |
+| P40 | **Selection on both decoder columns.**  OBS currently ranks units by the mean target only; the variance column's saliency is free. | sketch | — |
+| P41 | **Codelength as the admission rule.**  Admit a candidate only if it saves more bits than its description costs, which would also set the width (relates P9, P15, N18). | sketch | Natural in coding, where fitness is the codelength itself. |
 
 ### Paper and code follow-ups
 
