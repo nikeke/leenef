@@ -352,3 +352,45 @@ adopted: replacing the sign-Gram production path by the per-sample
 gradient form (the sign-Gram statistic is part of what is being
 demonstrated and is cheap at `n0 = 1000`; the per-sample form is the
 test oracle).
+
+## 11. Timing probe (off-protocol, 2026-12-07)
+
+Three cells were run once on seed 777 (neither a design nor a gate seed)
+to measure wall time, at code `dd7d09f`, 3 threads per process, three
+processes sharing a 12-thread machine.  Output was written to `/tmp` and
+deleted; nothing below is gate evidence, and no criterion, task
+parameter, or arm has been changed because of it.
+
+| Cell | Arms | Wall time |
+|---|---|---|
+| `t1a_poly`, `N = 4000` | 15 | 165 s |
+| `t2b_sin`, `N = 4000` | 15 | 161 s |
+| `t3_sub_sin`, `N = 16000` | 17 | 316 s |
+
+The largest per-arm costs are `S-8000` (31–57 s), `MLP` (15–64 s),
+`AB` and `A+B` (22–45 s each), and `G` (15–20 s).
+
+Because the probe also printed scores, they are recorded here so that the
+peek is on file (test `R^2`, one seed):
+
+| Arm | `t1a_poly` 4000 | `t2b_sin` 4000 | `t3_sub_sin` 16000 |
+|---|---|---|---|
+| best `S-n` | 0.707 | 0.438 | 0.359 |
+| `A` | 0.979 | 0.319 | 0.313 |
+| `B` | 0.653 | 0.560 | 0.384 |
+| `B-loo` | 0.678 | 0.636 | 0.402 |
+| `A+B` | 0.982 | 0.499 | 0.467 |
+| `AB` | 0.990 | 0.463 | 0.458 |
+| `AB-loo` | 0.991 | 0.547 | 0.518 |
+| oracle (`A` / `B` / `AB`) | 0.988 | 0.989 | 0.993 |
+| `G` | 0.592 | 0.302 | 0.196 |
+| `MLP` | 0.946 | 0.436 | 0.933 |
+
+Observations to keep in mind when reading the gate, not conclusions:
+metric learning reached the oracle on the multi-index cell (alignment
+0.10 → 0.58 → 0.90 → 0.98 over three updates); on the isotropic
+hierarchical cell metric updates lowered accuracy pass by pass; stacking
+gained over the best single layer but stayed far below the oracle, and
+the correlation of the forwarded belief with `h` fell as the belief got
+better at predicting `y` (0.87 at layer 1); layers 2–3 selected the
+largest alpha in the grid.
