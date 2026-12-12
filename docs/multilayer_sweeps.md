@@ -106,3 +106,119 @@ the T3 composite arms (0.011–0.016); see the analyzer output.
   as the only hidden variable, `B-smooth`, the gated surrogate.
 - Open: a hidden represented variable learned by sensitivity feedback
   (Idea E), and the metric rule on real data.
+
+## G2 — metric learning on real data (2026-12-12)
+
+- Spec: [`multilayer_real_data_spec.md`](multilayer_real_data_spec.md).
+  Code: `benchmarks/ml_gate/real_data.py` at `e189ef0`.
+- Result: `results/ml_gate/g2.json` (180 rows = 4 datasets × 5 seeds × 9
+  arms, one `code_identity` `722816f2…`), log `results/ml_gate/g2.log`.
+  Two workers × six threads on the host.
+- Incident: the first launch stopped after 14 cells when the first
+  housing cell failed
+  (`OSError: Data not found and download_if_missing is False`) because
+  the host and the CLI sandbox have different default scikit-learn cache
+  directories.  The verified cache was copied to
+  `../leenef/data/sklearn/` and the run resumed with
+  `SCIKIT_LEARN_DATA` set; the 14 finished cells were skipped, not
+  refitted.  The traceback in the log is from the first launch.
+- Reproduce the tables and verdicts:
+  `python -m benchmarks.ml_gate.analyze_real results/ml_gate/g2.json`.
+
+### Registered verdict
+
+**G2: NO-GO.**  PASS-2x passed on 0 of 4 datasets (3 needed).  Criteria
+were not adjusted.
+
+| Criterion | Dataset | Contrast | Δ [95 % paired CI] | Status |
+|---|---|---|---|---|
+| PASS-2x | MNIST | `A-4000` − `S-8000` | −0.04 pp [−0.15, +0.07] | INCONCLUSIVE |
+| PASS-2x | Fashion-MNIST | `A-4000` − `S-8000` | −0.06 pp [−0.33, +0.20] | INCONCLUSIVE |
+| PASS-2x | CIFAR-10 | `A-4000` − `S-8000` | −1.41 pp [−1.66, −1.16] | **FAIL** |
+| PASS-2x | housing | `A-4000` − `S-8000` | −0.019 `R^2` [−0.139, +0.100] | INCONCLUSIVE |
+| NO-HARM | images | `A-n` − `S-n`, `n` ≤ 4000 | +0.39 … +1.56 pp, all lower bounds > 0 | PASS (9/9) |
+| NO-HARM | housing | `A-1000` − `S-1000` | +0.015 `R^2` [−0.021, +0.050] | INCONCLUSIVE |
+| NO-HARM | housing | `A-2000`, `A-4000` − `S-n` | +0.062, +0.029 `R^2` | PASS (2/2) |
+
+### Test score (mean of 5 seeds; accuracy in %, housing `R^2`)
+
+| Arm | MNIST | Fashion-MNIST | CIFAR-10 | housing |
+|---|---|---|---|---|
+| `S-1000` | 94.47 | 84.76 | 45.99 | 0.760 |
+| `S-2000` | 95.77 | 85.87 | 47.59 | 0.731 |
+| `S-4000` | 96.62 | 87.14 | 49.43 | 0.704 |
+| `S-8000` | 97.31 | 87.96 | 51.23 | 0.753 |
+| `A-1000` | 95.34 | 85.58 | 46.99 | 0.775 |
+| `A-2000` | 96.44 | 86.85 | 49.15 | 0.793 |
+| `A-4000` | 97.27 | 87.90 | 49.82 | 0.734 |
+| `A-8000` | 97.81 | 88.25 | 51.54 | 0.804 |
+| `C-4000` | 97.54 | 86.80 | 46.70 | 0.735 |
+
+Standard errors are 0.03–0.14 pp on the image datasets and 0.006–0.065
+on housing; see the analyzer output.
+
+Reported contrasts (not part of the verdict):
+
+| Contrast | MNIST | Fashion-MNIST | CIFAR-10 | housing |
+|---|---|---|---|---|
+| `A-8000` − `S-8000` | +0.50 [+0.33, +0.67] | +0.28 [+0.04, +0.52] | +0.32 [−0.12, +0.75] | +0.051 [−0.013, +0.114] |
+| `A-4000` − `C-4000` | −0.28 [−0.43, −0.12] | +1.10 [+0.84, +1.37] | +3.12 [+2.79, +3.44] | −0.001 [−0.117, +0.115] |
+
+Mean wall-clock seconds per arm on (MNIST, Fashion-MNIST, CIFAR-10):
+`S-8000` 182 / 175 / 191; `A-4000` 270 / 177 / 224.
+
+### Reading
+
+1. **Sanity.**  The `S-n` arms are in line with the single-layer panels
+   (97.1 / 87.8 / 49.7 % at 5000 neurons, housing 0.767) given the
+   different protocols; no bug signal.
+2. **The metric update helps at every width on every image dataset, and
+   is worth at most a doubling of the width.**  Matched-width gains are
+   +0.3 to +1.6 pp with intervals excluding 0 in 11 of 12 image cells.
+   `A-4000` ties `S-8000` on MNIST and Fashion-MNIST and reaches only
+   about 1.16× width on CIFAR-10 (log-width interpolation between
+   `S-4000` and `S-8000`).  It does not save wall-clock time either;
+   what it saves is the size of the accumulated statistics (4×).
+3. **The gain shrinks with width** on Fashion-MNIST and CIFAR-10 (+0.28
+   and +0.32 pp at 8000).  The first update supplies at least half of
+   the gain in 11 of 12 image cells (pre-refit test scores); later
+   updates mostly sharpen the spectrum (effective rank 784 → about 300
+   → about 60 on MNIST, 3072 → about 350 → about 50 on CIFAR-10) until
+   validation rejects them.
+4. **Contrast with G1.**  On the synthetic multi-index tasks the target
+   depended on a few linear directions and the rule reached the oracle.
+   Flattened images have no such low-dimensional linear subspace: a
+   single global linear metric on pixel space is the wrong hypothesis
+   class, so the rule finds a useful reweighting and then runs out of
+   things to express.  For context (different protocol), the tuned MLP
+   references are 98.1 / 89.4 / 53.7 %: this arena has little depth
+   headroom to begin with.
+5. **The task-free covariance metric is not a safe substitute.**
+   `C-4000` beats `A-4000` and even `S-8000` on MNIST (the covariance
+   removes the dead border pixels), but is 0.35 pp below `S-4000` on
+   Fashion-MNIST and 2.7 pp below it on CIFAR-10, where `A-4000` is 1.1
+   and 3.1 pp above it.  The task metric is the only one of the two that
+   never hurt; the MNIST result also shows it is not the best
+   Mahalanobis metric there.
+6. **Housing is dominated by heavy-tailed rows.**  On seed 4 the final
+   refit at width 4000 drops `S`, `A` and `C` together (0.73 → 0.48,
+   0.78 → 0.48, 0.78 → 0.64; the three arms share hinge rows), and the
+   `S-n` curve is not monotone in `n`.  Post hoc and not part of the
+   verdict: on seeds 0–3 `A-4000` − `S-8000` is positive on every seed
+   (+0.023 [+0.005, +0.042]).  Housing alone could not have changed the
+   verdict.
+
+### Consequences (proposed, pending discussion)
+
+- The metric rule on flat inputs is a safe, cheap option worth up to
+  about 2× width.  It is not the composition result and should not be
+  presented as one.
+- Flat pixel vectors are a poor arena for the composition question.
+- The `A` − `C` contrast is the transferable finding: where covariance
+  directions are not the task's directions, the task metric is worth
+  +1 to +3 pp over the covariance metric.  The convolutional pipeline's
+  filters are the covariance choice at patch level (patch PCA), and its
+  second stage failed for lack of a supervised signal (Idea C).
+- Open: patch-level metric inside a pooled local hierarchy (Ideas A
+  and C combined), the hidden represented variable (Idea E), recursion
+  (Idea D).

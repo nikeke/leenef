@@ -8,7 +8,9 @@ experiments exist.
 **Status (2026-12-12): gate G1 has run (see
 [`multilayer_sweeps.md`](multilayer_sweeps.md)).  Idea A passed
 decisively; idea B and the unified rule failed their registered
-criteria; idea E is the open candidate for depth.**
+criteria; idea E is the open candidate for depth.  Gate G2 has run:
+on real data the metric of idea A helps at every width but is worth at
+most a doubling of the width (NO-GO for the registered 2x criterion).**
 The literature novelty check is recorded in §6; citations in the text
 reflect it, and anything it could not verify is listed there.
 

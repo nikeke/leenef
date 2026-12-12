@@ -1,0 +1,86 @@
+[1/20] mnist seed=1: 9 arms (1370.78s)
+[2/20] mnist seed=0: 9 arms (1694.90s)
+[3/20] mnist seed=2: 9 arms (1648.99s)
+[4/20] mnist seed=3: 9 arms (1633.63s)
+[5/20] mnist seed=4: 9 arms (1473.34s)
+[6/20] fashion_mnist seed=0: 9 arms (1374.17s)
+[7/20] fashion_mnist seed=1: 9 arms (1535.02s)
+[8/20] fashion_mnist seed=2: 9 arms (1380.66s)
+/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/datasets.py:220: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  d = pickle.loads(raw_bytes, encoding="bytes")
+/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/datasets.py:226: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  d = pickle.loads(raw_bytes, encoding="bytes")
+[9/20] fashion_mnist seed=3: 9 arms (1206.27s)
+/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/datasets.py:220: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  d = pickle.loads(raw_bytes, encoding="bytes")
+/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/datasets.py:226: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  d = pickle.loads(raw_bytes, encoding="bytes")
+[10/20] fashion_mnist seed=4: 9 arms (1538.44s)
+[11/20] cifar10 seed=0: 9 arms (1517.75s)
+[12/20] cifar10 seed=1: 9 arms (1313.59s)
+[13/20] cifar10 seed=2: 9 arms (1357.26s)
+[14/20] cifar10 seed=3: 9 arms (1511.08s)
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/ml_gate/real_data.py", line 237, in run_cell
+    data = load_data(cell)
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/ml_gate/real_data.py", line 116, in load_data
+    x, y, xt, yt, meta = _load_california_housing(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cell.seed, standardize=False, download_if_missing=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/_c7_housing_exp.py", line 49, in _load_california_housing
+    data = fetch_california_housing(download_if_missing=download_if_missing)
+  File "/home/amnesia/Persistent/src/leenef/venv/lib/python3.13/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/home/amnesia/Persistent/src/leenef/venv/lib/python3.13/site-packages/sklearn/datasets/_california_housing.py", line 169, in fetch_california_housing
+    raise OSError("Data not found and `download_if_missing` is False")
+OSError: Data not found and `download_if_missing` is False
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/ml_gate/real_data.py", line 337, in <module>
+    main()
+    ~~~~^^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/ml_gate/real_data.py", line 327, in main
+    run_cells(
+    ~~~~~~~~~^
+        cells,
+        ^^^^^^
+    ...<3 lines>...
+        identity=gate_code_identity(),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/ml_gate/real_data.py", line 295, in run_cells
+    return collect(pool.imap_unordered(run_cell, jobs))
+  File "/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/ml_gate/real_data.py", line 276, in collect
+    for i, rows in enumerate(results, 1):
+                   ~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+OSError: Data not found and `download_if_missing` is False
+[1/10] housing seed=1: 9 arms (412.89s)
+[2/10] housing seed=0: 9 arms (508.65s)
+[3/10] housing seed=2: 9 arms (407.01s)
+/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/datasets.py:220: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  d = pickle.loads(raw_bytes, encoding="bytes")
+/home/amnesia/Persistent/src/leenef-multi-layer/benchmarks/sl_clean/datasets.py:226: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  d = pickle.loads(raw_bytes, encoding="bytes")
+[4/10] housing seed=3: 9 arms (465.95s)
+[5/10] All requested arms current
+[6/10] All requested arms current
+[7/10] All requested arms current
+[8/10] All requested arms current
+[9/10] housing seed=4: 9 arms (433.08s)
+[10/10] cifar10 seed=4: 9 arms (910.56s)

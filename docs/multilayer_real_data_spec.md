@@ -1,6 +1,8 @@
 # Multi-layer gate G2 — metric learning on real data (spec)
 
-Status: **approved and implemented; registered sweep not run.**  Background:
+Status: **run 2026-12-12; verdict NO-GO** (PASS-2x on 0 of 4 datasets;
+results in [`multilayer_sweeps.md`](multilayer_sweeps.md), section G2).
+Background:
 [`multilayer_ideas.md`](multilayer_ideas.md) (Idea A),
 [`multilayer_sweeps.md`](multilayer_sweeps.md) (gate G1).
 
