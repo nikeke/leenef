@@ -11,6 +11,8 @@ decisively; idea B and the unified rule failed their registered
 criteria; idea E is the open candidate for depth.  Gate G2 has run:
 on real data the metric of idea A helps at every width but is worth at
 most a doubling of the width (NO-GO for the registered 2x criterion).**
+Every finding, positive or negative, is indexed with its evidence in
+[`multilayer_paper_notes.md`](multilayer_paper_notes.md).
 The literature novelty check is recorded in §6; citations in the text
 reflect it, and anything it could not verify is listed there.
 
@@ -211,7 +213,9 @@ with global mean pooling.  Generalize: local windows → fixed neurons →
 
 ### Idea E — learn the hidden represented variable by sensitivity feedback
 
-Status: one feasibility pilot (below); not specified, not in gate G1.
+Status: one feasibility pilot (below); draft gate spec in
+[`multilayer_hidden_variable_spec.md`](multilayer_hidden_variable_spec.md)
+(G3, under discussion).
 
 B forwards the layer's prediction of `y`.  That is the wrong variable
 for a composition `y = g(h(x))`: the reader needs `h`, and a belief gets
