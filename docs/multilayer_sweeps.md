@@ -190,9 +190,11 @@ Mean wall-clock seconds per arm on (MNIST, Fashion-MNIST, CIFAR-10):
    Flattened images have no such low-dimensional linear subspace: a
    single global linear metric on pixel space is the wrong hypothesis
    class, so the rule finds a useful reweighting and then runs out of
-   things to express.  For context (different protocol), the tuned MLP
-   references are 98.1 / 89.4 / 53.7 %: this arena has little depth
-   headroom to begin with.
+   things to express.  The remaining gap is real.  Gradient-trained
+   references under other protocols: tuned MLP 98.1 / 89.4 / 53.7 %;
+   end-to-end trained 2000 + 2000 leenef network 98.6 % on MNIST and
+   59.2 % on CIFAR-10 (5 seeds, panels C4 and C4.1 of
+   `sl_clean_sweeps.md`), against 97.8 % and 51.5 % for `A-8000`.
 5. **The task-free covariance metric is not a safe substitute.**
    `C-4000` beats `A-4000` and even `S-8000` on MNIST (the covariance
    removes the dead border pixels), but is 0.35 pp below `S-4000` on
@@ -213,7 +215,13 @@ Mean wall-clock seconds per arm on (MNIST, Fashion-MNIST, CIFAR-10):
 - The metric rule on flat inputs is a safe, cheap option worth up to
   about 2× width.  It is not the composition result and should not be
   presented as one.
-- Flat pixel vectors are a poor arena for the composition question.
+- A global linear input metric does not close the gap to end-to-end
+  training on flat inputs (CIFAR-10: 51.5 % against 59.2 % with half
+  the neurons).  Whatever closes it has to come from a hidden layer
+  that receives task information.  The C4 / C4.1 panels (greedy 95.4 /
+  46.1 %, gradient target propagation 98.5 / 50.6 %, end-to-end 98.6 /
+  59.2 % at 2000 + 2000) are the matched-budget yardstick for any
+  analytic composition rule on real data.
 - The `A` − `C` contrast is the transferable finding: where covariance
   directions are not the task's directions, the task metric is worth
   +1 to +3 pp over the covariance metric.  The convolutional pipeline's
