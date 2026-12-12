@@ -1,8 +1,8 @@
 # Multi-layer gate G1 — synthetic falsification spec
 
-Status: **implemented at `cc36a18`, including Amendment 1 (§12); not yet
-run.**  A timing-only probe after the amendment (scores not read) took
-72 s for one `N = 4000` cell with 16 arms, 3 threads, idle machine.
+Status: **run on 2026-12-07 at `cc36a18` (Amendment 1 included).
+Registered verdict: gate FAIL, unified rule FAIL**; results and reading
+in [`multilayer_sweeps.md`](multilayer_sweeps.md).
 Background and vocabulary:
 [`multilayer_ideas.md`](multilayer_ideas.md).  This file is the single
 source of truth for the implementer and the reviewers.  It incorporates

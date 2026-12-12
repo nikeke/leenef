@@ -5,7 +5,10 @@ living design note for the multi-layer effort: ideas, their status, and
 the decisions taken.  Execution logs and results go elsewhere once
 experiments exist.
 
-**Status (2026-12-07): ideas only, nothing run, nothing discarded.**
+**Status (2026-12-12): gate G1 has run (see
+[`multilayer_sweeps.md`](multilayer_sweeps.md)).  Idea A passed
+decisively; idea B and the unified rule failed their registered
+criteria; idea E is the open candidate for depth.**
 The literature novelty check is recorded in §6; citations in the text
 reflect it, and anything it could not verify is listed there.
 
