@@ -1,7 +1,7 @@
 # Multi-layer gate G3 — hidden represented variable by sensitivity feedback (draft spec)
 
-Status: **draft for discussion; not reviewed, not implemented, nothing
-run.**  Background: [`multilayer_ideas.md`](multilayer_ideas.md) (Idea
+Status: **draft for discussion; not reviewed, not implemented; one
+off-protocol pilot (§9).**  Background: [`multilayer_ideas.md`](multilayer_ideas.md) (Idea
 E), [`multilayer_sweeps.md`](multilayer_sweeps.md) (gates G1, G2),
 [`multilayer_paper_notes.md`](multilayer_paper_notes.md) (evidence
 ledger).
@@ -225,3 +225,48 @@ Expected cost: minutes per cell (the largest solves are 4000-wide);
    kept under `results/ml_gate/pilots/`).
 4. Whether `t2c_even` and the two ablation arms are worth their
    implementation and review cost.
+
+## 9. Pilot of this draft (off-protocol, 2026-12-12)
+
+Seed 777, `N = 4000`, one run; script, log and JSON in
+`results/ml_gate/pilots/2026-12-12_e_feedback/`.  `t2c_even` was
+emulated from the standardized `h` of `t2b_sin`.  Not gate evidence; no
+criterion above was changed because of it.  Open choices 1–4 of §8 were
+settled before it ran (primary `E-4000`, full-refit selection, all three
+extras kept).
+
+Test `R^2` (accepted feedback steps in parentheses):
+
+| Arm | `t2b_sin` | `t2a_cubic` | `t2c_even` |
+|---|---|---|---|
+| best `S-n` | 0.438 | 0.376 | 0.094 |
+| `B2-1000` → `E-1000` | 0.626 → 0.737 (4) | 0.447 → 0.447 (0) | 0.100 → 0.100 (0) |
+| `B2-4000` → `E-4000` | 0.784 → 0.869 (3) | 0.500 → 0.500 (0) | 0.097 → 0.097 (0) |
+| `E-in-4000` | 0.871 (5) | 0.488 (1) | 0.097 (0) |
+| `E-tp-4000` | 0.862 (4) | 0.500 (0) | 0.097 (0) |
+| `R-oracle-1000` / `-4000` | 0.803 / 0.926 | 0.630 / 0.756 | 0.744 / 0.904 |
+| `B-oracle` | 0.989 | 0.888 | 0.983 |
+
+Correlation of `z` with `h` on test, `E-4000`: `t2b_sin` 0.934 → 0.971
+(representable ceiling 0.986); `t2a_cubic` 0.909, unchanged.
+
+Observations, not conclusions:
+
+- On `t2b_sin` the feedback adds +0.09 to +0.11 and reaches about 60 %
+  of the way from step 0 to the representable ceiling; most of it comes
+  from the first step.  The in-sample and function-space variants are
+  within 0.01 of the exact step.
+- On `t2a_cubic` every candidate step lowers validation `R^2`, and the
+  best candidate is always the most heavily regularized one (the grid
+  edge), so the acceptance rule keeps step 0.  A possible reason: with
+  `y = h^3` the output is insensitive to `h` near zero, so the
+  sensitivity-weighted problem rests on a few tail rows.  The effective
+  sample size `(Σ J_i^2)^2 / Σ J_i^4` should be recorded in the gate.
+- On `t2c_even` nothing happens, as predicted.
+- The width of population 1 moves the result more than the feedback
+  does (step 0: 0.626 → 0.784 on `t2b_sin`, 0.447 → 0.500 on
+  `t2a_cubic`), and the representable ceilings (0.93, 0.76) are well
+  below the true-`h` oracle (0.99, 0.89): the fixed population's
+  capacity for the hidden variable is the larger limit.
+- Under the draft criteria of §5 this pilot would read: PASS-E plausible
+  on both tasks, PASS-FB on `t2b_sin` only — a split, hence NO-GO.
