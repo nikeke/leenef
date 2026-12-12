@@ -1,0 +1,135 @@
+# Multi-layer paper — evidence ledger
+
+Purpose: keep, in one place, every finding the multi-layer paper may
+report, **positive and negative**, with the artifact that supports it and
+its evidential status.  The paper is meant to share both.  Designs live in
+[`multilayer_ideas.md`](multilayer_ideas.md), execution history in
+[`multilayer_sweeps.md`](multilayer_sweeps.md); this file is the index a
+manuscript draft is written from.  Update it in the same commit as any
+new verdict.
+
+## 1. Evidence classes
+
+| Class | Meaning | May be cited in the paper as |
+|---|---|---|
+| R | registered: criteria, tasks, seeds fixed before any row existed | a result, with its interval |
+| P | post hoc: computed from registered rows after seeing them | an observation, labeled exploratory |
+| X | prior multi-seed panel under another protocol | context, with the protocol named |
+| O | off-protocol pilot or probe (seed 777, timing probes) | **not citable**; motivation only, and only if re-run as R |
+| T | single-seed technical-report number | **not citable** without re-validation |
+
+Rules: registered criteria are never adjusted after rows exist; a failed
+or inconclusive criterion is reported with the same prominence as a
+passed one; a claim built on P needs a registered confirmation before it
+becomes a headline.
+
+## 2. Findings
+
+Sign: `+` supports composition, `−` against, `limit` scopes a positive
+claim.
+
+### 2.1 Before this effort (the starting point)
+
+| ID | Sign | Finding | Class | Evidence |
+|---|---|---|---|---|
+| F0a | − | Greedy activity-space stacking (2000 + 2000) is below a single layer of the same budget: 95.4 % MNIST, 46.1 % CIFAR-10 | X | `sl_clean_sweeps.md` C4, C4.1; `results/sl_clean/c4_multilayer_{mnist,cifar10}_panel.json` |
+| F0b | − | Alternating analytic solves with gradient encoder updates (`hybrid`) is worse than greedy: 94.3 % / 36.4 % | X | same |
+| F0c | limit | Gradient target propagation (encoder gradient steps, local targets) reaches 98.5 % on MNIST but only 50.6 % on CIFAR-10; end-to-end reaches 98.6 % / 59.2 % | X | same |
+| F0d | − | Target propagation through time fails on recurrent row-sMNIST (23.8 %; end-to-end 98.8 %) | X | `sl_clean_sweeps.md` C5 |
+| F0e | − | Two-stage patch-PCA convolutional pipeline is below one stage (74.6 % vs 77–78 % CIFAR-10) | T | `technical_report.md` §5.10.7; needs re-validation |
+| F0f | context | Deep-equals-shallow results for fixed-feature fully-connected depth; no published accuracy-vs-depth evidence for fully-connected metric iteration | literature | `multilayer_ideas.md` §1, §6 (bounded search; a manuscript needs a deeper check) |
+
+### 2.2 Gate G1 — synthetic targets (registered verdict: FAIL)
+
+Artifact `results/ml_gate/g1.json` (1858 rows), `code_identity`
+`dd88afa9f8f8cce59a1c45d7984e680af5010fd4`, reproducible at commit
+`cc36a18`; spec [`multilayer_gate_spec.md`](multilayer_gate_spec.md).
+Test `R^2`, 10 seeds, `N = 4000` (T3: 8000).
+
+| ID | Sign | Finding | Class | Key numbers |
+|---|---|---|---|---|
+| F1 | + | The closed-form gradient-outer-product metric lets one 1000-neuron population learn multi-index targets up to the oracle, above an 8000-neuron layer and the tuned MLP | R (PASS-A ×2) | `A` 0.981 / 0.977; oracle 0.992 / 0.991; `S-8000` 0.709 / 0.505; MLP 0.948 / 0.937; Δ vs `S-8000` +0.272, +0.472 |
+| F2 | + | Validation acceptance makes the metric rule harmless where the true metric is isotropic (all updates rejected, `A` equals `S-1000`) | R (NO-HARM 15/15) | `A` = `S-1000` = 0.356 / 0.367 on T2 |
+| F3 | limit | Forwarding the cross-fitted prediction of `y` helps on one hierarchical target and not on the other | R (PASS-B: 1 pass, 1 fail) | `t2b_sin` +0.266 [+0.248, +0.283]; `t2a_cubic` +0.033 [−0.019, +0.084] |
+| F4 | − | Where stacking works it saturates far below the oracle; the forwarded belief correlates 0.88–0.89 with the hidden feature and deeper layers do not improve it | R (reported) | `B` 0.675 vs oracle 0.988; 0.77 at `N = 16000`, MLP 0.95 there |
+| F5 | − | The unified metric-plus-stacking rule does not beat an 8000-neuron single layer on the subspace hierarchy; the joint metric adds nothing over metric-then-stack | R (PASS-U fail) | `AB` − `S-8000` +0.009 [−0.019, +0.037]; `AB` − `A+B` +0.006 |
+| F6 | + | Closed-form decoder leave-one-out is at least as good as nested 5-fold cross-fitting at 1/6–1/8 of the cost | R (reported, non-inferiority passes) | +0.00 to +0.06 |
+| F7 | − | Forwarding a smoother belief is worse on all five tasks | R (reported) | −0.02 to −0.11 |
+| F8 | − | The batch gated-regression surrogate is below the best single layer on all five tasks | R (reported) | table in the sweep log |
+| F9 | limit | Equal pre-activation energy for the forwarded variable is a sound default; a 16× imbalance mostly hurts | R (reported) | sweep log, reading 6 |
+
+### 2.3 Gate G2 — real data (registered verdict: NO-GO)
+
+Artifact `results/ml_gate/g2.json` (180 rows), `code_identity`
+`722816f2433ab2fe9c5347d638cdaf72367580d5`, reproducible at commit
+`e189ef0`; spec
+[`multilayer_real_data_spec.md`](multilayer_real_data_spec.md).  Test
+accuracy / `R^2`, 5 seeds.
+
+| ID | Sign | Finding | Class | Key numbers |
+|---|---|---|---|---|
+| F10 | − | The metric rule at 4000 neurons does not beat a plain 8000-neuron layer on any dataset | R (PASS-2x 0/4) | MNIST −0.04 pp, Fashion-MNIST −0.06 pp (both inconclusive), CIFAR-10 −1.41 pp (fail), housing −0.019 `R^2` (inconclusive) |
+| F11 | + | At matched width the metric rule helps on every image dataset and width up to 4000 and never hurts | R (NO-HARM 9/9 on images) | +0.39 to +1.56 pp |
+| F12 | limit | The matched-width gain shrinks with width | R (reported) | at 8000: +0.50 / +0.28 / +0.32 pp |
+| F13 | limit | A task-free covariance metric wins on MNIST and loses elsewhere; the task metric is the one that never hurt | R (reported) | `A-4000` − `C-4000`: −0.28 / +1.10 / +3.12 pp |
+| F14 | − | The metric rule saves accumulated-statistics size (4×), not wall-clock time | R (recorded wall time) | `S-8000` 182 / 175 / 191 s; `A-4000` 270 / 177 / 224 s |
+| F15 | observation | The first update supplies at least half the gain in 11 of 12 image cells; further updates collapse the effective rank | P | sweep log, reading 3 |
+| F16 | observation | Housing test `R^2` is dominated by heavy-tailed rows (seed 4); without that seed `A-4000` − `S-8000` is +0.023 [+0.005, +0.042] | P | sweep log, reading 6 |
+| F17 | context | Gap that remains on flat inputs: `A-8000` 97.8 / 51.5 % vs end-to-end 2000 + 2000 network 98.6 / 59.2 % (MNIST / CIFAR-10) | X | F0c |
+
+### 2.4 Off-protocol material (class O, not citable)
+
+| Item | Where recorded | Status |
+|---|---|---|
+| G1 timing probe and score peek, seed 777 | `multilayer_gate_spec.md` §11 | superseded by G1 |
+| Belief-smoothing pilot, seed 777 | `multilayer_gate_spec.md` §12 | superseded by F7 |
+| Hidden-variable feedback pilot (Idea E), seed 777 | `multilayer_ideas.md`, Idea E | **script and raw output were not kept**; to be superseded by gate G3, which includes the pilot's configuration as an arm |
+| G2 timing probe, seed 777 (no scores inspected) | `multilayer_real_data_spec.md` §7 | timing only |
+
+## 3. What the paper can currently say
+
+- Positive, registered: F1, F2, F6, F11.
+- Negative, registered: F3 (cubic), F4, F5, F7, F8, F10, F14.
+- Scope statements: F12, F13, F9.
+- The through-line so far: task information reaches a fixed-feature
+  population analytically through the *input metric* (F1), and this is
+  decisive when the target depends on a low-dimensional linear subspace
+  and worth at most a doubling of the width when it does not (F10–F12).
+  Forwarding the prediction of `y` is not enough to obtain depth (F3–F5).
+  No analytic rule has yet closed the gap to end-to-end training on real
+  data (F17).
+
+## 4. Gaps to close before a manuscript
+
+1. **Learned metrics were not saved in full** (G1: spectrum summaries
+   and alignments; G2: diagonal and spectrum summaries).  Figures of
+   learned directions need a rerun of a few cells with the metric saved,
+   at the registered commit.
+2. **G2 gradient references are from other protocols** (F17, tuned
+   MLP).  A matched comparison needs an MLP and an end-to-end network on
+   the G2 splits, or the G2 arms on the C4 protocol.
+3. **Housing** needs either a robust score or a documented treatment of
+   the heavy-tailed rows, decided before any new housing row exists.
+4. **Literature**: the novelty check of `multilayer_ideas.md` §6 was a
+   bounded search; every "not found" needs a deeper check, and Idea E
+   has not been checked at all (see its spec).
+5. **G1 analysis requires the G1 commit**: the analyzer excludes rows
+   whose `code_identity` differs from the current tree.  Reproduce G1
+   tables from a checkout of `cc36a18`, G2 tables from `e189ef0` up to
+   the next change under `src/`, `benchmarks/`, `tests/` or
+   `pyproject.toml`.
+6. **No figure scripts exist yet** for either gate.
+
+## 5. Conventions from here on
+
+- Every gate gets a spec with registered criteria, a section in the
+  sweep log, and rows in §2 of this file — including failed and
+  inconclusive criteria and the arms that were dropped.
+- Pilots keep their script and raw output under
+  `results/ml_gate/pilots/<date>_<name>/` (outside the code-identity
+  fingerprint), carry the label "off-protocol", use seed 777 or another
+  non-registered seed, and are listed in §2.4.
+- Post hoc numbers are computed by a saved command or script and are
+  labeled P wherever they appear.
+- Result JSON rows keep `code_identity`, dataset hashes, hardware and
+  wall time; superseded rows stay on disk.
