@@ -56,7 +56,7 @@ are limiting progress, say so and let the user decide.
 | Implementation | GPT-6.2 Sol (`gpt-6.2-sol`) | Bounded coding tasks with a written spec and acceptance checks. |
 | Review of Sol-written code | Claude Opus (`claude-opus-5.5`) | Independent correctness and reproducibility review before commit. |
 | Review of Claude-written code (Fable or Opus as author) | GPT-6.2 Sol (`gpt-6.2-sol`) | Same, for code the main agent or another Claude model wrote. |
-| Serious science review | GPT-6.2 Astra (`gpt-6.2-astra`) | Claims headed to a manuscript, designs of expensive sweeps, or whenever a Sol review is not enough. |
+| Serious science review | GPT-6.3 Astra (`gpt-6.3-astra`) | Claims headed to a manuscript, designs of expensive sweeps, or whenever a Sol review is not enough. |
 | Well-defined chores | GPT-6 Luna (`gpt-6-luna`, max reasoning effort) | Monitoring experiment output when a script cannot, digging through large amounts of code, data, or logs, web and literature search. Not design and not non-trivial implementation. |
 
 - **Cross-family review.** The reviewer must come from a different model
