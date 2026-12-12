@@ -1,7 +1,7 @@
 # Multi-layer gate G3 — hidden represented variable by sensitivity feedback (draft spec)
 
 Status: **draft for discussion; not reviewed, not implemented; one
-off-protocol pilot (§9).**  Background: [`multilayer_ideas.md`](multilayer_ideas.md) (Idea
+off-protocol pilots (§9 synthetic, §10 real data).**  Background: [`multilayer_ideas.md`](multilayer_ideas.md) (Idea
 E), [`multilayer_sweeps.md`](multilayer_sweeps.md) (gates G1, G2),
 [`multilayer_paper_notes.md`](multilayer_paper_notes.md) (evidence
 ledger).
@@ -270,3 +270,49 @@ Observations, not conclusions:
   capacity for the hidden variable is the larger limit.
 - Under the draft criteria of §5 this pilot would read: PASS-E plausible
   on both tasks, PASS-FB on `t2b_sin` only — a split, hence NO-GO.
+
+## 10. Real-data pilot (off-protocol, 2026-12-12)
+
+Seed 777, one run; script, log and JSON in
+`results/ml_gate/pilots/2026-12-12_e_real/`.  G2 loaders and split; the
+test set was never touched: the 10000 validation rows were halved into
+val-A (every alpha, step and acceptance decision) and val-B (reported
+below, 5000 rows, so about ±0.3 to ±0.7 pp per entry).  Function-space
+variant with `k = 10` class beliefs, up to 3 steps, both a hypersphere
+and a 5×5 receptive-field family for the directions on `x`.  Not gate
+evidence.
+
+Val-B accuracy (%):
+
+| Dataset / family | `S-4000` | `S-8000` | stack 2000 + 2000 (step 0) | with feedback |
+|---|---|---|---|---|
+| MNIST / hypersphere | 96.38 | 97.18 | 96.62 | 96.92 |
+| MNIST / receptive field | 97.04 | 97.64 | 97.42 | 97.50 |
+| Fashion-MNIST / hypersphere | 88.08 | 88.88 | 88.10 | 88.58 |
+| Fashion-MNIST / receptive field | 89.08 | 89.52 | 88.52 | 88.70 |
+| CIFAR-10 / hypersphere | 49.14 | 50.58 | 49.10 | 49.06 |
+| CIFAR-10 / receptive field | 54.22 | 55.66 | 55.30 | 55.36 |
+
+Observations, not conclusions:
+
+- At an equal neuron budget the stack is within about ±1 pp of the
+  single layer (−0.6 to +1.1), the feedback adds 0.0 to +0.5 pp, and no
+  cell reaches the 8000-neuron single layer.  The end-to-end yardsticks
+  (98.6 % MNIST, 59.2 % CIFAR-10 at 2000 + 2000) are out of reach.
+- Validation **MSE** drops sharply with stacking (MNIST 0.0151 → 0.0103,
+  below the 8000-neuron layer's 0.0126; CIFAR-10 receptive field 0.0682
+  → 0.0610 against 0.0663) while accuracy barely moves: the second
+  population sharpens the belief toward the one-hot code without
+  changing its ranking.  MSE-based acceptance is therefore a weak proxy
+  for accuracy here (almost every step was accepted).
+- A reading that connects to the neuron-selection work (its ledger item
+  N17: regressing a strong teacher's logits does not help a fixed-feature
+  layer): on these datasets the fixed population is **feature-limited,
+  not target-limited**.  The feedback rule improves the hidden *target*;
+  on the synthetic hierarchies the target was the limit by construction,
+  on real classification data it is not.
+
+Consequence for this draft: a real-data gate for this rule is not worth
+registering as a headline test.  Whether the synthetic gate of §§3–5 is
+still run, to make the positive (`t2b_sin`) and negative (`t2a_cubic`,
+even link, real data) findings citable, is an open decision.

@@ -85,7 +85,29 @@ accuracy / `R^2`, 5 seeds.
 | Belief-smoothing pilot, seed 777 | `multilayer_gate_spec.md` §12 | superseded by F7 |
 | Hidden-variable feedback pilot (Idea E), seed 777 | `multilayer_ideas.md`, Idea E | **script and raw output were not kept**; to be superseded by gate G3, which includes the pilot's configuration as an arm |
 | Pilot of the G3 draft rule, seed 777 | `multilayer_hidden_variable_spec.md` §9; `results/ml_gate/pilots/2026-12-12_e_feedback/` (script, log, JSON kept) | feedback +0.09 on `t2b_sin`, no accepted step on `t2a_cubic`, nothing on the even link; to be confirmed or refuted by a registered gate |
+| Real-data pilot of stacking plus function-space feedback, seed 777, validation only | `multilayer_hidden_variable_spec.md` §10; `results/ml_gate/pilots/2026-12-12_e_real/` | stack within ±1 pp of the equal-budget single layer, feedback +0.0 to +0.5 pp, below the 8000-neuron layer everywhere; large MSE gain without accuracy gain |
 | G2 timing probe, seed 777 (no scores inspected) | `multilayer_real_data_spec.md` §7 | timing only |
+
+### 2.5 Cross-links to the neuron-selection and compression work
+
+Branches `research/neuron-selection` and `research/compression`
+(`docs/research_ledger.md`, `docs/neuron_selection_notes.md` there; item
+numbers are that ledger's).  Their evidence classes are their own;
+check them before citing.
+
+| Their item | Finding | Bearing on this paper |
+|---|---|---|
+| N6 | Gradient-outer-product directions are nearly useless as proposals once exact selection is on (+0.30 / +0.13 pp) | agrees with F10–F12: the metric is a width factor, not a new capability |
+| N12, N14 | When width is free, the wider unpruned layer wins and fits faster | same conclusion as F10 from a different mechanism |
+| NS-1, NS-2 | Exact deletion with directed proposals is worth 2–4× neurons at a fixed inference width | the same size of effect as the metric rule (F11) and as stacking at equal budget (pilot, §2.4) |
+| N17 | Regressing a strong teacher's logits does not help a fixed-feature layer: feature-limited, not target-limited | explains why hidden-*target* rules (stacking, feedback) transfer poorly from synthetic hierarchies to real data |
+| NS-1, NS-2 (CIFAR-10) | The receptive-field prior is worth more than any direction rule (+5 pp); a selected 5000-neuron receptive-field layer reaches 57.2 % | on images, structure (locality) is the lever; this is Idea C |
+| P8 (parked there) | Supervised gradient-free convolutional filters with exact selection on channels | the same proposal as Idea C with a patch-level task signal; a natural joint experiment |
+
+Reusable primitives: tag `selection-core` (`src/leenef/selection.py`:
+exact saliency and pruning from statistics, residual-moment proposals).
+They work from `(A^T A, A^T Y)` for any target, hence also for a hidden
+target.  Not merged into `multi-layer`.
 
 ## 3. What the paper can currently say
 
@@ -99,6 +121,12 @@ accuracy / `R^2`, 5 seeds.
   Forwarding the prediction of `y` is not enough to obtain depth (F3–F5).
   No analytic rule has yet closed the gap to end-to-end training on real
   data (F17).
+- A pattern to test before stating it (pilots and another branch's
+  results, not yet registered here): every gradient-free adaptation of
+  a fixed-feature population tried so far — input metric, exact
+  selection with directed proposals, stacking, sensitivity feedback —
+  buys a constant factor of about 2–4 in width on real data and no
+  change in how accuracy scales; structure (locality) buys more.
 
 ## 4. Gaps to close before a manuscript
 
