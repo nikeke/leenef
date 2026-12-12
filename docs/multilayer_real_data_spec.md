@@ -1,6 +1,6 @@
 # Multi-layer gate G2 — metric learning on real data (spec)
 
-Status: **draft for discussion; not implemented, not run.**  Background:
+Status: **approved and implemented; registered sweep not run.**  Background:
 [`multilayer_ideas.md`](multilayer_ideas.md) (Idea A),
 [`multilayer_sweeps.md`](multilayer_sweeps.md) (gate G1).
 
@@ -38,17 +38,21 @@ after rows exist.
 | MNIST | 784, `div255_flat` | 60000 / 10000 | 10000 |
 | Fashion-MNIST | 784, `div255_flat` | 60000 / 10000 | 10000 |
 | CIFAR-10 | 3072, `div255_flat` | 50000 / 10000 | 10000 |
-| California housing | 8, standardized | 16512 / 4128 (seeded split of the existing housing loader) | 3000 |
+| California housing | 8, fit-set standardization | 16512 / 4128 (seeded split of the existing housing loader) | 3000 |
 
 Loaders: `benchmarks/sl_clean/datasets.py` (`load_mnist`,
 `load_fashion_mnist`, `load_cifar10`, called with an explicit
 `--data-root`; the image datasets live in the main worktree's `data/`
 directory, `../leenef/data` from here) and
-`_c7_housing_exp._load_california_housing`.  Rows carry the dataset
-metadata hashes those loaders provide.  The validation rows are a
-seed-derived random subset of the training set (`split` stream); the
-rest is the fit set.  Targets: one-hot for classification, the raw
-target for regression.  Inputs are converted to float64.
+`_c7_housing_exp._load_california_housing`. G2 reuses the housing loader's
+train/test split but fits the scaler only on the fit rows, then freezes
+it for validation, test, and the final refit. This avoids using held-out
+inputs to estimate the legacy loader's global scaler. Rows carry raw
+and processed dataset hashes and fit/validation index hashes. The
+validation rows are a seed-derived random subset of the training set
+(`split` stream); the rest is the fit set. Targets: one-hot for
+classification, the raw target for regression. Inputs are converted to
+float64.
 
 ## 3. Method (the G1 primitives, unchanged)
 
@@ -68,8 +72,9 @@ Procedure for every arm:
    lower, stop at the first rejection};
 3. **final refit** on fit + validation rows with the accepted metric and
    its selected alpha frozen (hinge rows re-indexed over the full
-   training set by the same center uniforms).  The headline is the test
-   score of this refit; the pre-refit test score is recorded too.
+   training set in original loader order by the same center uniforms).
+   The headline is the test score of this refit; the pre-refit test
+   score is recorded too. Test scores do not enter any fit decision.
 
 Base directions, gains, and center uniforms depend only on
 `(seed, n, d)`, so `S-n`, `A-n` and `C-n` share them and differ only in
@@ -103,15 +108,20 @@ else.
 - `benchmarks/ml_gate/real_data.py` — loaders/splits, the procedure of
   §3, runner (`--datasets`, `--seeds`, `--arms`, `--data-root`, `--out`
   default `results/ml_gate/g2.json`, `--workers`, `--threads`,
-  `--smoke`); one cell = one `(dataset, seed)` computing all arms; same
-  single-writer atomic JSON, resume, `code_identity`, and hardware
-  fields as `run_gate.py` (reuse its helpers rather than copying).
+  `--smoke`); dataset names are `mnist`, `fashion_mnist`, `cifar10`, and
+  `housing`. One cell = one `(dataset, seed)` computing all arms; same
+  single-writer atomic JSON, `code_identity`, and hardware fields as
+  `run_gate.py`. Resume requires matching arm config and dataset
+  metadata. Use a separate output for different data/config variants;
+  analysis rejects duplicate registered keys. Smoke runs require an
+  explicit output, use toy classification/regression data, and do not
+  enter the verdict.
 - `benchmarks/ml_gate/analyze_real.py` — per-dataset table (mean ± SE by
   arm) and the §1 verdicts, reusing the paired-interval code of
   `analyze_gate.py`.
-- `tests/test_ml_gate_real.py` — (1) multi-output metric update equals
-  the autograd Jacobian outer product; (2) split determinism and
-  disjointness, identical across arms; (3) `S-n` and `A-n` share
+- Tests — (1) multi-output metric update equals the autograd Jacobian
+  outer product (existing G1 test); `tests/test_ml_gate_real.py` covers
+  (2) split determinism and disjointness; (3) `S-n` and `A-n` share
   directions, gains and center uniforms; (4) acceptance: a harmful
   update is rejected and the refit uses the last accepted metric and
   alpha; (5) the final refit is fitted on fit + validation rows and
@@ -119,7 +129,8 @@ else.
   (7) analyzer verdict logic on hand-made rows.
 - No change under `src/`.  Existing `benchmarks/ml_gate/` modules may be
   touched only to export helpers, with behavior unchanged and the G1
-  tests still passing.
+  tests still passing. The housing loader exposes a local-cache,
+  unstandardized option; its C7 defaults are unchanged.
 
 Adding files under `benchmarks/` changes the content-based code
 identity, so the G1 analyzer will no longer treat the G1 rows as
@@ -128,13 +139,17 @@ reproducible at commit `cc36a18`.
 
 ## 7. Cost and process
 
-- Compute: roughly 3 minutes per image cell and well under a minute per
-  housing cell at 6 threads (estimated from flop counts, to be measured
-  on an off-protocol seed before launch); 20 cells, about an hour on
-  this machine.
-- The image datasets are on disk in `../leenef/data`.  California
-  housing is not on disk anywhere; it needs one small download through
-  the scikit-learn fetcher before the run.
+- Timing-only CIFAR-10 probe (seed 777, six threads): `S-8000` took 116 s
+  and `A-4000` took 173 s. No scores were inspected. Plan for roughly
+  2–5 hours for 20 registered cells with two six-thread workers;
+  runtime depends on how many metric updates are attempted. Use at
+  most two workers on this host to leave room for the 8000-wide
+  solves and concurrent CIFAR-10 loads. Cap the initial launch at four
+  hours; if it times out, keep completed cells and report incomplete
+  contrasts without changing the gate criteria.
+- The image datasets are on disk in `../leenef/data`. California
+  housing must be in the scikit-learn cache before the run; the
+  benchmark does not download it from workers.
 - Implementation by GPT-6.2 Sol, review by Claude Opus.  No separate
   science review is planned: the sweep is cheap and the method is the
   already-reviewed G1 rule; the criteria above are the part to

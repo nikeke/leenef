@@ -209,6 +209,26 @@ class LayerFit:
         )
 
 
+def fit_decoders(
+    x: Tensor,
+    y: Tensor,
+    e: Tensor,
+    g: Tensor,
+    c: Tensor,
+    alphas: tuple[float, ...],
+) -> tuple[Tensor, Tensor, list[Tensor], Tensor]:
+    W = e * g[:, None]
+    b = -(W * x[(c * len(x)).long()]).sum(dim=1)
+    gram = x.new_zeros((len(e), len(e)))
+    cross = x.new_zeros((len(e), y.shape[1]))
+    for u, t in zip(x.split(CHUNK), y.split(CHUNK), strict=True):
+        a = torch.addmm(b, u, W.T).abs_()
+        gram.addmm_(a.T, a)
+        cross.addmm_(a.T, t)
+    Ds = [solve_regularized_normal_equations(gram, cross, alpha=(a, "trace")) for a in alphas]
+    return W, b, Ds, gram
+
+
 def fit_layer(
     x: Tensor,
     y: Tensor,
@@ -222,15 +242,7 @@ def fit_layer(
     loo: bool = False,
     smooth: bool = False,
 ) -> LayerFit:
-    W = e * g[:, None]
-    b = -(W * x[(c * len(x)).long()]).sum(dim=1)
-    gram = x.new_zeros((len(e), len(e)))
-    cross = x.new_zeros((len(e), y.shape[1]))
-    for u, t in zip(x.split(CHUNK), y.split(CHUNK), strict=True):
-        a = torch.addmm(b, u, W.T).abs_()
-        gram.addmm_(a.T, a)
-        cross.addmm_(a.T, t)
-    Ds = [solve_regularized_normal_equations(gram, cross, alpha=(a, "trace")) for a in alphas]
+    W, b, Ds, gram = fit_decoders(x, y, e, g, c, alphas)
     pv = AbsFit(W, b, torch.cat(Ds, dim=1), alphas[0]).predict(xv)
     pv = pv.reshape(len(xv), len(alphas), y.shape[1])
     best = (pv - yv[:, None]).square().mean(dim=(0, 2)).argmin().item()

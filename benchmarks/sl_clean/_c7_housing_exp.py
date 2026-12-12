@@ -36,15 +36,23 @@ def _parse_cell(cell: str) -> int:
     return int(cell[1:])
 
 
-def _load_california_housing(seed: int, test_frac: float = 0.2):
-    from sklearn.datasets import fetch_california_housing
+def _load_california_housing(
+    seed: int,
+    test_frac: float = 0.2,
+    *,
+    standardize: bool = True,
+    download_if_missing: bool = True,
+):
+    from sklearn.datasets import fetch_california_housing, get_data_home
+    from sklearn.datasets._base import _pkl_filepath
 
-    data = fetch_california_housing()
+    data = fetch_california_housing(download_if_missing=download_if_missing)
     x = torch.from_numpy(data.data).float()
     y = torch.from_numpy(data.target).float().unsqueeze(1)
 
     # standardize features (zero mean, unit variance) — independent of seed
-    x = (x - x.mean(dim=0)) / x.std(dim=0).clamp(min=1e-8)
+    if standardize:
+        x = (x - x.mean(dim=0)) / x.std(dim=0).clamp(min=1e-8)
 
     g = torch.Generator().manual_seed(seed * 31337 + 11)
     perm = torch.randperm(len(x), generator=g)
@@ -55,21 +63,25 @@ def _load_california_housing(seed: int, test_frac: float = 0.2):
 
     raw_hash = hashlib.sha256(data.data.tobytes()).hexdigest()
     target_hash = hashlib.sha256(data.target.tobytes()).hexdigest()
+    meta = {
+        "dataset": "CaliforniaHousing",
+        "n_train": int(x_train.shape[0]),
+        "n_test": int(x_test.shape[0]),
+        "d_in": int(x_train.shape[1]),
+        "preprocessing": "standardized_features" if standardize else "unstandardized_features",
+        "raw_hashes": {"data_npz": raw_hash, "target_npz": target_hash},
+        "split_seed_derivation": "seed * 31337 + 11",
+        "test_frac": test_frac,
+    }
+    if not standardize:
+        with open(_pkl_filepath(get_data_home(), "cal_housing.pkz"), "rb") as cached:
+            meta["raw_hashes"]["sklearn_cache"] = hashlib.file_digest(cached, "sha256").hexdigest()
     return (
         x_train,
         y_train,
         x_test,
         y_test,
-        {
-            "dataset": "CaliforniaHousing",
-            "n_train": int(x_train.shape[0]),
-            "n_test": int(x_test.shape[0]),
-            "d_in": int(x_train.shape[1]),
-            "preprocessing": "standardized_features",
-            "raw_hashes": {"data_npz": raw_hash, "target_npz": target_hash},
-            "split_seed_derivation": "seed * 31337 + 11",
-            "test_frac": test_frac,
-        },
+        meta,
     )
 
 

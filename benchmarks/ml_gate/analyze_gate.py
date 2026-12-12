@@ -102,8 +102,9 @@ def paired_comparison(
     *,
     superiority: float | None = None,
     margin: float | None = None,
+    score_key: str = "test_r2",
 ) -> Comparison:
-    x, y = arm_scores(rows, arm, "test_r2"), arm_scores(rows, baseline, "test_r2")
+    x, y = arm_scores(rows, arm, score_key), arm_scores(rows, baseline, score_key)
     delta = [x[s] - y[s] for s in seeds if s in x and s in y]
     n = len(delta)
     if n < 2 or n != len(seeds):
