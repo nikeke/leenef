@@ -146,9 +146,13 @@ reproducible at commit `cc36a18`.
   most two workers on this host to leave room for the 8000-wide
   solves and concurrent CIFAR-10 loads. Four hours is a planning
   reference, not a runtime limit.
-- The image datasets are on disk in `../leenef/data`. California
-  housing must be in the scikit-learn cache before the run; the
-  benchmark does not download it from workers.
+- The image datasets are on disk in `../leenef/data`. Set
+  `SCIKIT_LEARN_DATA="$(realpath ../leenef/data/sklearn)"` in the host
+  launcher to use the verified California housing cache. The CLI
+  sandbox and host do not share the default `~/scikit_learn_data`
+  cache. Before launching, check with `fetch_california_housing(
+  download_if_missing=False)` under that environment; workers will
+  not download the data.
 - Implementation by GPT-6.2 Sol, review by Claude Opus.  No separate
   science review is planned: the sweep is cheap and the method is the
   already-reviewed G1 rule; the criteria above are the part to
