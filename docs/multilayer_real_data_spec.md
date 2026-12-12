@@ -144,9 +144,8 @@ reproducible at commit `cc36a18`.
   2–5 hours for 20 registered cells with two six-thread workers;
   runtime depends on how many metric updates are attempted. Use at
   most two workers on this host to leave room for the 8000-wide
-  solves and concurrent CIFAR-10 loads. Cap the initial launch at four
-  hours; if it times out, keep completed cells and report incomplete
-  contrasts without changing the gate criteria.
+  solves and concurrent CIFAR-10 loads. Four hours is a planning
+  reference, not a runtime limit.
 - The image datasets are on disk in `../leenef/data`. California
   housing must be in the scikit-learn cache before the run; the
   benchmark does not download it from workers.
