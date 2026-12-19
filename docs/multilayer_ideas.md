@@ -351,6 +351,97 @@ joint fitting at every level. Good prediction alone is not a depth or
 sample-efficiency advantage; record both the size of the stored moments
 and the performance curve. No topology discovery is tested here.
 
+**What normalization can change.** Scaling a hidden decoder and
+inversely scaling its outgoing coefficients leaves the function
+unchanged. A change of coordinates alone cannot fix the scale failure
+in the eight-leaf pilot. But for *any* fitted tree in that pilot we
+can compute its output RMS without another example. Write
+$G_i=\mathbb E[(1,z_i)^\top(1,z_i)]$ for a fresh input. At a leaf
+with intercept $d$ and weights $w$, the mean is $d$ and the second
+moment is $d^2+\|w\|^2$ under the known centered isotropic input law.
+For the fitted bilinear map $W$ on independent children,
+
+$$
+\mathbb E[z_b]=(1,\mathbb E[z_L])W(1,\mathbb E[z_R])^\top,\qquad
+\mathbb E[z_b^2]=\mathrm{tr}(W^\top G_L W G_R).
+$$
+
+Compare the original prediction with the same prediction multiplied
+by $\sqrt{(\sum y^2/N)/\mathbb E[z_{\rm root}^2]}$. This changes the
+root gain, not the hidden directions. It costs one more additive sum.
+It is **not** optimal calibration: noisy label energy includes noise,
+an outlier can dominate it, and a useless model should often shrink
+rather than be given the full target RMS. Test a useless context too.
+
+**Replacing the preferred probe by a linear bank.** Retain the known
+tree and product input law. Let $X_i$ concatenate all raw coordinates
+below node $i$, and let $A,B$ be the two root children. Accumulate
+the sums for
+
+$$
+M=\mathbb E[y X_A X_B^\top],\qquad
+T_i=\mathbb E[y X_L\otimes X_R\otimes X_{\rm opposite}]
+$$
+
+for every internal node $i$ below the root, with children $L,R$.
+The third factor is the entire opposite **root** half. If
+$y=\gamma h_A h_B$ plus conditionally mean-zero noise, then
+$M=\gamma\mathbb E[X_A h_A]\mathbb E[X_B h_B]^\top$. Use a leading
+singular pair $u,v$ of $M$ to probe the left half with $v^\top X_B$
+and the right with $u^\top X_A$. This is possible *after* accumulation.
+Let $m_i$ denote the matching block of $Mv$ or $M^\top u$.
+
+At leaves decode $z_i=m_i^\top X_i/\|m_i\|$. Carry
+$b_i=\mathbb E[X_i z_i]$ (the unit decoder at a leaf). For each
+internal node in the left half form
+
+$$
+q_L=\frac{b_L^\top m_L}{\|b_L\|^2},\qquad
+q_R=\frac{b_R^\top m_R}{\|b_R\|^2},\qquad
+q_{LR}=\frac{T_i[b_L,b_R,v]}{\|b_L\|^2\|b_R\|^2}.
+$$
+
+Use $u$ instead of $v$ on the right. Normalize this triple to unit
+length, obtaining $w$. Decode $z_i=w_L z_L+w_R z_R+w_{LR} z_Lz_R$
+and propagate $b_i=(w_L b_L,w_R b_R)$ by concatenation. Independence
+and centering make the three regressors orthonormal in population.
+Use $z_A z_B$ times $b_A^\top M b_B/(\|b_A\|^2\|b_B\|^2)$ at the
+root; compare with matching the training RMS.
+
+Why this can work: if each true non-root state is a centered unit
+combination of the same three regressors, conditioning the probed
+label on a subtree gives a multiple of its state. Marginalizing a
+sibling retains only the corresponding linear coefficient. When
+both children are recovered up to sign, contractions above recover
+the three coefficients in those signed coordinates up to the common
+multiplier. Normalizing removes its magnitude. This induction needs
+nonzero signal along every path. A pure product below the root can
+erase it. The method is equivariant to independent orthogonal changes
+of input coordinates at the leaves (up to sign with a simple leading
+singular value); test this on the same examples, not as extra seeds.
+It is not free: each same-half pair of leaves appears once at its
+lowest common ancestor in the third moments. With $k$ leaves per
+half of width $d$, storing $M$, all $T_i$, the count and the label
+square sum costs $(kd)^2+k^2(k-1)d^3+2$ scalars.
+
+**Same-statistic control.** Read the same averages directly as
+coefficients of a flat polynomial:
+
+$$
+\hat y_{\rm flat}=X_A^\top M X_B+\sum_i T_i[X_L,X_R,X_{\rm opposite}].
+$$
+
+These distinct monomials are orthonormal under the known product law.
+For the equal-weight task let $p,r$ be the variance fractions in
+linear and quadratic terms of one root child. Starting at $(1,0)$,
+each internal level gives $(2p/3,(2r+p^2)/3)$. The flat population
+projection therefore explains $p^2+2pr$: $8/9$ with four leaves and
+$128/243$ with eight. The tree instead uses degree-two and degree-three
+moments to infer terms of higher degree. Exceeding this ceiling tests
+the value of nonlinear reconstruction, **not** superiority to arbitrary
+flat estimators. Also compare the same reconstruction using the original
+fixed probe instead of the singular pair, on both coordinate systems.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
