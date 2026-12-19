@@ -52,16 +52,17 @@ are limiting progress, say so and let the user decide.
 
 | Role | Model | Scope |
 |---|---|---|
-| Main agent during open-ended research | Claude Fable (`claude-fable-5.2`) | Out-of-the-box thinking, hypotheses, experiment design, go/no-go gate decisions, interpretation, final say on claims. |
+| Main agent during open-ended research | GPT-6.3 Astra (`gpt-6.3-astra`) | Out-of-the-box thinking, hypotheses, experiment design, go/no-go gate decisions, interpretation, final say on claims. |
 | Implementation | GPT-6.2 Sol (`gpt-6.2-sol`) | Bounded coding tasks with a written spec and acceptance checks. |
-| Review of Sol-written code | Claude Opus (`claude-opus-5.5`) | Independent correctness and reproducibility review before commit. |
-| Review of Claude-written code (Fable or Opus as author) | GPT-6.2 Sol (`gpt-6.2-sol`) | Same, for code the main agent or another Claude model wrote. |
-| Serious science review | GPT-6.3 Astra (`gpt-6.3-astra`) | Claims headed to a manuscript, designs of expensive sweeps, or whenever a Sol review is not enough. |
+| Review of GPT-written code (Sol or Astra as author) | Claude Opus (`claude-opus-5.5`) | Independent correctness and reproducibility review before commit. |
+| Review of Claude-written code (Fable or Opus as author) | GPT-6.2 Sol (`gpt-6.2-sol`) | Same, for code a Claude model wrote. |
+| Serious science review | Claude Fable 5.2 (`claude-fable-5.2`) | Claims headed to a manuscript, designs of expensive sweeps, or whenever a Sol review is not enough. |
 | Well-defined chores | GPT-6 Luna (`gpt-6-luna`, max reasoning effort) | Monitoring experiment output when a script cannot, digging through large amounts of code, data, or logs, web and literature search. Not design and not non-trivial implementation. |
 
 - **Cross-family review.** The reviewer must come from a different model
-  family than the author: Opus reviews what Sol wrote, Sol reviews what
-  a Claude model wrote, Astra replaces Sol when the science is at stake.
+  family than the author: Opus reviews GPT-written code, Sol reviews
+  Claude-written code, and Fable reviews GPT-authored science.  When
+  Claude-authored science needs serious review, Astra reviews it.
 - **Switching the main model.** The main agent must tell the user when a
   cheaper main model would do the job (execution phases: running panels,
   routine analysis, log and documentation updates) and when to switch
