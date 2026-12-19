@@ -655,6 +655,62 @@ degree two. A finite test score is not itself a population bound.
 Expect weak linear paths to impair both ratio estimation and wiring;
 retain negative scores, including when the true tree is supplied.
 
+**Starting from coordinates, not blocks.** Suppose all coordinates are
+independent, centered and of unit variance. The leaf projections have
+disjoint supports, but their number, widths and membership are hidden.
+Keep the preceding nonzero linear paths and require nonzero interaction
+ratios at the nonlinear nodes, distinct across adjacent nonlinear nodes.
+For an active coordinate $i$ of leaf $g$, $m_i=k_g e_{gi}\ne0$. Then
+
+$$
+\frac{M_{ij}}{m_i m_j} =
+\begin{cases}
+0 & i,j\text{ in the same linear projection},\\
+r_{\mathrm{LCA}(g,h)} & i\in g,\ j\in h,\ g\ne h.
+\end{cases}
+$$
+
+The first case follows because the conditional mean given the entire
+leaf is linear: each term in the pair moment has a centered independent
+factor. The second is the earlier cross-block identity entry by entry.
+Thus a linear projection is a merge of arbitrary arity with ratio zero.
+Any binary refinement of that sum is equivalent. At population level
+one could even read off the groups from the zero entries alone.
+
+The same external-profile rule can recover both levels of organization
+at once. Work in exact arithmetic on the active support, representing
+each nonsingleton linear group as one multifurcation. Any two children
+of the same parent have identical external profiles. For nonsiblings at
+least one lies strictly below a child of their common ancestor; a third
+active piece in a different branch of that child witnesses the two
+distinct adjacent ratios. Thus zero-cost merges join siblings. A partial
+sum inside a multifurcation is another child with the same external
+profile. Induction recovers every group and nonlinear subtree, not a
+unique bracketing within groups. Coordinates with zero loading carry
+no information about their assignment. Under these assumptions they
+have zero first moment and zero pair row; the converse need not hold
+outside this model.
+
+**Finite-sample test.** Shuffle all $p$ coordinates and keep only
+$1+p+\binom p2$ additive scalars. Run the unmodified merge rule, with
+no statistical cut, support oracle or grouping step in prediction.
+For a *separate* estimate of the partition, report maximal subtrees in
+which every merge satisfies
+
+$$
+|\hat r_{LR}|\|\hat m_L\|\|\hat m_R\|
+\le \sqrt{\left(\|\hat m\|^2+\sum_{i<j}\hat M_{ij}^2\right)
+             \log(n)/n}.
+$$
+
+The left side is the norm of the fitted quadratic coefficients across
+the split, not the ratio alone. This scale-equivariant heuristic is
+not a calibrated test. Score both the presence of the true groups as
+subtrees and the partition actually extracted, ignoring nulls only for
+structural scoring. Neither criterion substitutes for prediction. In
+particular, a near-zero empirical $m_i$ can give a huge ratio even
+when the population coordinate is irrelevant.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
