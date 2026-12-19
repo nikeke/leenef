@@ -494,6 +494,78 @@ is not evidence of discovered structure. More generally, the ratio
 argument does not guarantee useful separation near equal ratios or
 when a linear coefficient is small.
 
+**Removing the shape and depth assumptions.** The distinct-leaf
+moment bank does not assume a balanced tree. Keep the independent,
+centered, isotropic leaf blocks, unit linear leaf states, centered
+unit bilinear transitions with linear terms, and a nonzero multiple
+of a product at the root. Assume every leaf has a nonzero linear path
+to its root child. Neither the sizes of the two sides nor the depths
+within them need be specified.
+
+1. **Find the root without searching cuts.** Make the symmetric block
+   matrix of all label-weighted pair moments with zero diagonal blocks.
+   In true root order it has the population form
+
+   $$
+   P=\begin{pmatrix}0&M\\M^\top&0\end{pmatrix},\qquad
+   M=\sigma u v^\top,\quad \sigma>0.
+   $$
+
+   Its extreme eigenvectors are $(u,v)/\sqrt2$ and $(u,-v)/\sqrt2$,
+   each up to sign. Within each leaf take the inner product of the
+   **two** eigenvector blocks. Its sign identifies the side, up to
+   exchanging sides. A single eigenvector's signs would depend on
+   the unknown leaf axes. Refit the singular pair on the resulting
+   rectangular cross matrix, including when one side is a single leaf.
+2. **Identify siblings by their relations to others.** Inside one
+   side, use the preceding ratios $r_{ij}=t_{ij}/(d_i d_j)$, and set
+   $s_i=d_i^2$. Start with one cluster per leaf. Give each cluster
+   $U$ mass $s_U=\sum_{i\in U}s_i$ and let $r_{UV}$ be the mean of
+   its cross ratios with $V$, weighted by $s_i s_j$. Merge the pair
+   minimizing
+
+   $$
+   \frac{s_U s_V}{s_U+s_V}
+   \sum_{C\ne U,V}s_C(r_{UC}-r_{VC})^2
+   $$
+
+   over other active clusters $C$. Update the merged row by a
+   mass-weighted average. The cost measures the increase in weighted
+   squared error from asking the two clusters to share an external
+   interaction profile. Their mutual interaction is excluded.
+3. **Reconstruct as clusters merge.** Initialize $c_i=d_i$ and
+   $z_i=(m_i/d_i)^\top X_i$. For a merge form
+   $q=(c_U,c_V,c_U c_V r_{UV})$, set $c_{U\cup V}=\|q\|$ and use
+   $q/\|q\|$ as coefficients on $(z_U,z_V,z_U z_V)$. This reduces
+   the bank formula even at finite sample size: the propagated
+   $b_U=m_U/c_U$ by induction, where $m_U$ stacks the original
+   leaf moments. Substitution gives the mass-weighted ratio above.
+   A simultaneous flip of the singular pair flips both decoded
+   root children; their product retains the target sign. Match the
+   product's scale to training-label RMS as before.
+
+**Population argument.** Assign each non-root internal node its
+common-ancestor ratio. Suppose adjacent internal nodes within each
+side have different ratios. At any stage where clusters are genuine
+subtrees, siblings have identical ratios to every other cluster and
+cost zero. For non-siblings, at least one cluster lies strictly
+inside a child of the pair's lowest common ancestor. Pick a third
+cluster in the other branch of that child. It sees the child and the
+ancestor respectively, with different ratios, so the cost is positive.
+A sibling pair always exists in a nontrivial remaining binary tree.
+Any order of zero-cost merges therefore recovers the same tree up to
+child order. The exchangeable example violates separation: even
+different **shapes** within the root sides can give the same function.
+
+This is a sufficient condition, not a finite-sample guarantee. When
+each linear coefficient has magnitude $1/\sqrt3$, an additional
+level divides a descendant's squared linear signal by three. A deep
+branch can become ambiguous even when predictions barely change.
+Score exact labeled trees, unlabeled shapes, depth, recovered subtrees
+and prediction separately. The pilot still fixes eight blocks and a
+binary model family; it does not infer block boundaries or arbitrary
+graphs. The number of stored moments is still cubic in block count.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
