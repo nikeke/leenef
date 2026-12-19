@@ -411,3 +411,73 @@ pass, so it differs from replay in the previous table.
   comparisons against it, including every cell at 16000 and 64000.
   Its dense readout alone uses 273 / 65793 scalars. No established
   sample-efficiency advantage, topology recovery or real-data result.
+
+## Idea F: blind wiring on eight blocks (2026-12-19, off protocol)
+
+At `4e56b1c`, run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/wiring.py --out /tmp/wiring-new.json`
+with an unused output path, or use `--check` instead of `--out` for
+population and smoke cases. Adjacent `wiring.json` and `wiring.log`
+contain 132 cells, gate identity `722816f2…` plus three script hashes.
+The 12 symmetric replications on seeds 777–779 reproduce the prior
+known-tree bank's RMS scores within $3.4\times10^{-16}$. They are
+excluded below.
+
+**Ten fresh seeds 780–789**, not a registered gate. Within seed the
+three tasks share inputs, leaf directions, training noise and an
+independent shuffle of the eight five-coordinate blocks. Sizes are
+nested, not independent trials. No validation or test labels enter
+discovery. Each fit sees the blocks, balanced shape and product-root
+assumption but neither the root split nor the sibling assignments.
+See [the wiring derivation](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+Root selection and both pairings use the same 7702 sums as the fit,
+versus 6402 with known wiring. The diagnostic also recomputes the
+known-tree bank directly to check indexing, not as a fitting step.
+
+**Counts out of ten.** Root: correct unordered split (chance 1/35).
+Pairs and magnitude: both halves correct **given the true root**
+(chance 1/9), by the common-ratio residual or by the sum of absolute
+within-pair interactions. Exact: all connections correct without the
+root supplied (chance 1/315). Ties within $10^{-12}$ do not earn
+credit. Last three columns: median clean test $R^2$ on 32000 examples
+with root RMS matching, for the blind fit, supplied true tree and
+deliberately different pairings in both true halves.
+
+| Task | N | Root | Pairs | Magnitude | Exact | Blind | Supplied | Regrouped |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Symmetric | 1000 | 8 | 2 | 6 | 2 | .011 | .061 | .035 |
+| Symmetric | 4000 | 10 | 5 | 9 | 5 | .670 | .677 | .657 |
+| Symmetric | 16000 | 10 | 10 | 10 | 10 | .886 | .886 | .840 |
+| Symmetric | 64000 | 10 | 10 | 10 | 10 | .971 | .971 | .908 |
+| Asymmetric | 1000 | 8 | 5 | 0 | 4 | .067 | .067 | −.022 |
+| Asymmetric | 4000 | 10 | 8 | 0 | 8 | .690 | .727 | .521 |
+| Asymmetric | 16000 | 10 | 10 | 0 | 10 | .909 | .909 | .638 |
+| Asymmetric | 64000 | 10 | 10 | 0 | 10 | .983 | .983 | .770 |
+| Exchangeable | 1000 | 5 | — | — | — | −.516 | −.515 | −.533 |
+| Exchangeable | 4000 | 9 | — | — | — | .227 | .241 | .251 |
+| Exchangeable | 16000 | 10 | — | — | — | .692 | .706 | .693 |
+| Exchangeable | 64000 | 10 | — | — | — | .906 | .908 | .909 |
+
+- **Identifiable tasks.** The blind fit recovered the exact tree on
+  every fresh seed at both larger sizes. Whenever exact, its score
+  matched the supplied fit within $2.8\times10^{-15}$. At 4000, among
+  incorrectly wired fits the median paired loss against supplied
+  wiring was .002 on symmetric (five seeds) and .168 on asymmetric
+  (two seeds). The magnitude shortcut was better at small N on the
+  symmetric task but failed on the asymmetric task even at 64000.
+- **Identifiability is not prediction.** The exchangeable control
+  has no true sibling grouping. All three choices tie in population,
+  yet none tied numerically on the fresh samples. At 64000 their
+  selection counts given the root were 6, 5 and 9 across 20 halves.
+  The median residual margin between first and second fell from .00298
+  at 1000 to .00011 at 64000. A unique empirical choice is not proof
+  of physical wiring.
+- **Scale and tails remain problems.** At 4000, symmetric seed 787
+  scored −3.739 blind and −3.737 even with the tree supplied. One
+  example contributed 77.3% of training label energy. At 16000 the
+  wiring was exact but the score still only .349. No seeds excluded.
+- **Additivity includes discovery.** Three uneven shards gave the same
+  discrete decisions throughout; RMS predictions differed from joint
+  fitting by at most $6.22\times10^{-13}$ across all arms. Near ties,
+  floating-point perturbations could still change a discrete choice.
+  Searching 35 root cuts here is not a scalable general tree learner.
