@@ -9,9 +9,10 @@ experiments exist.
 both claims for B or the unified rule. G2 found matched-width gains
 on images but no passes against double width. Neither gate establishes
 a width-equivalence bound. E and F have exploratory evidence only.
-F recovered a quadratic index invisible to ordinary decoding and
-reconstructed a known tree from additive moments, but did not establish
-a sample-efficiency advantage over flat replay on the learned leaves.
+F recovered a quadratic index invisible to ordinary quadratic decoding
+and reconstructed a known tree from additive moments. A linear probe
+bank removed the handpicked direction at increased storage cost.
+There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
 [`multilayer_paper_notes.md`](multilayer_paper_notes.md).

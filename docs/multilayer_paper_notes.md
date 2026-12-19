@@ -89,6 +89,7 @@ accuracy / `R^2`, 5 seeds.
 | G2 timing probe, seed 777 (no scores inspected) | `multilayer_real_data_spec.md` §7 | timing only |
 | Quadratic index, seeds 777–779 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_quadratic/` | at 16000, cosine bottom direction recovers the hidden index up to sign (median absolute correlation .966, scalar-reader test R² .823); the cancellation control fails, and the reader needs separate examples |
 | Additive tree, seeds 777–779 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/` | known eight-leaf tree, 64000 examples: median test R² .955 from 565 scalars, .400 crossed, .973 flat replay on the same leaves; merged fits agree to roundoff, small-sample scale instability and probe dependence remain |
+| Scale and learned context directions, same examples | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/bank.json` | root RMS matching improved the original fit in 23/24 cells; eight leaves at 64000: learned probe + RMS .970 vs .375 flat from identical moments, .973 replay; invariant to leaf rotations but costs 6402 scalars and still assumes the topology |
 
 ### 2.5 Cross-links to the neuron-selection and compression work
 

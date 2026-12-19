@@ -346,3 +346,68 @@ again. Raw: all cross-root coordinate products or an equally wide
   were .193, .708 and .0004. This locates the error mostly in scale;
   it does not establish which sample caused it. No recalibration was
   fitted. Seed 777 also gave −2.693 at 1000; medians hide instability.
+
+## Idea F: scale and learned context directions (2026-12-19, off protocol)
+
+Paired follow-up, **not independent confirmation**. At `b4bfb67` run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/bank.py --out /tmp/bank-new.json`
+with a new output path, or use `--check` instead of `--out` for the
+population fixtures and seed-999 smoke cells. Adjacent `bank.json` and
+`bank.log` retain 24 cells (gate identity `722816f2…` and both script
+hashes). All split hashes and original raw scores, including nuisance,
+match the previous pilot exactly.
+
+[Derivation](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+The bank collects all cross-root second-degree and two-against-one
+third-degree input products weighted by the final label. A leading
+singular pair of the former chooses context directions after accumulation.
+The tree uses centered unit states, a product root and known independent
+isotropic leaf inputs. It still knows the blocks and tree, and needs
+linear signal along each path. The fixed arm changes only the probe
+choice in this reconstruction, not the other assumptions.
+
+**Median clean test $R^2$ over seeds 777–779.** RMS matches predicted
+output RMS under the input law to noisy training-label RMS. Original,
+fixed and rotated fixed columns use RMS. Rotation means a separate
+orthogonal basis change per leaf, applied consistently to train and
+test. Flat reads the same moment bank as polynomial coefficients.
+Replay fits all products on the **bank's** learned leaves with a second
+pass, so it differs from replay in the previous table.
+
+| Leaves | N | Original + RMS | Fixed + RMS | Rotated fixed + RMS | Learned raw | Learned + RMS | Flat | Replay |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1000 | .720 | .716 | −.222 | .667 | .735 | −.386 | .725 |
+| 4 | 4000 | .946 | .952 | .016 | .954 | .956 | .570 | .969 |
+| 4 | 16000 | .985 | .986 | .049 | .990 | .990 | .812 | .992 |
+| 4 | 64000 | .997 | .997 | .660 | .998 | .998 | .865 | .998 |
+| 8 | 1000 | .357 | .337 | −.476 | −.126 | .259 | −6.093 | .243 |
+| 8 | 4000 | .634 | .609 | .006 | .518 | .609 | −1.264 | .491 |
+| 8 | 16000 | .877 | .899 | .364 | .895 | .907 | .019 | .921 |
+| 8 | 64000 | .963 | .967 | .858 | .968 | .970 | .375 | .973 |
+
+- **Scale is a separate problem.** Multiplying only the original root
+  output improved 23/24 cells. For seed 779 at eight leaves and 16000,
+  the fitted RMS was 1.730, training-label RMS 1.262 and factor .729:
+  $R^2$ went from .099 to .670 without changing correlation (.898).
+  The outlier still affects the scale estimate. Nuisance remained
+  negative throughout (−1.378 to −.459); a bounded score after scaling
+  does not mean the state became observable. RMS improved the learned
+  bank in 21/24 cells, not uniformly.
+- **Basis independence, not a second dataset.** Rotating the inputs
+  changed learned root predictions by at most $6.12\times10^{-13}$,
+  as required by the algebra. The original privileged direction can
+  be competitive, especially at small N, but is fragile to this change.
+  Summing three shards instead of a joint pass changed learned raw
+  predictions across levels by at most $4.16\times10^{-13}$.
+- **Reconstruction matters.** At eight leaves the flat population
+  projection explains only $128/243$ of the variance; the tree uses
+  the same moments to infer higher-order terms. Both raw and RMS
+  learned trees beat that empirical flat reader in every cell. This
+  does not bound other nonlinear estimators of the same statistics.
+- **Cost and limits.** Removing the favored direction raises storage
+  from 277 / 565 to 602 / 6402 scalars including the label square sum.
+  The bank grows cubically in leaf count. Matched raw controls (width
+  24 / 79) lost to the RMS bank throughout. Replay won 19/24 paired
+  comparisons against it, including every cell at 16000 and 64000.
+  Its dense readout alone uses 273 / 65793 scalars. No established
+  sample-efficiency advantage, topology recovery or real-data result.
