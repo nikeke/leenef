@@ -230,7 +230,10 @@ Expected cost: minutes per cell (the largest solves are 4000-wide);
 
 Seed 777, `N = 4000`, one run; script, log and JSON in
 `results/ml_gate/pilots/2026-12-12_e_feedback/`.  `t2c_even` was
-emulated from the standardized `h` of `t2b_sin`.  Not gate evidence; no
+emulated from the standardized `h` of `t2b_sin`. The pilot standardized
+that cosine with test-set moments. This arm is not a clean holdout or
+an exactly even function of raw `h`; do not reuse it as a comparator
+for the quadratic diagnostic. Not gate evidence; no
 criterion above was changed because of it.  Open choices 1–4 of §8 were
 settled before it ran (primary `E-4000`, full-refit selection, all three
 extras kept).
@@ -239,7 +242,7 @@ Test `R^2` (accepted feedback steps in parentheses):
 
 | Arm | `t2b_sin` | `t2a_cubic` | `t2c_even` |
 |---|---|---|---|
-| best `S-n` | 0.438 | 0.376 | 0.094 |
+| `S-n` selected by validation | 0.438 | 0.372 | 0.094 |
 | `B2-1000` → `E-1000` | 0.626 → 0.737 (4) | 0.447 → 0.447 (0) | 0.100 → 0.100 (0) |
 | `B2-4000` → `E-4000` | 0.784 → 0.869 (3) | 0.500 → 0.500 (0) | 0.097 → 0.097 (0) |
 | `E-in-4000` | 0.871 (5) | 0.488 (1) | 0.097 (0) |
@@ -256,7 +259,8 @@ Observations, not conclusions:
   of the way from step 0 to the representable ceiling; most of it comes
   from the first step.  The in-sample and function-space variants are
   within 0.01 of the exact step.
-- On `t2a_cubic` every candidate step lowers validation `R^2`, and the
+- On `t2a_cubic` every first-step candidate for `E-4000` lowers
+  validation `R^2`, and the
   best candidate is always the most heavily regularized one (the grid
   edge), so the acceptance rule keeps step 0.  A possible reason: with
   `y = h^3` the output is insensitive to `h` near zero, so the
@@ -290,27 +294,21 @@ Val-B accuracy (%):
 | MNIST / receptive field | 97.04 | 97.64 | 97.42 | 97.50 |
 | Fashion-MNIST / hypersphere | 88.08 | 88.88 | 88.10 | 88.58 |
 | Fashion-MNIST / receptive field | 89.08 | 89.52 | 88.52 | 88.70 |
-| CIFAR-10 / hypersphere | 49.14 | 50.58 | 49.10 | 49.06 |
-| CIFAR-10 / receptive field | 54.22 | 55.66 | 55.30 | 55.36 |
+| CIFAR-10 / hypersphere | 49.14 | 50.58 | 49.10 | 49.00 |
+| CIFAR-10 / receptive field | 54.22 | 55.66 | 55.30 | 55.28 |
 
 Observations, not conclusions:
 
-- At an equal neuron budget the stack is within about ±1 pp of the
-  single layer (−0.6 to +1.1), the feedback adds 0.0 to +0.5 pp, and no
-  cell reaches the 8000-neuron single layer.  The end-to-end yardsticks
-  (98.6 % MNIST, 59.2 % CIFAR-10 at 2000 + 2000) are out of reach.
+- Use the last **accepted** step (CIFAR-10: 1 global, 3 local). At an
+  equal neuron budget the stack is within about ±1 pp of the single
+  layer (−0.6 to +1.1), feedback changes accuracy by −0.10 to +0.48 pp,
+  and no cell reaches the 8000-neuron single layer.
 - Validation **MSE** drops sharply with stacking (MNIST 0.0151 → 0.0103,
   below the 8000-neuron layer's 0.0126; CIFAR-10 receptive field 0.0682
-  → 0.0610 against 0.0663) while accuracy barely moves: the second
-  population sharpens the belief toward the one-hot code without
-  changing its ranking.  MSE-based acceptance is therefore a weak proxy
-  for accuracy here (almost every step was accepted).
-- A reading that connects to the neuron-selection work (its ledger item
-  N17: regressing a strong teacher's logits does not help a fixed-feature
-  layer): on these datasets the fixed population is **feature-limited,
-  not target-limited**.  The feedback rule improves the hidden *target*;
-  on the synthetic hierarchies the target was the limit by construction,
-  on real classification data it is not.
+  → 0.0610 against 0.0663) while accuracy barely moves. MSE-based
+  acceptance is a weak proxy for accuracy here. These aggregate scores
+  cannot show whether individual rankings changed, or rule out other
+  hidden targets.
 
 Consequence for this draft: a real-data gate for this rule is not worth
 registering as a headline test.  Whether the synthetic gate of §§3–5 is
