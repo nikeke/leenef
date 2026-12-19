@@ -1,0 +1,54 @@
+[1/27] cubic n_train=4000 seed=777
+  saved (4.44s)
+[2/27] cubic n_train=4000 seed=778
+  saved (4.48s)
+[3/27] cubic n_train=4000 seed=779
+  saved (3.98s)
+[4/27] cubic n_train=16000 seed=777
+  saved (1.24s)
+[5/27] cubic n_train=16000 seed=778
+  saved (1.42s)
+[6/27] cubic n_train=16000 seed=779
+  saved (1.39s)
+[7/27] sin n_train=4000 seed=777
+  saved (2.99s)
+[8/27] sin n_train=4000 seed=778
+  saved (3.10s)
+[9/27] sin n_train=4000 seed=779
+  saved (3.07s)
+[10/27] sin n_train=16000 seed=777
+  saved (1.33s)
+[11/27] sin n_train=16000 seed=778
+  saved (1.48s)
+[12/27] sin n_train=16000 seed=779
+  saved (1.50s)
+[13/27] cos n_train=4000 seed=777
+  saved (3.22s)
+[14/27] cos n_train=4000 seed=778
+  saved (3.00s)
+[15/27] cos n_train=4000 seed=779
+  saved (3.03s)
+[16/27] cos n_train=16000 seed=777
+  saved (1.27s)
+[17/27] cos n_train=16000 seed=778
+  saved (1.35s)
+[18/27] cos n_train=16000 seed=779
+  saved (1.24s)
+[19/27] unequal n_train=4000 seed=777
+  saved (2.51s)
+[20/27] unequal n_train=4000 seed=778
+  saved (2.52s)
+[21/27] unequal n_train=4000 seed=779
+  saved (2.57s)
+[22/27] non_gaussian n_train=4000 seed=777
+  saved (2.52s)
+[23/27] non_gaussian n_train=4000 seed=778
+  saved (2.56s)
+[24/27] non_gaussian n_train=4000 seed=779
+  saved (2.48s)
+[25/27] cancel n_train=4000 seed=777
+  saved (2.48s)
+[26/27] cancel n_train=4000 seed=778
+  saved (2.67s)
+[27/27] cancel n_train=4000 seed=779
+  saved (2.60s)

@@ -230,3 +230,54 @@ Mean wall-clock seconds per arm on (MNIST, Fashion-MNIST, CIFAR-10):
 - Open: patch-level metric inside a pooled local hierarchy (Ideas A
   and C combined), the hidden represented variable (Idea E), recursion
   (Idea D).
+
+## Idea F: quadratic identification (2026-12-19, off protocol)
+
+Exploratory, not G3 or a change to any gate. At `4db5dfe`, run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_quadratic/pilot.py --out /tmp/quad-new.json`
+with an unused output path. The adjacent `pilot.json` and `pilot.log`
+retain 27 cells, gate source identity `722816f2…` plus the script SHA-256.
+CPU float64, seeds 777–779; **medians** over seeds, not intervals.
+
+Same G1 draws for cubic and sine. Cosine uses raw $h$, with an independent
+normalization draw for all links. Fit the index on the first 75% of
+training examples, then fit a separate `abs` reader on the remaining
+25% using either the scalar alone (128 units) or $x$ and the scalar
+(1000 units, equal block energy). Select ridge on noisy validation,
+score on 10000 clean test examples. Fixed quadratic features span the
+209 traceless coordinates; the experiment uses products directly, not
+a timing or neuron-budget comparison of `square` versus `abs`.
+
+Each entry is **absolute test correlation with $h$ / scalar-reader
+test $R^2$**. Last column is test $R^2$ for the joint reader using
+quadratic ridge on the odd links and the bottom eigenvector on cosine.
+These are distinct mechanisms, not a fitted selector.
+
+| Link | N | First moment | Quadratic ridge | Bottom eigenvector | Joint |
+|---|---:|---:|---:|---:|---:|
+| Cubic | 4000 | .853 / .441 | .925 / .551 | .144 / .006 | .524 |
+| Cubic | 16000 | .961 / .706 | .982 / .757 | .136 / .018 | .789 |
+| Sine | 4000 | .924 / .699 | .944 / .775 | .043 / .013 | .772 |
+| Sine | 16000 | .977 / .894 | .984 / .921 | .031 / .037 | .932 |
+| Cosine | 4000 | .019 / .010 | .042 / .010 | .833 / .393 | .400 |
+| Cosine | 16000 | .052 / .016 | .052 / .017 | .966 / .823 | .860 |
+
+At 4000, full-training-set controls in cubic / sine / cosine order:
+`S-1000` .316 / .361 / .095, `B-loo` .428 / .692 / .103, direct
+quadratic ridge .441 / .360 / −.017, degree-four kernel ridge .403 /
+.339 / .040. The last is degree-limited: cubic needs degree six and
+neither trigonometric link is polynomial. No claim of a sample advantage
+over an unrestricted polynomial fit. At 16000 cosine, the top direction
+gave .007 scalar-reader $R^2$, the bottom .793–.841, and the true index
+.986 median. This is recovery up to sign, not mere prediction of $y$.
+
+Stress cells at 4000 (bottom correlation / scalar $R^2$): unequal
+paired eigenvalues .809 / .362; random signs instead of Gaussian
+inputs .937 / .702; gap-canceling cosine mixture .094 / −.003 even
+though the true-index reader reached .990. For signs, all diagonal
+contrasts vanish: full coefficient alignment is capped at .974, .976,
+.946 by seed. Use prediction correlation, not full alignment, across
+input laws. The mixture cancels the anisotropic part of the population
+weighted Gram; a finite sample gap alone is not evidence of recovery.
+The index statistics are additive; fitting a reader on **its own**
+examples is not an all-layer joint-versus-incremental identity.

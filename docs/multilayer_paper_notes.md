@@ -87,6 +87,7 @@ accuracy / `R^2`, 5 seeds.
 | Pilot of the G3 draft rule, seed 777 | `multilayer_hidden_variable_spec.md` §9; `results/ml_gate/pilots/2026-12-12_e_feedback/` (script, log, JSON kept) | feedback +0.09 on `t2b_sin`, no accepted step on `t2a_cubic`, nothing on the even link; to be confirmed or refuted by a registered gate |
 | Real-data pilot of stacking plus function-space feedback, seed 777, validation only | `multilayer_hidden_variable_spec.md` §10; `results/ml_gate/pilots/2026-12-12_e_real/` | stack within about 1 pp of the equal-budget single layer; last accepted feedback changes accuracy by −0.10 to +0.48 pp, below the 8000-neuron layer everywhere despite lower MSE |
 | G2 timing probe, seed 777 (no scores inspected) | `multilayer_real_data_spec.md` §7 | timing only |
+| Quadratic index, seeds 777–779 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_quadratic/` | at 16000, cosine bottom direction recovers the hidden index up to sign (median absolute correlation .966, scalar-reader test R² .823); the cancellation control fails, and the reader needs separate examples |
 
 ### 2.5 Cross-links to the neuron-selection and compression work
 
