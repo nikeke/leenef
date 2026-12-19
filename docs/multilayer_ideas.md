@@ -309,6 +309,46 @@ product. Correlated blocks can create spurious rank. Stored cross-moments
 cost $p_L p_R q_b$ numbers for probe widths $p_L,p_R,q_b$ per scalar
 output. A two-block bilinear fit alone is not evidence for useful depth.
 
+**Controlled depth diagnostic (exploratory, not a gate).** Supply a
+balanced tree on four or eight independent Gaussian blocks. Each leaf
+is an unknown unit projection $h_i$ of five coordinates, with loading
+0.8 on the first, a random direction of length 0.6 on the next three
+and zero on the fifth. Use
+$h_b=(h_L+h_R+h_L h_R)/\sqrt 3$ internally and $y=h_L h_R$ at the
+root, with independent noise of standard deviation 0.1 for fitting.
+Each state is centered with unit variance. The marginal answer below
+the root is zero, even with an arbitrarily rich population.
+
+Set $u_b$ to the sum of first coordinates under node $b$ divided by
+the square root of its leaf count. Use $a_i=(1,x_i)$ at leaves and
+$a_b=(1,u_b)$ inside. Use the **opposite root half's** $u$ as context
+throughout each half. This gives the learner favorable prior information:
+common signs, a useful coordinate and a known grouping, not hidden labels.
+Indeed $\rho_b=\mathbb E[u_b h_b]=0.8(2/3)^{\ell/2}$ at height
+$\ell$ above leaves. At depth $j$ below a root child the context
+target has conditional mean $k_b h_b$, $k_b=\rho_{\rm opposite}
+3^{-j/2}$. Include a constant state exactly, using $\mathbb E[a_b]$
+as the first column of $H_b$. The nonconstant parent coordinate in
+these units is $z_L+z_R+z_L z_R/k_L$ below the root and
+$z_L z_R/(k_L k_R)$ at the root. **Fit**, do not supply, these maps.
+Use small ridge relative to squared signal singular values; even at
+infinite sample size fixed ridge shrinks the transitions.
+
+Separate the tests. Replace the context coordinate with independent
+noise to remove observability. Keep the learned leaves but cross-pair
+the tree (interleave halves) to test the grouping. Across that wrong
+root partition a scalar bilinear link with constants has rank at most
+two. The target's squared singular values are the pairwise products of
+$(3\pm\sqrt5)/6$ (each correct half splits into its two children).
+Thus even the best such wrong tree has population $R^2\le
+(3+\sqrt5)/6$, not zero. Fit all flat multi-affine products on the
+**same learned leaves**, allowing replay, to separate compression from
+estimation quality. Also compare raw-input absolute-value and direct
+interaction fits. Check reconstruction from merged shards against
+joint fitting at every level. Good prediction alone is not a depth or
+sample-efficiency advantage; record both the size of the stored moments
+and the performance curve. No topology discovery is tested here.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
