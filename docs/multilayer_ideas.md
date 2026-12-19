@@ -28,6 +28,10 @@ population R² in 239/240 fresh observable cells without changing any
 wiring. The combination still failed on every pure-product control.
 See the [variance panel](multilayer_sweeps.md#idea-f-evidence-and-variance-in-scalar-trees-2026-12-19-off-protocol)
 and the research backlog below.
+Independent replicates made agreement on whole subtrees measurable
+without replay. For weighting the merge coefficients, agreement on
+just the quadratic increment worked better in 229/240 observable
+cells, but beat the earlier one-bank predictor in only 85/240.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -836,18 +840,19 @@ tree* under i.i.d. sampling, not independent of the final coefficients.
 
 **Research backlog (hypotheses, not results).** Keep these alternatives
 distinct so that a failure of one mechanism does not dispose of the
-others. Unless identified above as an existing control, these are
-proposals for discussion, not additional arms in the variance panel.
+others. These are proposals for discussion, not additional results.
 
 | Question | Candidate mechanism | Discriminating check |
 |---|---|---|
 | Can the constraint be local? | Penalize changes in well-supported quadratic strengths more than changes in uncertain ones, charging each merge its propagated cost $q^2G_LG_R$. Account for ancestors before allocating a budget; do not give every branch the entire label energy. | With a weak and a strong branch in one teacher, measure lost signal on the strong branch versus common contraction at matched total variance. |
 | Can we preserve the measured orders? | Separate the fitted degree-two truncation $D$ from the inferred continuation $f-D$. Under the product law these are orthogonal. Spend at most $B-\mathrm{Var}(D)$ on the continuation when positive, and handle an over-budget $D$ explicitly. | Compare $D+\lambda(f-D)$ with common contraction, including cases where the continuation should be turned off, not just capped. This does not by itself detect invisibility. |
-| Is a product supported by independent evidence? | Use stable example-to-shard assignments and independent moment banks for proposing and checking a merge. Cross-products of independent estimates remove the positive noise bias of squared moments for fixed directions. Selection on both halves would invalidate that argument. | Compare false products on linear teachers and missed true products at weak paths, charging the extra bank and smaller effective sample. |
-| Can uncertainty be propagated analytically? | Shrink a noisy interaction toward zero using an uncertainty estimate rather than a hard cutoff. Distinguish uncertainty in the numerator from that in the child linear masses. | Compare soft and hard rules under changing dimension, noise and path strength. Extra variance sums count toward storage; the existing cutoff is not a significance test. |
+| Does agreement transfer across sample sizes? | Recombine the four evidence banks into two halves in all three pairings, keeping the proposal fixed. Compare cross-products for the larger and smaller fits. | A systematic change in estimated mean increments signals fold-size bias. Pairings reuse data; they are not independent replicates. |
+| Can each source of uncertainty be charged once? | Compute the raw tree first and shrink its orthogonal increments only at readout, rather than multiplying each term by all its ancestors' and descendants' relevant weights. Compare separate weights for an increment's quadratic and higher-order parts. | Isolate attenuation on correct deep branches. Raw high-order increments can still explode, so account for their variance separately. |
+| Can the original one-bank method estimate uncertainty? | Separate the sampling error of the projected pair moment from uncertainty in the child directions. Estimate the former conditional on fixed directions before accounting for selection. | Compare with independent evidence at changing dimension, noise and path strength. Extra variance sums count toward storage; the existing cutoff is not a significance test. |
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
 | Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
 | What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
+| Can the input basis itself be inferred? | For rotated standard Gaussian inputs retain the entire centered label-weighted second moment $H=\mathbb E[y(XX^\top-I)]$. If the latent root split is orthogonal, $H-r_{\rm root}mm^\top$ has no cross terms between the two child subspaces. | Before fitting, check whether recursive splitting plus the zero-trace constraints on the original child blocks identify the function, or whether different rotated trees share $(m,H)$. Rotation preserves this input law; the challenge is hidden axes, not statistical dependence yet. |
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write

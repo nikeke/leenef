@@ -842,3 +842,88 @@ $6.54\times10^{-13}$. One joint-versus-sharded comparison failed the
 recorded tolerance: **raw** pure product 851 at 256000, maximum absolute
 difference .00616. The combined prediction there agreed within
 $1.55\times10^{-13}$. No cells were excluded.
+
+## Idea F: independent replicate agreement (2026-12-19, off protocol)
+
+At `56860a2`, run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/confidence.py --out /tmp/confidence-new.json`
+with an unused path. `--check` exercises sign cubature of raw and
+capped increment Grams, independence at fixed topology, signed
+rescaling, control teachers, reference fits and shard merging.
+Adjacent `confidence.json` and `confidence.log` retain 400 cells
+(gate identity `722816f2…` and eight script hashes).
+[Derivation and caveats](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+
+**Protocol.** Seeds 870–889, shared inputs, shuffle and noise across
+the prior four families and a paired linear control (set all signed
+teacher product coefficients to zero and renormalize the two linear
+coefficients at each node). Nested sizes, training noise SD .1,
+32000 clean test examples. Five additive banks of 822 scalars each
+instead of one. Even original example IDs propose the tree; each odd
+residue modulo eight gives an independent replicate on that fixed
+tree. Preserve IDs across shards. Refit the coefficients on all
+examples. No validation selection. All shard decisions matched;
+largest prediction difference below $2.37\times10^{-12}$.
+
+**Arms.** Pooled is the previous combined estimator, including discovery
+on all examples. All remaining columns use the **same half-sample
+topology**, pooled coefficients and final variance budget. Base has
+no other filtering. Cut uses the preceding hard evidence threshold.
+Q and Full instead weight each interaction by agreement across the
+four replicates, measured on the quadratic or full recursive increment
+respectively. Both still **predict with the full tree**. Cut+Q and
+Cut+Full apply both filters before the budget. The archive also
+contains direct quadratic decoding.
+
+**Observable nonlinear tasks.** Median exact population R² over 20
+seeds. Scores on reused seeds and prefixes are not independent trials.
+
+| Task | N | Pooled | Base | Cut | Q | Full | Cut+Q | Cut+Full |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chain | 4000 | .6319 | .5649 | .7140 | .7487 | .6527 | .7518 | .6539 |
+| Chain | 16000 | .8266 | .8193 | .8406 | .8601 | .7978 | .8613 | .7955 |
+| Chain | 64000 | .9404 | .9143 | .9321 | .9307 | .9036 | .9308 | .9034 |
+| Chain | 256000 | .9847 | .9706 | .9759 | .9741 | .9665 | .9743 | .9666 |
+| Signed | 4000 | .7097 | .5848 | .6670 | .6724 | .5847 | .6741 | .5863 |
+| Signed | 16000 | .9188 | .8664 | .9016 | .8956 | .8519 | .8966 | .8520 |
+| Signed | 64000 | .9810 | .9720 | .9773 | .9774 | .9727 | .9780 | .9736 |
+| Signed | 256000 | .9958 | .9930 | .9961 | .9959 | .9952 | .9961 | .9954 |
+| Full support | 4000 | .7167 | .6021 | .6453 | .6486 | .5946 | .6464 | .5935 |
+| Full support | 16000 | .9435 | .8639 | .8813 | .8942 | .8760 | .8973 | .8789 |
+| Full support | 64000 | .9897 | .9722 | .9806 | .9766 | .9709 | .9783 | .9731 |
+| Full support | 256000 | .9976 | .9958 | .9975 | .9971 | .9968 | .9977 | .9975 |
+
+**Decision.** Keep the single-bank baseline. Q beat Base in 221/240
+and Full in 229/240 (also 229/240 on clean test R²), but beat Cut on
+the same tree in only 110/240 and Pooled in 85/240. Cut+Q beat Pooled
+in 102/240. On chains at 4000 Q beat Pooled in 17/20, yet this is
+not evidence for replacing the general rule at five times the
+storage. Q exceeded the population degree-two ceiling in 26/60 at
+4000 and 180/180 at larger sizes. Q and Full had no negative scores
+on these 240 population comparisons.
+
+**Where the difference arose.** The measurement norm cap bound on
+0/37440 quadratic and 182/37440 full replicate increments. The final
+budget contracted Q in 12 cells and Full in one, never either at 4000
+or 16000. As a post hoc check, reconstitute proposal ratios from the
+archive, multiply by the respective weights without the budget and
+integrate as in the previous section. Q still beats Full in 227/240.
+For each final fit subtract linear and pair power from total prediction
+variance to isolate degree three and above. Full had less such power
+in **all 240** cases. At 16000, median higher-order power divided by
+teacher variance was .072 for Full versus .166 for Q. The median
+paired R² advantage of Q was .0089 through degree two and .0327 in
+the higher orders (subtract the matched truncation's score). These
+observations are consistent with repeated attenuation down a path;
+they do not separate that explanation from the bias of small-fold fits.
+
+**Negative controls.** On linear teachers, Q still assigned positive
+weights to 14.6 of 39 interactions on average at 256000, including
+1.9 above .9. Its median population R² was .9998, but the weights
+do not identify true products. The linear variance alone exceeded the
+budget in 35/80 linear cells, invoking the scaled linear fallback.
+On pure products at 256000, median population R² was −.9641 for
+Pooled, −.5366 for Q, −.0001 for Full and .2660 for direct quadratic
+decoding. Full's worst pure-product score was −.992. Suppressing an
+unreliable prediction toward zero is neither a reliable abstention
+rule nor evidence of recovering a hidden product.
