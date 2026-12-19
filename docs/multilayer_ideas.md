@@ -735,6 +735,60 @@ tree, without inputs or labels. For the *true* conditional-mean
 hierarchy, $V_U\le\mathrm{Var}(y)$ by total variance. That is a
 necessary condition, not a certificate of a correct fit.
 
+**Variance-constrained composition.** Fix the inferred tree and leaf
+coefficients. Apply one factor $t\in[0,1]$ to *all* interaction ratios.
+Each degree-$d$ monomial comes from joining $d$ leaves by exactly
+$d-1$ products. Addition carries terms unchanged. If $H_d$ denotes
+the fitted degree-$d$ component before contraction, then
+
+$$
+f_t=\sum_{d\ge1}t^{d-1}H_d,\qquad
+V(t)=\sum_{d\ge1}t^{2(d-1)}\mathbb E[H_d^2].
+$$
+
+The second equality uses orthogonality of distinct square-free
+monomials under the product input law. This is also $f_1(tX)/t$
+for $t>0$. The limit at zero is the linear part. Thus one can find
+the largest feasible factor by scalar bisection using the variance
+recursion alone. There is no need to expand the polynomial. Every
+child variance is at most its parent's, so one root constraint bounds
+all nodes. It also lets one bad branch suppress the rest of the tree.
+
+Use $B=\sum y^2/n$ as a plug-in budget (one additional additive sum,
+822 scalars total). Keep $t=1$ when feasible. If even $V(0)>B$,
+flag infeasibility and return the linear part scaled by
+$\sqrt{B/V(0)}$. This is an upper limit, not a requirement to spend
+unused energy. The labels are centered in population; $B$ includes
+training noise and is itself a noisy estimate, especially under
+high-order products. It is **not** a guarantee against large errors
+or individual predictions. Even if $B$ equaled the clean target
+variance, a sign-reversed perfect fit would satisfy the bound.
+
+Compare with multiplying only the final output by
+$\min(1,\sqrt{B/V(1)})$ when $V(1)>0$. When both bind, both have the
+same variance; the difference in population error is entirely due to
+their different target covariance. Separately, make the earlier
+linear-group diagnostic operative: zero each interaction whose
+quadratic strength falls below or equals that threshold, irrespective
+of decisions below it. This **evidence cut** costs no extra statistics.
+Compare it alone and before the budget. Neither procedure refits wiring.
+Compare also with truncations: recovering a useful low-degree predictor
+is different from recovering useful depth.
+
+**Research backlog (hypotheses, not results).** Keep these alternatives
+distinct so that a failure of one mechanism does not dispose of the
+others. Unless identified above as an existing control, these are
+proposals for discussion, not additional arms in the variance panel.
+
+| Question | Candidate mechanism | Discriminating check |
+|---|---|---|
+| Can the constraint be local? | Penalize changes in well-supported quadratic strengths more than changes in uncertain ones, charging each merge its propagated cost $q^2G_LG_R$. Account for ancestors before allocating a budget; do not give every branch the entire label energy. | With a weak and a strong branch in one teacher, measure lost signal on the strong branch versus common contraction at matched total variance. |
+| Is a product supported by independent evidence? | Use stable example-to-shard assignments and independent moment banks for proposing and checking a merge. Cross-products of independent estimates remove the positive noise bias of squared moments for fixed directions. Selection on both halves would invalidate that argument. | Compare false products on linear teachers and missed true products at weak paths, charging the extra bank and smaller effective sample. |
+| Can uncertainty be propagated analytically? | Shrink a noisy interaction toward zero using an uncertainty estimate rather than a hard cutoff. Distinguish uncertainty in the numerator from that in the child linear masses. | Compare soft and hard rules under changing dimension, noise and path strength. Extra variance sums count toward storage; the existing cutoff is not a significance test. |
+| Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
+| Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
+| What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
