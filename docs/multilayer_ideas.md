@@ -780,6 +780,60 @@ Compare it alone and before the budget. Neither procedure refits wiring.
 Compare also with truncations: recovering a useful low-degree predictor
 is different from recovering useful depth.
 
+**Independent evidence for a merge.** Can we measure agreement on a
+function, not just a coefficient? Use one half of the examples to
+propose a topology. On each of four independent eighths fit the same
+tree with that fold's own moments. Conditional on the teacher and
+proposal, compare the resulting functions on an independent input
+from the product law. No evaluation examples are needed. For folds
+$a,b$, write $K_v^{ab}=\mathbb E_X[z_v^a z_v^b]$. At a scalar leaf,
+$K_i^{ab}=m_i^a m_i^b$. At an internal node,
+
+$$
+J_v^{ab}=r_v^a r_v^b K_L^{ab}K_R^{ab},\qquad
+K_v^{ab}=K_L^{ab}+K_R^{ab}+J_v^{ab}.
+$$
+
+This is the variance recursion with two possibly different fits.
+Centering and independence kill mixed terms. The matrix $J_v$ is the
+Gram of the four interaction increments $r_v z_Lz_R$. Replace each
+child $K$ in $J$ by the sum of its leaf Grams for the **quadratic**
+comparison; otherwise the **full** comparison includes the inherited
+higher orders. An increment at one node is orthogonal to an increment
+at any other node on the same tree: their monomials span different
+lowest common ancestors.
+
+For measurement only, cap each increment's norm at its own fold's
+label RMS. Scale both corresponding Gram row and column; do not feed
+this cap back into the recursion. This keeps the measured replicate
+second moment finite under finite label energy even with unstable
+ratios. Let $W_a$ denote a capped increment, $D$ the mean diagonal of
+its Gram and $S$ the mean over ordered off-diagonal entries. Then
+
+$$
+\mathbb E[S]=\|\mathbb E W_a\|^2,\qquad
+N=(D-S)/4,\qquad \|\bar W\|^2=S+N.
+$$
+
+Here $N$ estimates the integrated variance of the **four-fit mean**.
+For estimating $\mathbb E W_a$ with a scalar multiple of that mean,
+the optimal constant under squared loss is signal power divided by
+signal plus noise power. Try the plug-in weight
+$\rho=S_+/(S_++N)$, zero when the denominator vanishes. It is not a
+probability. Even for scalar Gaussian noise with zero mean, $\rho>0$
+when the absolute one-sample $t$ statistic exceeds one, about 39% of
+the time with three degrees of freedom, regardless of noise scale.
+
+**Transfer is the experiment, not an identity.** Apply each weight
+once to the corresponding ratio fitted on **all** examples on the
+proposed tree. Compare with no weighting, the hard cut, and the two
+together, always with the same final budget. Keep the original pooled
+discovery baseline to measure the cost of splitting. Reproducible bias
+can look reliable, the pooled fit is not the mean of the four fits,
+and weighting both ancestor and descendant can charge for descendant
+noise twice. The weights are independent of proposal data *given the
+tree* under i.i.d. sampling, not independent of the final coefficients.
+
 **Research backlog (hypotheses, not results).** Keep these alternatives
 distinct so that a failure of one mechanism does not dispose of the
 others. Unless identified above as an existing control, these are
