@@ -568,6 +568,91 @@ and prediction separately. The pilot still fixes eight blocks and a
 binary model family; it does not infer block boundaries or arbitrary
 graphs. The number of stored moments is still cubic in block count.
 
+**One rule including the root.** What if the regression function
+is $\gamma h_{\rm root}$ and **every** internal state satisfies
+$h_v=a_v h_L+b_v h_R+c_v h_L h_R$, with no special product node?
+Assume centered unit states, nonzero linear paths, independent centered
+isotropic blocks and unit linear leaf projections as above. Coefficients
+and scale may have either sign. No leaf or node target is supplied.
+Write $k_v$ for $\gamma$ times the product of linear coefficients
+on the path down to $v$, with $k_{\rm root}=\gamma$. Independence
+and centering give
+
+$$
+z_v=\mathbb E[y\mid X_v]=k_v h_v.
+$$
+
+In this case marginal answers themselves compose. Store the count
+and sums for just two averages, for $i\ne j$:
+
+$$
+m_i=\mathbb E[yX_i],\qquad M_{ij}=\mathbb E[yX_i X_j^\top].
+$$
+
+These are the target cross-moment and off-block entries of the
+label-weighted Gram. No centering of the label or diagonal blocks is
+needed here. Set $s_i=\|m_i\|^2$ and
+
+$$
+r_{ij}=\frac{m_i^\top M_{ij}m_j}{s_i s_j}.
+$$
+
+If $v$ is the lowest common ancestor of $i,j$, then
+$r_{ij}=c_v/(k_v a_v b_v)$. Indeed, $m_i=k_i e_i$ for true unit
+leaf axis $e_i$. In the cross-moment only the interaction at $v$
+survives, with the two linear paths below $v$; dividing by the
+leaf factors cancels those paths. Use the same external-profile
+merge criterion over **all leaves together**, including the final
+merge. No spectral root split. With adjacent ratios distinct, the
+preceding population proof applies to the entire tree.
+
+The normalization constants also cancel. Decode $z_i=m_i^\top X_i$
+at leaves. At **every** merge, including the last, use
+
+$$
+\boxed{z_v=z_L+z_R+r_{LR}z_Lz_R},\qquad
+r_{LR}=\frac{\sum_{i\in L,j\in R}s_i s_j r_{ij}}
+{\left(\sum_{i\in L}s_i\right)\left(\sum_{j\in R}s_j\right)}.
+$$
+
+For the correct grouping in population, substitute
+$z_L=k_v a_v h_L$ and $z_R=k_v b_v h_R$. This recovers $k_v h_v$,
+so the last output is the regression function in its original units.
+No final gain, inverse, eigendecomposition or second pass is needed.
+The interaction is again implementable by polarized squares. For
+$B$ blocks of width $d$ the stored scalar count is
+$1+Bd+\binom{B}{2}d^2$ (741 for eight width-five blocks). This
+counts additive statistics, not the peak memory of the merge search.
+
+Two different failures matter:
+
+- If adjacent ratios equal $r$, the operation is associative:
+  $1+r z_v=(1+r z_L)(1+r z_R)$. Rebracketing can leave the function
+  unchanged. This is ambiguity about **structure**.
+- If a linear path vanishes, its leaf moments vanish and the ratio
+  is undefined. In particular with a pure product root, flipping
+  the sign of a descendant interaction can change the function
+  without changing **either** moment: within-side pair blocks vanish
+  and cross-side blocks see only linear paths. This is ambiguity
+  about the **function**, even with the tree supplied. Finite samples
+  generally hide the zero behind noise. The previous third-order
+  construction addresses a different regime, not a redundant cost.
+
+**Pilot contrasts.** Score raw predictions first. Treat RMS matching
+as an additional-statistic control, not part of the estimator. Compare
+with direct linear-plus-pair readout, rank-one pair projections without
+pooling, and the inferred tree's exact degree-two truncation
+$\sum_i z_i+\sum_{i<j}r_{\mathrm{LCA}(i,j)}z_i z_j$. Only the last
+contrast keeps the fitted low-degree terms identical. For population
+linear and quadratic variance fractions $(p_v,f_v)$, start at $(1,0)$
+and propagate
+$p_v=a_v^2p_L+b_v^2p_R$ and
+$f_v=a_v^2f_L+b_v^2f_R+c_v^2p_Lp_R$.
+Their sum at the root is the population projection ceiling through
+degree two. A finite test score is not itself a population bound.
+Expect weak linear paths to impair both ratio estimation and wiring;
+retain negative scores, including when the true tree is supplied.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
