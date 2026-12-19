@@ -97,6 +97,13 @@ accuracy / `R^2`, 5 seeds.
 | Evidence and variance, replay 790–849 and fresh 850–869 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/variance.json` | Fixed wiring, 822 scalars. Combining a weak-product cut and common contraction improved exact population R² in 239/240 fresh observable cells. Above the degree-two ceiling in 180/180 at N ≥ 16000 but only 24/60 at 4000. One negative replay result; all 80 pure-product controls negative. Shared seeds and nested sizes, not independent replicates |
 | Replicate agreement, fresh 870–889 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/confidence.json` | Five banks (4110 scalars). On observable nonlinear tasks, weighting by quadratic rather than recursive agreement won 229/240 population comparisons, but only 85/240 against pooled discovery and the earlier hard cut. Linear controls retain spurious weights; suppressing pure-product predictions is not recovery |
 
+**Theory, not a panel:** [Rotated axes](multilayer_rotated_axes.md)
+gives a population reconstruction argument and a dense example. Three
+axes generically admit two or four functions separated by clean label
+energy, with exact exceptional ties. For cyclic Gaussian trees
+a fixed random sinusoidal probe separates the finite list of distinct
+functions almost surely. No finite-sample, runtime or novelty claim.
+
 ### 2.5 Cross-links to the neuron-selection and compression work
 
 Branches `research/neuron-selection` and `research/compression`

@@ -32,6 +32,13 @@ Independent replicates made agreement on whole subtrees measurable
 without replay. For weighting the merge coefficients, agreement on
 just the quadratic increment worked better in 229/240 observable
 cells, but beat the earlier one-bank predictor in only 85/240.
+Keep both for real-data comparisons, with recursive weighting revised
+to avoid repeatedly discounting the same uncertainty.
+[Unknown orthogonal axes](multilayer_rotated_axes.md): in the cyclic
+Gaussian model the moments reduce the problem to a finite list, not
+necessarily a unique function. A single mixed-parity Fourier feature
+separates a fixed finite list almost surely in population. Stability
+and enumeration cost are open.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -844,6 +851,7 @@ others. These are proposals for discussion, not additional results.
 
 | Question | Candidate mechanism | Discriminating check |
 |---|---|---|
+| How does agreement transfer to real data? | Retain the pooled hard cut and local quadratic weighting. Revisit recursive weighting with a correction for repeated shrinkage. | Compare on the same train/test splits, accounting for the cost of splitting and storing replicate banks. Check input dependence before interpreting model-based Grams as actual agreement. |
 | Can the constraint be local? | Penalize changes in well-supported quadratic strengths more than changes in uncertain ones, charging each merge its propagated cost $q^2G_LG_R$. Account for ancestors before allocating a budget; do not give every branch the entire label energy. | With a weak and a strong branch in one teacher, measure lost signal on the strong branch versus common contraction at matched total variance. |
 | Can we preserve the measured orders? | Separate the fitted degree-two truncation $D$ from the inferred continuation $f-D$. Under the product law these are orthogonal. Spend at most $B-\mathrm{Var}(D)$ on the continuation when positive, and handle an over-budget $D$ explicitly. | Compare $D+\lambda(f-D)$ with common contraction, including cases where the continuation should be turned off, not just capped. This does not by itself detect invisibility. |
 | Does agreement transfer across sample sizes? | Recombine the four evidence banks into two halves in all three pairings, keeping the proposal fixed. Compare cross-products for the larger and smaller fits. | A systematic change in estimated mean increments signals fold-size bias. Pairings reuse data; they are not independent replicates. |
@@ -852,7 +860,7 @@ others. These are proposals for discussion, not additional results.
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
 | Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
 | What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
-| Can the input basis itself be inferred? | For rotated standard Gaussian inputs retain the entire centered label-weighted second moment $H=\mathbb E[y(XX^\top-I)]$. If the latent root split is orthogonal, $H-r_{\rm root}mm^\top$ has no cross terms between the two child subspaces. | Before fitting, check whether recursive splitting plus the zero-trace constraints on the original child blocks identify the function, or whether different rotated trees share $(m,H)$. Rotation preserves this input law; the challenge is hidden axes, not statistical dependence yet. |
+| Is rotated-axis recovery stable? | Use the [finite-list construction](multilayer_rotated_axes.md) and fixed probes to distinguish candidates. Rotation preserves the Gaussian law; this first isolates the hidden basis. | Start with three active axes. Separate candidate generation, oracle selection and empirical selection; measure spectral gaps, probe gaps, miss rates and candidate counts. Treat nearly symmetric teachers separately. |
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write

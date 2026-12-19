@@ -927,3 +927,24 @@ Pooled, −.5366 for Q, −.0001 for Full and .2660 for direct quadratic
 decoding. Full's worst pure-product score was −.992. Suppressing an
 unreliable prediction toward zero is neither a reliable abstention
 rule nor evidence of recovering a hidden product.
+
+## Idea F: rotated-axis algebra (2026-12-19, no sweep)
+
+See [the population derivation and exact examples](multilayer_rotated_axes.md).
+For the dense three-axis example, start only with the displayed rational
+$m,H$. Form the adjugate polynomial, isolate its real roots, normalize
+each candidate axis and diagonalize the complementary compression.
+The two reconstructed second moments differed from the input by less
+than $8\times10^{-15}$ in Frobenius norm. Using exact clean label
+energy 219 selected the generating axes up to sign and permutation.
+Maximum absolute prediction discrepancy on $\{-1,0,1,2\}^3$ was
+below $5\times10^{-14}$. These are deterministic algebra checks,
+not sampled training or test results.
+
+For the reflection pair, direct Gaussian integration of the expanded
+polynomials gives squared distance $1093680/1331$ (odd moments zero,
+even moment of order $2j$ equal to $(2j-1)!!$). The rotated-axis note
+also records polynomial certificates for generic three-axis energy
+separation and a cyclic three-axis exception. The six-dimensional
+example checks cyclicity by the displayed resultant. No selection
+experiment with noisy moments or sinusoidal probes has been run.
