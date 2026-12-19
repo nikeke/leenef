@@ -23,6 +23,11 @@ for disjoint full-support projections, but extracting the partition
 was harder. Small samples can give explosive predictions even without
 null coordinates. Independent inputs, axis-aligned groups and binary
 nonlinear links remain assumptions of this last construction.
+Suppressing weak products and bounding propagated variance improved
+population R² in 239/240 fresh observable cells without changing any
+wiring. The combination still failed on every pure-product control.
+See the [variance panel](multilayer_sweeps.md#idea-f-evidence-and-variance-in-scalar-trees-2026-12-19-off-protocol)
+and the research backlog below.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -783,6 +788,7 @@ proposals for discussion, not additional arms in the variance panel.
 | Question | Candidate mechanism | Discriminating check |
 |---|---|---|
 | Can the constraint be local? | Penalize changes in well-supported quadratic strengths more than changes in uncertain ones, charging each merge its propagated cost $q^2G_LG_R$. Account for ancestors before allocating a budget; do not give every branch the entire label energy. | With a weak and a strong branch in one teacher, measure lost signal on the strong branch versus common contraction at matched total variance. |
+| Can we preserve the measured orders? | Separate the fitted degree-two truncation $D$ from the inferred continuation $f-D$. Under the product law these are orthogonal. Spend at most $B-\mathrm{Var}(D)$ on the continuation when positive, and handle an over-budget $D$ explicitly. | Compare $D+\lambda(f-D)$ with common contraction, including cases where the continuation should be turned off, not just capped. This does not by itself detect invisibility. |
 | Is a product supported by independent evidence? | Use stable example-to-shard assignments and independent moment banks for proposing and checking a merge. Cross-products of independent estimates remove the positive noise bias of squared moments for fixed directions. Selection on both halves would invalidate that argument. | Compare false products on linear teachers and missed true products at weak paths, charging the extra bank and smaller effective sample. |
 | Can uncertainty be propagated analytically? | Shrink a noisy interaction toward zero using an uncertainty estimate rather than a hard cutoff. Distinguish uncertainty in the numerator from that in the child linear masses. | Compare soft and hard rules under changing dimension, noise and path strength. Extra variance sums count toward storage; the existing cutoff is not a significance test. |
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |

@@ -744,3 +744,101 @@ using a true linear group more than once. At 4000, null-containing
 terms accounted for a median 89% of chain population squared error;
 on full support, repeated-group terms accounted for a median 59%.
 These diagnostics use teacher information, not available to the fit.
+
+## Idea F: evidence and variance in scalar trees (2026-12-19, off protocol)
+
+At `a77eea6`, run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/variance.py --out /tmp/variance-new.json`
+with an unused path. `--check` covers sign cubature for all arms,
+binding, slack and infeasible budgets, signed rescaling, the archived
+seed-832 failure and smoke cells. Adjacent `variance.json` and
+`variance.log` retain 560 cells (gate identity `722816f2…`, seven
+source hashes). [Derivation and alternatives](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+
+**Protocol.** Fix the 40-coordinate tree, linear terms and original
+merge estimates from the previous pilot. There is no new search for
+wiring. Raw uses all 39 interactions. Cut independently zeros products
+below or at the previous group diagnostic threshold; it does not
+require the subtree to be linear. These fits use 821 additive scalars.
+With one more sum, set $B=\sum y^2/n$. Output only scales down the
+final output when its predicted variance exceeds $B$. Budget instead
+multiplies every interaction ratio by the largest common $t\le1$ for
+which the root variance is at most $B$ (60 bisections if binding).
+Combined applies Cut then Budget. The linear-only fallback was never
+needed. Given supplies only the true blocks, as before.
+
+Replay covers the 240 cells motivating the change. The raw, two
+degree-two and supplied-block test scores matched the archive exactly.
+Fresh seeds 850–869 share inputs, permutation and noise across the
+three preceding families and a fourth control replacing only the signed
+teacher's root by a pure product. Each seed uses nested training sizes,
+noise SD .1 and 32000 clean test examples. These are paired comparisons,
+not independent replications across tasks or sizes. No validation
+selection. Report **population R²** by integrating each saved fit over
+the known independent input law (preceding section), with teacher
+information only for scoring. This avoids making a rare test draw the
+arbiter of the high-degree tails. Test is the finite-test R² of Combined.
+
+**Fresh observable tasks.** Medians over 20 seeds. The final column is
+the median combined contraction factor *after* the cut. A rounded 1.000
+does not imply that no individual fit was contracted.
+
+| Task | N | Raw | Output | Budget | Cut | Combined | Given | Test | t |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Chain | 4000 | −21.795 | −.647 | .462 | .544 | .658 | .792 | .659 | .908 |
+| Chain | 16000 | .516 | .607 | .743 | .825 | .838 | .911 | .832 | .994 |
+| Chain | 64000 | .829 | .838 | .869 | .928 | .929 | .973 | .924 | 1.000 |
+| Chain | 256000 | .967 | .967 | .969 | .982 | .982 | .992 | .979 | 1.000 |
+| Signed | 4000 | −.660 | .126 | .510 | .595 | .679 | .847 | .675 | .953 |
+| Signed | 16000 | .779 | .793 | .833 | .865 | .886 | .960 | .889 | .997 |
+| Signed | 64000 | .955 | .956 | .957 | .974 | .974 | .990 | .973 | 1.000 |
+| Signed | 256000 | .990 | .990 | .990 | .995 | .995 | .997 | .995 | 1.000 |
+| Full support | 4000 | .420 | .445 | .560 | .597 | .633 | .853 | .639 | 1.000 |
+| Full support | 16000 | .873 | .873 | .874 | .905 | .905 | .961 | .906 | 1.000 |
+| Full support | 64000 | .974 | .975 | .975 | .985 | .986 | .989 | .987 | 1.000 |
+| Full support | 256000 | .995 | .995 | .995 | .997 | .997 | .997 | .997 | 1.000 |
+
+**Attribution.** Of 240 fresh observable cells, raw had 39 negative
+population scores, Output 29, Cut seven, Budget and Combined none.
+When the raw budget bound was active, Budget beat Output in 187/188
+cells at equal variance: preserving low orders improved target
+covariance. Combined beat Budget in 238/240. Adding the bound to Cut
+helped in 114 of the 115 cases where it changed the fit. Combined
+beat raw on 239/240 population scores and 237/240 test scores. The
+population exception (full support 862, 16000) went from .86346 to
+.85920 with $t=1$: the cut can discard useful information.
+
+**Did useful higher orders survive?** Compare Combined to the
+teacher's population projection ceiling through degree two, not just
+to an estimated quadratic. The ceiling is the stored
+`population_degree2_projection_fraction` for each teacher. Combined
+exceeded it in only 24/60 fresh observable cells at 4000 (2 chain,
+11 signed, 11 full support), but all 180/180 at 16000 and above.
+The smallest margin in those 180 was .0397. As a post hoc matched
+check, expand the combined prediction through degree two: keep each
+$\hat m_i$ and give pair $i,j$ coefficient
+$t\,\hat m_i\hat m_j\hat r_{\mathrm{LCA}(i,j)}$ for retained merges,
+zero otherwise. The population score is twice the coefficient dot
+product with the teacher minus the fitted squared norm, divided by
+teacher variance. Combined beat its own truncation on 37/60 at
+4000; the chain median paired difference was **−.023**. At 16000
+the median differences were +.105, +.258 and +.266 respectively.
+These contrasts address polynomial degree, not advantage over
+arbitrary shallow nonlinear learners.
+
+**Failures and limits.** On replay, negative population scores fell
+from 49/240 to 1/240. Full-support seed 832 at 4000 improved from
+−6131.05 to −.086, still below zero. Two replay test scores remained
+negative. For fresh pure products, Combined was negative on **80/80**
+population scores, with medians −.792, −.920, −.961 and −.974 as
+size increased. At 256000, direct degree-two decoding scored .247.
+The guard can give an uninformative prediction nearly the entire label
+energy. It cannot manufacture observability. The bound depends on the
+input law and does not control individual predictions.
+
+**Additivity.** Three uneven shards reproduced every tree and evidence
+mask. Maximum Combined prediction difference was below
+$6.54\times10^{-13}$. One joint-versus-sharded comparison failed the
+recorded tolerance: **raw** pure product 851 at 256000, maximum absolute
+difference .00616. The combined prediction there agreed within
+$1.55\times10^{-13}$. No cells were excluded.
