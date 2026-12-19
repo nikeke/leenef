@@ -281,3 +281,68 @@ input laws. The mixture cancels the anisotropic part of the population
 weighted Gram; a finite sample gap alone is not evidence of recovery.
 The index statistics are additive; fitting a reader on **its own**
 examples is not an all-layer joint-versus-incremental identity.
+
+## Idea F: additive tree reconstruction (2026-12-19, off protocol)
+
+Design and assumptions: [Idea F](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+From a clean checkout at `4db5dfe` (the tree rows use the full commit
+SHA, not the gate fingerprint), run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/pilot.py`
+with stdout outside the checkout. `--check` instead runs an in-memory
+population and smoke check. Adjacent `results.json` and `pilot.log`
+retain 24 cells. CPU float64, seeds 777–779, nested training sizes,
+4000 noisy validation and 32000 clean test examples. The topology and
+informative probe coordinate are supplied, but no hidden labels or
+transition coefficients enter the fits. Bilinear terms are evaluated
+as products, algebraically equivalent to polarized squares.
+
+**Median test $R^2$**. Tree: fixed trace ridge $10^{-5}$ on averaged
+leaf systems and on each side of the transition systems. Crossed:
+same fitted leaves, interleaved grouping and corresponding internal
+contexts. Replay: standardize those same learned leaves and fit all
+multi-affine products, including the constant, on the training data
+again. Raw: all cross-root coordinate products or an equally wide
+`abs` layer. Flat controls select ridge on validation.
+
+| Leaves | N | Tree | Crossed | Replay | Raw products | Raw abs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 1000 | .6347 | −.3728 | .7005 | .3612 | .0337 |
+| 4 | 4000 | .9100 | .3748 | .9637 | .4267 | .0865 |
+| 4 | 16000 | .9840 | .4882 | .9877 | .4375 | .1025 |
+| 4 | 64000 | .9971 | .5384 | .9981 | .4437 | .1171 |
+| 8 | 1000 | .1981 | −6.6097 | .2171 | .0617 | −.0080 |
+| 8 | 4000 | .5917 | −.1470 | .6383 | .1284 | .0117 |
+| 8 | 16000 | .8474 | .3553 | .9128 | .1746 | .0351 |
+| 8 | 64000 | .9553 | .4004 | .9726 | .1964 | .0448 |
+
+- **Additivity through depth.** Summing three uneven shards and
+  reconstructing from their moments, with no examples retained by
+  the estimator, changed fitted parameters by at most $1.13\times10^{-13}$
+  and predictions at any level by at most $2.19\times10^{-12}$ versus a
+  joint reconstruction. This is the same estimator on the union, not
+  equivalence to a joint nonlinear least-squares optimum.
+- **Identification.** At eight leaves and 64000 examples, median
+  within-level mean absolute correlations with true hidden states were
+  .9965, .9948 and .9927. Correct grouping beat crossed in all 24
+  cells. Replacing the context with independent noise gave negative
+  $R^2$ throughout, as low as −2.19 million: near-singular moment
+  inversions can be catastrophic. A useful probe is a substantial prior.
+- **Storage, not a sample-efficiency win.** The tree stores 277 / 565
+  dense scalars including the count. Matched raw controls (width 16 /
+  23, 273 / 553 scalars) each lost in 23 of 24 cells. The larger raw
+  controls in the table have widths 100 / 400; pairwise products omit
+  the higher degrees. Replay beat the tree in 21 of 24 cells and on
+  every median. Its dense readout alone uses 273 / 65793 scalars,
+  excluding leaf learning, standardization and replay. These are
+  moment counts, not peak memory or a lower bound on flat methods.
+- **Post hoc failure diagnosis.** At eight leaves, seed 779 fell
+  from .209 at 4000 to .099 at 16000 before reaching .955 at 64000.
+  Reconstructing the unchanged fit at 16000, one training label
+  contributed 39.4% of $\sum y^2$. Test correlation was still .898,
+  but the prediction/target standard deviation ratio was 1.740.
+  With correlation $r$ and ratio $s$, the loss $1-R^2$ splits into
+  $1-r^2$, $(s-r)^2$ and squared mean error divided by target variance.
+  The three contributions
+  were .193, .708 and .0004. This locates the error mostly in scale;
+  it does not establish which sample caused it. No recalibration was
+  fitted. Seed 777 also gave −2.693 at 1000; medians hide instability.

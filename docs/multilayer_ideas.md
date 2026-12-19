@@ -8,9 +8,11 @@ experiments exist.
 **Status (2026-12-19):** G1 supported A on multi-index tasks but not
 both claims for B or the unified rule. G2 found matched-width gains
 on images but no passes against double width. Neither gate establishes
-a width-equivalence bound. E has exploratory evidence only. The next
-question is whether additive moments can identify the hidden variable
-directly (Idea F below). See the [sweep log](multilayer_sweeps.md).
+a width-equivalence bound. E and F have exploratory evidence only.
+F recovered a quadratic index invisible to ordinary decoding and
+reconstructed a known tree from additive moments, but did not establish
+a sample-efficiency advantage over flat replay on the learned leaves.
+See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
 [`multilayer_paper_notes.md`](multilayer_paper_notes.md).
 The literature novelty check is recorded in §6; citations in the text
