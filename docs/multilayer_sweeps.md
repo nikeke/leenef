@@ -642,3 +642,105 @@ the worst −8316.9 (seed 821, 256000). Rescaling that model gave −1.113,
 not recovery. A direct quadratic predictor retains some information
 there. This failure rules out treating the two-moment rule as a safe
 replacement for context probes when marginal signals vanish.
+
+## Idea F: from individual coordinates (2026-12-19, off protocol)
+
+At `3ac9728`, run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/coordinates.py --out /tmp/coordinates-new.json`
+with an unused path. `--check` runs exact sign cubature on interleaved
+groups with a null and a singleton, zero-moment rejections and three
+smoke cells. Adjacent `coordinates.json` and `coordinates.log` retain
+240 cells (gate identity `722816f2…` and six script hashes).
+[Population argument and variance recursion](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+
+**Protocol.** Shuffle all 40 independent standard normal coordinates.
+The learner gets no grouping, support, number of groups, widths, wiring
+or depth. It uses count, 40 first and 780 distinct-coordinate pair
+sums weighted by the label. The raw predictor uses every fitted merge,
+including those inside linear groups. No empirical first moment was
+exactly zero, so all 40 coordinates participated throughout. Three
+uneven shards reproduced every tree and diagnostic partition; maximum
+absolute raw prediction discrepancy $7.28\times10^{-11}$.
+
+- Chain 790–809 and signed 810–829 have the preceding uniform panel's
+  inputs in a different order and identical labels. Each of eight
+  groups has one null coordinate, a loading .8 and three potentially
+  weak loadings. All 160 supplied-block control scores agreed with the
+  preceding inferred scores within $2.3\times10^{-16}$.
+- Fresh signed 830–849 use widths 2, 3, 4, 5, 5, 6, 7, 8 and independent
+  fair signs divided by the square root of group width. All coordinates
+  matter. These are different teachers, not a paired ablation of nulls.
+  Training noise SD .1, nested prefixes, 32000 clean test examples, no
+  validation selection throughout.
+
+**Prediction.** Median test R² over 20 seeds. Negative counts are for
+the raw model. Truncated keeps that model's polynomial through degree
+two. Direct reads off first and pair coefficients. Supplied fits wiring
+from the same bank with the correct blocks; it also imposes zero
+within-block interactions, so the gap is not purely a wiring effect.
+
+| Task | N | Raw | Negative | Truncated | Direct | Supplied |
+|---|---:|---:|---:|---:|---:|---:|
+| Chain | 4000 | −22.093 | 18 | .673 | .535 | .819 |
+| Chain | 16000 | .124 | 10 | .729 | .687 | .913 |
+| Chain | 64000 | .865 | 2 | .746 | .735 | .965 |
+| Chain | 256000 | .970 | 0 | .750 | .747 | .993 |
+| Signed | 4000 | .107 | 9 | .572 | .391 | .866 |
+| Signed | 16000 | .801 | 1 | .627 | .588 | .962 |
+| Signed | 64000 | .955 | 0 | .645 | .633 | .992 |
+| Signed | 256000 | .990 | 0 | .649 | .646 | .998 |
+| Full support | 4000 | .466 | 7 | .584 | .390 | .872 |
+| Full support | 16000 | .905 | 0 | .658 | .611 | .968 |
+| Full support | 64000 | .974 | 0 | .668 | .655 | .992 |
+| Full support | 256000 | .995 | 0 | .669 | .666 | .998 |
+
+**Structure.** Restrict to the true nonzero support for scoring only.
+Group and internal columns count recovered subtrees out of 160 linear
+groups and 120 proper nonlinear subtrees. All counts seeds containing
+all 14 required subtrees, ignoring order inside sums. This is not the
+same as *identifying which* subtrees are linear. Cut counts exact
+partitions from the maximal-weak-subtree heuristic; F1 is median
+pairwise co-membership F1. Neither the cut nor F1 enters prediction.
+
+| Task | N | Group | Internal | All /20 | Cut /20 | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Chain | 64000 | 29 | 11 | 0 | 0 | .460 |
+| Chain | 256000 | 63 | 41 | 0 | 0 | .701 |
+| Signed | 64000 | 60 | 19 | 1 | 0 | .675 |
+| Signed | 256000 | 98 | 48 | 3 | 0 | .759 |
+| Full support | 64000 | 146 | 110 | 11 | 4 | .901 |
+| Full support | 256000 | 157 | 118 | 18 | 10 | .978 |
+
+At 256000 the ten incorrect full-support cuts all split groups; none
+mixed different groups. All 60 raw models beat their own truncations.
+The chain shows why accuracy alone cannot establish architecture
+recovery. The population result concerns disjoint supports in the
+observed basis, not rotated subspaces or dependent neural activities.
+
+**Post hoc failure analysis.** The worst test R² was −81219.5 (chain
+807, 4000). Even with no null coordinates, seed 832 at 4000 scored
+−4357.1. On that fit, one merge's squared quadratic strength .0164
+was multiplied by child variance-to-linear-variance ratios of about
+216235 and 2.01, adding 7122 units of variance. Relative to teacher
+variance, the degree-two prediction variance was .526 and the full
+variance 6132. This failure is not just a rare test draw.
+
+To integrate the saved fits under the input law, propagate variance
+as in the memo. For the cross-moment with the teacher, keep one
+coefficient per subset of the eight unit teacher projections. Initialize
+coordinate $i$ with $\hat m_i e_{gi}$ on singleton $g$. Add child
+coefficients and, for the interaction, convolve over disjoint subsets
+with multiplier $\hat r$. Disjointness follows by expanding each
+linear projection over its coordinates; the two fitted branches use
+disjoint variables. Dot the result with the teacher's multilinear
+coefficients to get $\mathbb E[\hat y y]$. Median population R² at
+256000 was .965, .990 and .995 for chain, signed and full support.
+For a separate error decomposition, set null inputs to zero and
+repeat the variance recursion. The variance difference is entirely
+error, by orthogonality. On the remaining coordinates, propagate
+squared coefficients by subset with multiplier $\hat r^2$ and discard
+overlapping group subsets. The lost variance is error from products
+using a true linear group more than once. At 4000, null-containing
+terms accounted for a median 89% of chain population squared error;
+on full support, repeated-group terms accounted for a median 59%.
+These diagnostics use teacher information, not available to the fit.

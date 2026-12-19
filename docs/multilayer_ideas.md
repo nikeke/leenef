@@ -14,11 +14,15 @@ and reconstructed a known tree from additive moments. A linear probe
 bank removed the handpicked direction at increased storage cost.
 With eight shuffled blocks, spectral root splitting and bottom-up
 merging recovered wiring without supplied depth or balance. Deep
-groups required more data than accurate prediction. Block boundaries,
-independent isotropic inputs and binary links remain assumptions.
+groups required more data than accurate prediction.
 With nonzero linear paths, the uniform pilot used just two label
 moments and the same merge at every node. The pure-product root
 violates that visibility condition and needs additional information.
+Starting from shuffled coordinates recovered most of the hierarchy
+for disjoint full-support projections, but extracting the partition
+was harder. Small samples can give explosive predictions even without
+null coordinates. Independent inputs, axis-aligned groups and binary
+nonlinear links remain assumptions of this last construction.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -710,6 +714,26 @@ subtrees and the partition actually extracted, ignoring nulls only for
 structural scoring. Neither criterion substitutes for prediction. In
 particular, a near-zero empirical $m_i$ can give a huge ratio even
 when the population coordinate is irrelevant.
+
+**Why bounded pair strengths do not bound predictions.** Conditional
+on a fitted tree, let $V_U$ be the variance of its state on independent
+fresh coordinates, $s_U=\|\hat m_U\|^2$ its linear variance and
+$G_U=V_U/s_U$. Leaves have $G_i=1$. The two children are independent
+and centered. With $q=\hat r_{LR}\sqrt{s_Ls_R}$,
+
+$$
+V_P=V_L+V_R+\hat r_{LR}^2 V_LV_R
+   =V_L+V_R+q^2G_LG_R.
+$$
+
+The same merge adds just $q^2$ to variance through degree two.
+Although $q$ is a projection of the empirical pair matrix onto unit
+directions, neither child gain is bounded by that projection. A weak
+linear component under a noisy nonlinear subtree can amplify even a
+modest interaction. These variances are computable from the fitted
+tree, without inputs or labels. For the *true* conditional-mean
+hierarchy, $V_U\le\mathrm{Var}(y)$ by total variance. That is a
+necessary condition, not a certificate of a correct fit.
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
