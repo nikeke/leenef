@@ -12,9 +12,11 @@ a width-equivalence bound. E and F have exploratory evidence only.
 F recovered a quadratic index invisible to ordinary quadratic decoding
 and reconstructed a known tree from additive moments. A linear probe
 bank removed the handpicked direction at increased storage cost.
-With eight shuffled blocks, the wiring pilot also recovered the
-root split and sibling groups when the interactions distinguished
-them. The block boundaries and balanced shape were still supplied.
+With eight shuffled blocks, spectral root splitting and bottom-up
+merging recovered wiring without supplied depth or balance. Deep
+groups required more data than accurate prediction. Block boundaries,
+independent isotropic inputs, binary links and a product root remain
+assumptions of the shape pilot.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in

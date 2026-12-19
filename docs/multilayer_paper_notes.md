@@ -91,6 +91,7 @@ accuracy / `R^2`, 5 seeds.
 | Additive tree, seeds 777–779 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/` | known eight-leaf tree, 64000 examples: median test R² .955 from 565 scalars, .400 crossed, .973 flat replay on the same leaves; merged fits agree to roundoff, small-sample scale instability and probe dependence remain |
 | Scale and learned context directions, same examples | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/bank.json` | root RMS matching improved the original fit in 23/24 cells; eight leaves at 64000: learned probe + RMS .970 vs .375 flat from identical moments, .973 replay; invariant to leaf rotations but costs 6402 scalars and still assumes the topology |
 | Blind wiring on shuffled blocks, seeds 780–789 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/wiring.json` | exact balanced tree in 10/10 seeds per identifiable task at 16000 and 64000; median blind R² .971 / .983 at 64000. The exchangeable control has no identifiable pairing. Assumes known blocks, shape, product root and independent inputs; 7702 scalars |
+| Shape discovery, fresh seeds 790–809 | `multilayer_sweeps.md`, Idea F; `results/ml_gate/pilots/2026-12-19_tree/shape.json` | no prescribed depth or balance: at 256000, exact labeled trees on 20/20 irregular and 19/20 chain draws; at 64000 chain R² .963 but only 8/20 exact. Known blocks, input law, binary family and product root remain; not recurrence |
 
 ### 2.5 Cross-links to the neuron-selection and compression work
 

@@ -481,3 +481,78 @@ deliberately different pairings in both true halves.
   fitting by at most $6.22\times10^{-13}$ across all arms. Near ties,
   floating-point perturbations could still change a discrete choice.
   Searching 35 root cuts here is not a scalable general tree learner.
+
+## Idea F: discovering shape and depth (2026-12-19, off protocol)
+
+At `64b090b` run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/shape.py --out /tmp/shape-new.json`
+with a new output path, or use `--check` instead of `--out` for
+population fixtures and a seed-999 smoke run. Adjacent `shape.json`
+and `shape.log` contain 280 cells (gate identity `722816f2…`, four
+script hashes). [Population argument](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+
+**No supplied depth, balance or root partition.** The two extreme
+eigenvectors of the pair matrix identify the sides of the product
+root. Within each side, merge clusters with the closest external
+interaction profiles. The learner does not enumerate cuts or trees.
+It still knows the eight leaf blocks, independent isotropic input law,
+binary model family and product root. Same 7702 accumulated scalars as
+the balanced wiring pilot. A chain here is a nested feedforward tree,
+not a fitted recurrent network with shared transitions.
+
+**Fresh panel.** Seeds 790–809. For each seed, randomly prioritize
+the seven gaps between leaves, recursively splitting at the highest
+priority gap (*irregular*), or append one leaf at a time (*chain*,
+`comb` in the data). Shuffle blocks after generating the target.
+Irregular draws gave 13 distinct unlabeled shapes: 12 trees of height
+4, five of height 5 and three of height 6. The chain has height 7
+and a 7:1 root split. Height counts edges. Both tasks use equal-weight
+non-root links and share inputs, noise and shuffle within seed. Sizes
+are nested prefixes, not independent trials. Training noise SD .1;
+no validation selection; 32000 clean test examples per task and seed.
+
+Counts out of 20. Shape ignores leaf identities and left/right order;
+exact requires the correct groups of **named** leaves throughout.
+Subtrees: mean fraction of the six nontrivial non-root leaf groups
+recovered. Last three columns: median test $R^2$ with inferred tree,
+supplied true tree and a fixed balanced tree pairing adjacent shuffled
+blocks. The fixed control changes both wiring and shape.
+
+| Task | N | Root | Shape | Exact | Subtrees | Inferred | Supplied | Fixed |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Irregular | 4000 | 16 | 9 | 3 | 65.0% | .679 | .704 | −.138 |
+| Irregular | 16000 | 20 | 16 | 13 | 92.5% | .895 | .903 | .067 |
+| Irregular | 64000 | 20 | 20 | 19 | 99.2% | .974 | .975 | .145 |
+| Irregular | 256000 | 20 | 20 | 20 | 100.0% | .995 | .995 | .151 |
+| Chain | 4000 | 2 | 0 | 0 | 5.8% | .694 | .714 | .030 |
+| Chain | 16000 | 12 | 7 | 1 | 40.0% | .859 | .872 | .021 |
+| Chain | 64000 | 20 | 18 | 8 | 87.5% | .963 | .963 | .141 |
+| Chain | 256000 | 20 | 20 | 19 | 99.2% | .990 | .990 | .220 |
+
+- **Structure is harder than prediction.** At 64000 the chain fits
+  missed 15 of 120 subtrees: 11 deepest pairs and four triples, no
+  larger groups. Among the 12 incorrectly wired fits, median paired
+  loss versus supplied wiring was only .00075. At 256000 the single
+  remaining error (seed 806) joined leaves 1 and 2 instead of 0 and 1
+  in the original numbering. All larger groups were correct. The
+  deepest pair has population linear moment norm $(1/\sqrt3)^6=1/27$
+  per leaf, consistent with weak visibility; this is not a measured
+  sample-complexity law.
+- **Controls.** Supplying just the root gave exact counts 4/13/19/20
+  for irregular trees and 0/1/8/19 for chains in increasing N order.
+  Unweighted clustering with unchanged reconstruction gave 6/15/19/20
+  and 0/1/4/14. Weighting helped the deep chain at larger N but was
+  not uniformly better.
+- **Paired prior tasks.** All 120 cells on seeds 780–789 matched the
+  prior input and target hashes; supplied-tree scores agreed within
+  $1.4\times10^{-14}$. At 1000/4000/16000/64000 exact counts out of
+  ten were 0/3/9/10 symmetric and 0/7/10/10 asymmetric. The balanced
+  search had 2/5/10/10 and 4/8/10/10: removing shape information cost
+  some recoveries. Exchangeable root counts were 2/8/10/10. No
+  within-side shape credit: different shapes can represent exactly
+  the same population function.
+- **Additivity.** Three uneven shards gave the same decisions as
+  joint accumulation in all 280 cells. Maximum prediction difference
+  across arms was $6.76\times10^{-13}$. This is equivalence of this
+  moment estimator, not joint nonlinear ridge optimality. Discrete
+  decisions near ties need not be numerically stable in general.
