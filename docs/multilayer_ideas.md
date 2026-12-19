@@ -443,6 +443,54 @@ the value of nonlinear reconstruction, **not** superiority to arbitrary
 flat estimators. Also compare the same reconstruction using the original
 fixed probe instead of the singular pair, on both coordinate systems.
 
+**Learning the wiring, including the root.** Hide the order of eight
+leaf blocks. Keep the balanced binary shape, centered unit states,
+independent isotropic inputs and product root. Before choosing any
+connections, accumulate $y$ times every product of two or three
+coordinates from **distinct** leaves, plus the count and label square
+sum. At width five this is $\binom82 5^2+\binom83 5^3+2=7702$
+scalars. Any candidate tree's bank can be extracted by reindexing.
+
+1. **Root.** Score each of the 35 unordered four-against-four cuts
+   by the leading singular value of its cross matrix. In population,
+   same-half blocks vanish because the other root child is independent
+   and centered. The true cross matrix is rank one. A wrong cut breaks
+   it into two disjoint rectangles (one transposed), whose largest
+   singular value is strictly smaller if every leaf has nonzero
+   linear signal. This uses the particular root form, not just low rank.
+2. **Siblings.** Within a candidate half, let $d_i=\|m_i\|$ and let
+   $t_{ij}$ be the moment of the probed label times the two unit leaf
+   decodes. For leaves meeting at node $v$ with state
+   $h_v=a h_L+b h_R+c h_L h_R$, write the probed label's conditional
+   mean there as $k_v h_v$. Let $p_i,p_j$ be the signed linear
+   coefficients of the decoded leaves in their respective children.
+   In population $d_i=k_v a p_i$, $d_j=k_v b p_j$ and
+   $t_{ij}=k_v c p_i p_j$, so
+   $t_{ij}/(d_i d_j)=c/(k_v a b)$. The arbitrary joint SVD sign
+   changes the sign of the common ratio, not the grouping. For each
+   of the three pairings fit one scalar $\tau$ to the four edges
+   **between** pairs by minimizing $\sum(t_{ij}-\tau d_i d_j)^2$.
+   Leave the two within-pair edges unconstrained. Choose the least
+   residual. If a sibling ratio differs from the half's ratio, each
+   wrong pairing mixes unlike ratios and cannot fit exactly.
+
+There are $35\times3^2=315$ possible unordered wirings. Report exact
+recovery, both pairings given the true root, and prediction separately.
+Use the same bank fit and root RMS rule for inferred, supplied-root,
+true and deliberately mispaired trees. Compare with pairing by largest
+sum of within-pair $|t_{ij}|$. With equal-weight links the magnitude
+heuristic also works in population. Stress it with pair coefficients
+$(0.8,\sqrt{0.32},0.2)$ and half coefficients $(0.5,0.5,\sqrt{0.5})$:
+siblings now have weaker interactions than cousins.
+
+**Nonidentifiability control.** Keep equal-weight pairs but use
+$(\sqrt3,\sqrt3,3)/\sqrt{15}$ at the next level. Each half is then
+$(\prod_i(1+h_i)-1)/\sqrt{15}$ independently of its pairing. All
+three candidates tie in population. A finite-sample winner here
+is not evidence of discovered structure. More generally, the ratio
+argument does not guarantee useful separation near equal ratios or
+when a linear coefficient is small.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
