@@ -5,12 +5,12 @@ living design note for the multi-layer effort: ideas, their status, and
 the decisions taken.  Execution logs and results go elsewhere once
 experiments exist.
 
-**Status (2026-12-12): gate G1 has run (see
-[`multilayer_sweeps.md`](multilayer_sweeps.md)).  Idea A passed
-decisively; idea B and the unified rule failed their registered
-criteria; idea E is the open candidate for depth.  Gate G2 has run:
-on real data the metric of idea A helps at every width but is worth at
-most a doubling of the width (NO-GO for the registered 2x criterion).**
+**Status (2026-12-19):** G1 supported A on multi-index tasks but not
+both claims for B or the unified rule. G2 found matched-width gains
+on images but no passes against double width. Neither gate establishes
+a width-equivalence bound. E has exploratory evidence only. The next
+question is whether additive moments can identify the hidden variable
+directly (Idea F below). See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
 [`multilayer_paper_notes.md`](multilayer_paper_notes.md).
 The literature novelty check is recorded in §6; citations in the text
@@ -263,6 +263,95 @@ the hidden feature, not to the feedback rule.  Open points: why the
 first step is rejected on the heavy-tailed cubic target; honest
 cross-fitting of the corrected variable; whether widening layer 1 or a
 second hidden coordinate moves the ceiling; a `k > 1` hidden variable.
+
+### Idea F — decode a contribution, not a marginal answer
+
+For independent random signs $u,v$ and $y=uv$, predicting $y$ from
+either sign gives zero. But the target $yv$ teaches a population seeing
+only $u$ to decode $u$. The other input is a **training probe**, not
+an extra input required by that population at inference.
+
+For a block $b$, fix probes $c_b$ on its complement. A multi-output
+ridge fit to the row-wise targets $y c_b$ estimates
+$z_b(x_b)=\mathbb E[y c_b\mid x_b]$. If the blocks are independent
+and the regression function is $\sum_j p_j(x_b) q_j(x_{\bar b})$,
+this recovers the span of the $p_j$ when the matrix of overlaps
+$\mathbb E[c_b q^\top]$ has full column rank and the population can
+represent that span. A constant probe alone gives the marginal answer.
+For vector targets take all output/probe products.
+
+**A possible no-replay construction.** At a binary node with children
+$L,R$, suppose each parent coordinate satisfies
+$z_{b,j}=z_L^\top W_{b,j} z_R$. With fixed local probes $a_L,a_R$,
+accumulate
+
+$$
+H_i=\mathbb E[a_i y c_i^\top],\qquad
+T_{b,j}=\mathbb E[a_L a_R^\top y c_{b,j}].
+$$
+
+By conditioning, $H_i=\mathbb E[a_i z_i^\top]$. Independence of the
+two blocks therefore gives $T_{b,j}=H_L W_{b,j} H_R^\top$. Recover
+the coefficients by solving this small linear system in the observable
+subspaces; use dual coordinates (or whiten) when decoding leaves.
+Set $c_{\rm root}=1$. Multiplication is a fixed pair of square neurons:
+$uv=((u+v)^2-(u-v)^2)/4$. No observed moment contains a fitted child
+decoder. With frozen probes and a deterministic reconstruction rule,
+merging sums and reconstructing is equivalent in exact arithmetic to
+running **this estimator** on the union, not to fitting an arbitrary
+nonlinear stack jointly by ridge. The same idea suggests a history /
+continuation split for recurrence; tying transitions across cuts would
+also require common state coordinates.
+
+The real risks are observability, conditioning and cost. Even rank-one
+parity has zero overlap with probes missing a factor of the complementary
+product. Correlated blocks can create spurious rank. Stored cross-moments
+cost $p_L p_R q_b$ numbers for probe widths $p_L,p_R,q_b$ per scalar
+output. A two-block bilinear fit alone is not evidence for useful depth.
+
+**Separate diagnostic: the balanced quadratic in G1.** This is a
+single-input index problem, not the independent-block theorem. Write
+$h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
+$S^2=I$, $\mathrm{tr}(S)=0$. In Frobenius-orthonormal coordinates on
+traceless symmetric matrices, let
+$F=(xx^\top-\|x\|^2 I/d)/\sqrt{2}$ and $s=S/\sqrt d$.
+Then $\langle F,s\rangle=h$ and $\mathbb E[FF^\top]=I$. There are
+209 coordinates at $d=20$; off-diagonal products use polarization,
+not a learned rotation. By invariance within each eigenspace,
+$\mathbb E[yF]=\mathbb E[yh]s$ for $y=g(h)$. The multiplier is
+$3+12/d$ for $h^3$ and $t(1+2t^2/d)^{-d/4-1}$ for $\sin(th)$.
+For $\cos(th)$ it vanishes by exchange of the eigenspaces.
+
+For the latter link consider the label-weighted Gram
+$C=\mathbb E[(y-\mathbb E y)FF^\top]$. Put
+$e=2t^2/d$, $q=1+e$, $\phi=q^{-d/4}$. Tilting the Gaussian by
+$\exp(ith)$ gives mass $\phi$ and complex covariance
+$(I+i\sqrt e S)/q$ for $t>0$. Taking the real part of the Gaussian
+fourth moment gives, for every unit traceless symmetric matrix $B$,
+
+$$
+\langle B,CB\rangle =
+\frac{\phi}{q^2}\left(1-e\,\mathrm{tr}(BSBS)
+-\frac e2\,\mathrm{tr}(BS)^2\right)-\phi .
+$$
+
+Since $\mathrm{tr}(BSBS)\le 1$ and $\mathrm{tr}(BS)^2\le d$,
+only $\pm s$ minimize this expression. For even $d\ge4$, a commuting
+direction orthogonal to $s$ attains the next eigenvalue: the gap is
+$t^2 q^{-d/4-2}$ (0.544 at $t=1.5,d=20$). These formulas use **raw**
+links; positive standardization rescales the gap. Negating the link
+swaps the extremes; a mixture of cosines can cancel the gap. This is
+not a universal selector. Finite-sample identification, and whether
+a scalar reader exploits it, are separate empirical questions.
+The reader trained on a learned index still needs data; the index
+diagnostic does **not** establish replay-free composition.
+
+Related work (bounded search, not novelty evidence): [Wang, Nichani
+and Lee](https://arxiv.org/abs/2311.13774) on learning hierarchical
+polynomials by gradient descent; [Peng et al.](https://arxiv.org/abs/2304.05305)
+on hierarchical sketches for densities; [Rabusseau et al.](https://arxiv.org/abs/1511.01442)
+on subtree/context rank and [spectral recurrence](https://arxiv.org/abs/1807.01406);
+[Hefny et al.](https://arxiv.org/abs/1505.05310) on predictive states.
 
 ### NEF and biological readings
 
