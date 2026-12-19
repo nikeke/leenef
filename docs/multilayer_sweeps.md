@@ -556,3 +556,89 @@ blocks. The fixed control changes both wiring and shape.
   across arms was $6.76\times10^{-13}$. This is equivalence of this
   moment estimator, not joint nonlinear ridge optimality. Discrete
   decisions near ties need not be numerically stable in general.
+
+## Idea F: one merge from two label moments (2026-12-19, off protocol)
+
+At `f3ff136`, run
+`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/uniform.py --out /tmp/uniform-new.json`
+with an unused output path. `--check` instead checks conditional means
+at every node by sign cubature, associative regrouping, a product-root
+counterexample and seed-999 smoke cells. Adjacent `uniform.json` and
+`uniform.log` retain 400 cells (gate identity `722816f2…` plus five
+script hashes). [Derivation and assumptions](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer).
+
+**Protocol.** Eight shuffled independent isotropic five-coordinate
+blocks. Accumulate count, 40 label-weighted coordinates and 700
+label-weighted products across distinct blocks. The primary estimator
+uses these 741 scalars for topology, leaf decoders and all seven merges.
+There is no spectral cut, final solve or calibration. Three uneven
+shards gave the same trees throughout and maximum raw prediction
+difference $1.28\times10^{-11}$ or less versus joint fitting.
+
+- Seeds 790–809 reuse the shape panel's inputs, noise, shuffle and
+  targets' **trees**, but the root now uses the same equal-weight
+  sum-plus-product as other nodes. Labels changed. This is **not** a
+  cost or accuracy comparison on the previous product-root problem.
+- Fresh seeds 810–829: irregular trees, independent random signs and
+  magnitudes uniform on [0.7, 1.3] normalized to unit length per
+  coefficient triple, then global output multiplier −1.7. Two
+  paired controls replace only the root magnitudes by
+  $(0.1,0.1,\sqrt{0.98})$ or $(0,0,1)$, keeping signs. The learner
+  never sees the multiplier, coefficients or teacher architecture.
+- Training noise SD .1, nested prefixes, no validation selection,
+  32000 clean test examples. Each table entry is a median over 20
+  seeds, except recovery counts. **Exact** requires every labeled
+  subtree. **Full** is the uncalibrated inferred model; **given**
+  supplies the tree only. **Truncated** removes terms above degree
+  two from the same inferred polynomial, retaining its directions,
+  topology and pooling. **Direct** reads the moment bank as linear
+  and quadratic coefficients. **RMS** rescales Full using one extra
+  training-label square sum; it is not the two-moment result.
+
+| Task | N | Exact | Full R² | Given | Truncated | Direct | RMS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Irregular | 4000 | 6 | .859 | .869 | .609 | .426 | .870 |
+| Irregular | 16000 | 17 | .963 | .966 | .639 | .592 | .965 |
+| Irregular | 64000 | 20 | .990 | .990 | .645 | .631 | .991 |
+| Irregular | 256000 | 20 | .998 | .998 | .647 | .643 | .998 |
+| Chain | 4000 | 0 | .819 | .815 | .707 | .559 | .820 |
+| Chain | 16000 | 0 | .913 | .914 | .736 | .692 | .912 |
+| Chain | 64000 | 2 | .965 | .969 | .748 | .737 | .965 |
+| Chain | 256000 | 17 | .993 | .993 | .750 | .748 | .993 |
+| Signed | 4000 | 9 | .866 | .880 | .605 | .418 | .862 |
+| Signed | 16000 | 12 | .962 | .963 | .633 | .593 | .963 |
+| Signed | 64000 | 17 | .992 | .992 | .647 | .635 | .992 |
+| Signed | 256000 | 18 | .998 | .998 | .649 | .646 | .998 |
+| Weak | 4000 | 0 | −.094 | .047 | .092 | .087 | −.324 |
+| Weak | 16000 | 0 | .085 | .304 | .199 | .274 | −.040 |
+| Weak | 64000 | 3 | .627 | .695 | .294 | .314 | .608 |
+| Weak | 256000 | 5 | .822 | .914 | .320 | .324 | .818 |
+| Product | 4000 | — | −.047 | −.023 | −.013 | .072 | −.897 |
+| Product | 16000 | — | −.122 | −.005 | .013 | .263 | −.919 |
+| Product | 64000 | — | −.266 | −.001 | .017 | .304 | −.989 |
+| Product | 256000 | — | −.182 | −.0001 | .009 | .314 | −1.019 |
+
+**Attribution.** In the signed panel at 256000 the full model beat its
+own truncation on all 20 seeds (median paired gain .349). Unpooled
+rank-one quadratic prediction also scored .649, and a forced balanced
+tree in shuffled order scored .505. The median population projection
+ceiling through degree two is .641 for these teachers. As an independent
+post hoc check, expand the fitted and true functions in products of
+unit leaf projections. Distinct subsets are orthogonal; matching subsets
+have overlap equal to the product of their leaf cosines. Integrating
+the archived fits this way gives median population R² .998, .993 and
+.998 at 256000 for irregular, chain and signed. The higher-degree
+terms come from the assumed compositional structure, not from measuring
+arbitrary high-order correlations.
+
+**Limits.** All 20 signed shapes, but only 18 labeled trees, were
+correct at 256000. On the chain, .965 at 64000 coexisted with only
+2/20 exact trees. For weak roots, 12/20 scores were negative at
+4000 and none at 256000. For pure products the first moments are
+zero in population. The same two moments can describe different
+functions, so no structure credit is assigned. Finite-sample noise
+still produces nonzero denominators: 76/80 raw scores were negative,
+the worst −8316.9 (seed 821, 256000). Rescaling that model gave −1.113,
+not recovery. A direct quadratic predictor retains some information
+there. This failure rules out treating the two-moment rule as a safe
+replacement for context probes when marginal signals vanish.

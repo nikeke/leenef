@@ -15,8 +15,10 @@ bank removed the handpicked direction at increased storage cost.
 With eight shuffled blocks, spectral root splitting and bottom-up
 merging recovered wiring without supplied depth or balance. Deep
 groups required more data than accurate prediction. Block boundaries,
-independent isotropic inputs, binary links and a product root remain
-assumptions of the shape pilot.
+independent isotropic inputs and binary links remain assumptions.
+With nonzero linear paths, the uniform pilot used just two label
+moments and the same merge at every node. The pure-product root
+violates that visibility condition and needs additional information.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
