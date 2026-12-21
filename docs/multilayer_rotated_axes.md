@@ -533,3 +533,107 @@ and ratios also converge up to signs and swaps because the plane
 eigenvalues remain distinct and the limiting leaf weights are
 nonzero. This describes the candidate set in exact arithmetic. It
 does not supply a uniform numerical tolerance or a selection rule.
+
+## Can probes improve prediction after selection? (off-protocol design)
+
+Use fresh seeds 910–929 and the same eight teachers, training prefixes,
+relative noise law and probe distribution as the first pilot. Freeze
+the comparison before inspecting these rows. All widths use nested
+prefixes of the same 32 probes. Every arm uses the same training rows.
+No validation or test examples enter the fit. All choices below are
+exploratory.
+
+**Target.** Minimize clean function error, irrespective of the learned
+architecture. The primary comparison is mean population $R^2$ at 4000
+examples over the seven three-dimensional families weighted equally.
+Compare one joint correction with selection alone at the same width
+and compare 32 with four probes after correction. Also report median
+$R^2$, counts reaching .95, negative scores, paired wins and direct
+cubic performance. For a paired standard error, average the seven
+differences within each seed first, then use the 20 seed means.
+Report other sizes separately. Axis matches are diagnostic only.
+Keep the four-dimensional misspecification control separate.
+
+**Measurements.** At each $k\in\{4,7,10,32\}$ start from the candidate
+selected by that prefix alone. If the list is empty, use the fitted
+quadratic for all probe arms. In the selected frame $z$, let $g$ contain
+the three coordinates, five Gaussian-orthonormal trace-free quadratics
+and the $k$ fixed sine/cosine probes. Its measured vector
+$b=\sum yg/n$ follows from the original ten packed sums (including
+count) and $k$ further sums. Rotating the measured first and second
+moments requires no sample replay. The 4D control keeps its fitted
+three-dimensional subspace and full ambient probe phases.
+
+Work in a Gaussian-orthonormal basis of the linear, harmonic quadratic
+and harmonic cubic functions on this frame, of dimensions 3, 5 and 7.
+For a 15-vector $c$ of function coefficients, $Ac$ predicts $b$.
+The first eight rows of $A$ select the first eight coefficients.
+The remaining rows are the analytic probe responses derived above.
+Euclidean coefficient error equals function squared error within this
+space.
+
+**Weighting.** Compute $V=\operatorname{Cov}(yg)$ under the selected
+tree and the assumed noise law, using 0.1 times its predicted RMS
+as the noise SD. Keep that matrix fixed throughout the correction.
+Use Gaussian polynomial moments and derivatives of the Gaussian
+characteristic function to evaluate the expectations exactly under
+the working model. For phases $s,t$ the probe product reduces to
+$\cos(s-t)+\sin(s+t)$. The multiplier in the second moments is
+$f(z)^2+\sigma^2$. Retain the full Gaussian envelope at each combined
+frequency. Subtract the model mean outer product. This weights
+correlated, noisy measurements without storing empirical covariance
+sums. It does not account for model selection uncertainty and can be
+wrong when the selected tree is poor. Form $W$ with $W^\top W=V^{-1}$
+after flooring eigenvalues at $10^{-10}$ of the largest.
+
+**One local solve.** Write the selected tree as
+
+$$
+f(z)=d_1z_1+d_2z_2+d_3z_3+h z_1z_2+
+q(d_1z_1+d_2z_2+h z_1z_2)z_3,
+\quad h=a d_1d_2,\quad q=r d_3.
+$$
+
+Let $c_0$ be its coefficients and $J$ the analytic change in $c$
+with respect to $d_1,d_2,d_3,h,q$ and three infinitesimal plane
+rotations. Solve once by SVD, dropping singular values at or below
+$10^{-10}$ of the largest,
+
+$$
+\delta=(WAJ)^+W(b-Ac_0).
+$$
+
+- **Tangent** returns $c_0+J\delta$. Its prediction need not have a
+  tree representation. **Fixed** uses only the first five columns.
+  **Unweighted** uses all eight with $W=I$.
+- **Tree** applies the parameter changes and exponentiates the
+  skew-symmetric rotation. Take the lowest $\|W(Ac-b)\|^2$ on
+  step fractions $1,1/2,\ldots,1/128,0$ in that order. This safeguard
+  bounds the measured discrepancy only. Selection and this finite
+  search reuse the same moments.
+- **Free** fits $(WA)^+Wb$ without a tree constraint. **Anchored**
+  fits $c_0+(WA)^+W(b-Ac_0)$. **Plain** fits $A^+b$. At four probes,
+  full row rank leaves three invisible directions. Anchoring preserves
+  the selected function along them. At seven probes a nonsingular
+  square system interpolates the observations and may amplify noise.
+  With full column rank Free and Anchored coincide. Plain dispenses
+  with the covariance estimate, so its 3D solution is independent of
+  the chosen frame up to numerical precision.
+- Retain the old quadratic, unadjusted selection, oracle best original
+  candidate and **Direct** cubic references. Direct accumulates ten
+  distinct cubic sums in 3D, compressible to seven harmonic sums.
+  In 4D Direct uses 20 symmetric sums and an ambient cubic.
+
+This is one local linearization of a nonlinear moment problem, with
+no gradients through training examples. The implementation spends
+extra computation and temporary memory on the dense covariance and
+the 15-dimensional representation. Persistent stream storage alone
+does not measure this cost. No high-dimensional scaling claim follows.
+
+From the same environment and pilot directory variable as above, run
+
+```bash
+python -u "$p/run_refine.py" --check
+python -u "$p/run_refine.py" --out /tmp/refine.json
+python "$p/refine_summary.py" /tmp/refine.json
+```
