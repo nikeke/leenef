@@ -43,7 +43,16 @@ four fixed probes selected a good cubic in 67 of the 69 cases where
 one was available at 4000 examples. Only 69 of 140 lists contained
 one. Direct estimates of the cubic passed in 135 cases using ten
 extra sums. These post hoc counts pool seven related teacher families.
-Stability and enumeration cost in higher dimensions remain open.
+The [joint correction](multilayer_sweeps.md#idea-f-joint-probe-correction-2026-12-21-off-protocol)
+used fresh seeds and scored the final function. At 4000 examples,
+increasing the probe count from four to 32 raised mean $R^2$ from .88656 to .96463 for a
+single correction along coefficient and rotation directions. With
+32 probes, fitting all harmonic coefficients using covariance
+weights from the selected tree reached .99015 against .97509 for
+direct cubic estimation. At ten probes or fewer Direct retained
+the higher mean. Exact axis recovery remains a diagnostic. The
+fourth-axis control still failed. Stability and enumeration cost
+in higher dimensions remain open.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -865,7 +874,7 @@ others. These are proposals for discussion, not additional results.
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
 | Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
 | What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
-| Can fixed probes improve the candidate list? | The [three-axis construction](multilayer_rotated_axes.md) matches the first moment and the trace-free second moment up to numerical tolerance. Consider allowing small deviations from those estimates to improve agreement with probe measurements. | Compare selection alone with joint estimation from the same sums. Track axes, cubic error and failures against the direct cubic control. Keep the collision and hidden-direction checks. |
+| Can we estimate measurement uncertainty without recovering a tree? | The best mean prediction at 4000 examples used the selected tree to weight measurements. Test a preliminary polynomial fit as the source of covariance weights. | Hold the probes, statistic count and final harmonic fit fixed. Compare against tree weighting, no weighting and the direct cubic. Check low-width conditioning, weak interactions and the hidden direction. |
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write

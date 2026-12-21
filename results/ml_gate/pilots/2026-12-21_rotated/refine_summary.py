@@ -86,15 +86,41 @@ def summarize(rows, hidden):
     print("32 vs 4 probes")
     for arm in ("select", "tangent", "tree", "free"):
         show(rows, f"32/{arm}", f"4/{arm}")
+    print("Post hoc contrasts for the 32-probe fits")
+    for a, baseline in (
+        ("32/free", "direct"),
+        ("32/free", "32/plain"),
+        ("32/free", "32/tree"),
+        ("32/plain", "direct"),
+    ):
+        print("vs", baseline)
+        show(rows, a, baseline)
+    missed = [row for row in rows if row["metrics"]["32"]["select"].get("axis_cos", 0) < 0.99]
+    if missed:
+        values = [score(row, "32/free") for row in missed]
+        print(
+            "32/free on missed axis matches: count, mean, minimum",
+            len(values),
+            mean(values),
+            min(values),
+        )
     for family in p.FAMILIES[:-1]:
         group = [row for row in rows if row["family"] == family]
         if group:
             print(
                 family,
-                "means (select4, tangent4, tree4, tangent32, tree32, direct)",
+                "means (select4, tangent4, tree4, tangent32, tree32, free32, direct)",
                 *(
                     f"{mean(score(row, a) for row in group):.5f}"
-                    for a in ("4/select", "4/tangent", "4/tree", "32/tangent", "32/tree", "direct")
+                    for a in (
+                        "4/select",
+                        "4/tangent",
+                        "4/tree",
+                        "32/tangent",
+                        "32/tree",
+                        "32/free",
+                        "direct",
+                    )
                 ),
             )
 

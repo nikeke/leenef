@@ -1057,3 +1057,129 @@ disambiguates candidates can also correct errors in their axes or
 coefficients. Keep direct estimation as a prediction control wherever
 the full cubic fits in memory. This pilot addresses independent
 Gaussian coordinates and three-axis fits only.
+
+## Idea F joint probe correction (2026-12-21, off-protocol)
+
+The [design](multilayer_rotated_axes.md#can-probes-improve-prediction-after-selection-off-protocol-design)
+and fit code were frozen at `daf2578`. Run `refine_summary.py refine.json`
+in the [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/)
+with the repository and its `src` directory on `PYTHONPATH`. The
+archive includes all 640 fresh rows, seeds 910–929, four CPU threads
+and float64 arithmetic. There were 378 lists of two and 262 of four.
+No empty lists or protocol deviations. Replaying the first and last
+seeds reproduced all 64 rows exactly except for timing. Input and
+probe hashes matched within seed, dimension and prefix. Checks
+covered analytic derivatives, Gaussian quadrature of the covariance
+and risks, shard merging, and independence from energy and direct
+cubic sums.
+
+### Does adding neurons help?
+
+**Yes for the joint correction.** The primary score is mean population
+$R^2$ at 4000 examples on the seven 3D families. Each method sees
+the same original first and second moments and its own prefix of
+fixed probes. Select chooses a tree. Tangent makes one linear
+correction to its prediction using coefficient and rotation
+directions. Tree puts the correction back into a three-leaf tree.
+Free fits all 15 harmonic coefficients, using the selected tree to
+estimate the measurement covariance. Direct uses separate cubic sums.
+The best original candidate, selected with knowledge of the true
+function, averaged .82691. Corrections can move beyond that list.
+
+| Probes | Select | Tangent | Tree | Free | Tangent wins vs Select / 140 | Paired Tangent gain ± SE |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4 | .80170 | .88656 | .88539 | −1.47685 | 111 | .08486 ± .01735 |
+| 7 | .82457 | .93756 | .93128 | −241.94850 | 124 | .11299 ± .01906 |
+| 10 | .82462 | .94939 | .93707 | .70829 | 132 | .12477 ± .01833 |
+| 32 | .82612 | .96463 | .94584 | .99015 | 138 | .13851 ± .02043 |
+
+Going from four to 32 probes raised mean $R^2$ by .02442 ± .01834
+for Select, .07807 ± .03162 for Tangent and .06045 ± .02704 for
+Tree. Tangent improved on 132/140 paired cases. Standard errors use
+the 20 independent seed means of within-family paired differences.
+The seven teachers share draws, and sizes are nested. All comparisons
+are descriptive. We did not tune a width per example or family.
+
+At 32 probes the unweighted joint correction averaged .95778.
+Restricting the weighted correction to coefficient changes alone
+averaged .89838. Adding the three rotation directions improved
+130/140 predictions against that restriction. The step back into
+a tree took the full correction in 130 cases and half in ten.
+
+### Prediction and representation
+
+The 4000-example distribution shows why a typical score can tell a
+different story from the mean. Counts are out of 140.
+
+| Method | Median | Minimum | At least .95 | Negative |
+|---|---:|---:|---:|---:|
+| Select, 4 | .92789 | −1.19542 | 64 | 6 |
+| Tangent, 4 | .96766 | −1.93122 | 90 | 2 |
+| Tangent, 10 | .98323 | .18773 | 119 | 0 |
+| Select, 32 | .93299 | −1.04314 | 65 | 4 |
+| Tangent, 32 | .99299 | .05529 | 127 | 0 |
+| Tree, 32 | .99169 | .09436 | 122 | 0 |
+| Plain, 32 | .98160 | .94274 | 137 | 0 |
+| Free, 32 | .99112 | .96810 | 140 | 0 |
+| Direct | .97712 | .92586 | 131 | 0 |
+
+**Post hoc comparisons.** Free at 32 probes beat Direct in 135/140
+cases, a paired mean gain of .01507 ± .00186. It beat Tree in only
+70/140, yet gained .04432 ± .01492 on average because some tree
+fits had large errors. In 47 cases the initial selected axes failed
+the .99 matching criterion. Free still achieved mean .98922 and
+minimum .96810 on those cases. This tests prediction after an
+inaccurate initialization. Free has no final tree whose axes need
+to match the teacher.
+
+Plain uses the same probes without covariance weighting. At 32
+probes it averaged .97873. Free improved on Plain in 133/140
+comparisons, gaining .01142 ± .00139. In the full-rank 3D fit,
+the tree supplies a working noise model for measurements. The final
+coefficients are unrestricted within the harmonic space. We have
+not shown that a tree is required to estimate useful weights.
+
+**Instability at low width.** With seven probes, Free exactly
+interpolates 15 observed moments in 15 unknowns. At 4000 examples
+all 140 systems had full rank, but the maximum whitened condition
+number was about 3087. Median $R^2$ was −.42947, the minimum was
+−6398.76 and 80 scores were negative. Four probes left three
+unmeasured directions. Preserving the chosen tree in those directions
+raised median $R^2$ from .65301 to .86886, still with ten negative
+scores. At 32 probes the maximum condition number was 9.35. More
+measurements and a well-conditioned fit matter here. The inverse
+used only a numerical rank cutoff.
+
+### Other sample sizes and limits
+
+Mean clean $R^2$ on the same seven 3D families at each prefix.
+
+| Examples | Tangent, 10 | Tangent, 32 | Tree, 32 | Free, 32 | Direct |
+|---:|---:|---:|---:|---:|---:|
+| 4000 | .94939 | .96463 | .94584 | .99015 | .97509 |
+| 16000 | .99447 | .99776 | .99661 | .99776 | .99410 |
+| 64000 | .99899 | .99964 | .99958 | .99949 | .99855 |
+| 256000 | .99977 | .99993 | .99993 | .99987 | .99961 |
+
+Free and Anchored tied for the highest mean at the smallest size.
+Every 32-probe system in 3D had full column rank, so the two rules
+give the same solution up to rounding. The local correction had the
+higher mean at 64000 and 256000. At 4000, Direct still led
+all methods using ten probes or fewer by mean $R^2$. Free with 32
+uses 32 additional sums, versus ten distinct entries for Direct
+(compressible to seven harmonic sums). The dense covariance and
+15-dimensional solve add work. These results establish neither an
+equal-storage advantage nor scaling to higher dimensions.
+
+**Hidden fourth axis.** At 256000 mean $R^2$ was .06033 for Free,
+.12688 for Tangent and .14135 for Tree at 32 probes. Direct reached
+.30313 with an ambient cubic. All three probe fits were confined to
+a fitted three-dimensional subspace. Their measurement models omit
+the quartic, and the working covariance is misspecified.
+
+**Decision.** Keep the local correction for limited measurements
+and the unrestricted fit as a reference when probes are plentiful.
+Evaluate future designs by function error and failure rates. Exact
+architecture recovery remains a diagnostic. A useful next control
+would estimate the covariance without enumerating trees, keeping
+probe draws, storage and the final solve fixed.
