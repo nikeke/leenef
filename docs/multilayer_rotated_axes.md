@@ -637,3 +637,89 @@ python -u "$p/run_refine.py" --check
 python -u "$p/run_refine.py" --out /tmp/refine.json
 python "$p/refine_summary.py" /tmp/refine.json
 ```
+
+## Estimating the weights without a tree (off-protocol design)
+
+Can a first analytical prediction replace coordinate discovery as
+the source of measurement weights? Keep the previous 15-dimensional
+harmonic model and clean population error. In three dimensions work
+directly in the observed coordinates, including for the final fit.
+For the hidden control retain the empirical rank-three projection.
+No fitted tree enters the proposed estimator.
+
+With the same $A,b,g$ and relative noise law as above, set
+
+$$
+c_0=A^+b,\qquad
+V(c)=\mathbb E[(f_c(X)^2+0.01\|c\|^2)gg^\top]-(Ac)(Ac)^\top,
+\qquad
+c_1=(WA)^+Wb,
+$$
+
+where $W$ whitens $V(c_0)$ using the previous numerical thresholds.
+The **Poly** prediction is $f_{c_1}$. Both solves use exactly the
+same additive statistics. For a zero working prediction retain the
+unweighted solution. This is feasible generalized least squares
+on the measured moments. The working covariance treats the preliminary
+model as fixed and reuses the same sample. It supplies no guarantee of
+improvement on a particular stream.
+
+A general harmonic cubic has repeated powers in observed coordinates.
+Expand $f_c^2$ into monomials of degree at most six and group equal
+exponents. Integrate once per frequency set against products of the
+features, using Gaussian moments through degree ten. For mixed
+polynomial and probe terms, the largest required Hermite order is
+eight. Probe pairs need order six. The integrated arrays are temporary
+model calculations. The first fit requires the same ten packed sums
+plus $k$ probe sums as the second fit. This accounting excludes
+frequency storage and solve workspace.
+
+Compare these choices on the same stream and across nested widths
+$k=4,7,10,16,32$.
+
+- **Plain** is $c_0$. **Gram** whitens with $\mathbb E[gg^\top]$ alone.
+  **Gram→Poly** initializes the covariance from Gram in place of Plain.
+  This alternative is diagnostic. Poly remains the primary method.
+- **Tree-weighted** uses the previous Free estimator, converting its
+  probe-selected tree into the common frame before computing $V$.
+  All weighted arms use the same unrestricted solve. With full row
+  rank at four or seven probes, weighting cannot change the minimum
+  norm interpolant in exact arithmetic.
+- **Direct** uses separate cubic sums as before. The harness computes
+  this and the tree reference after all tree-free predictions.
+
+**Sampling.** Freeze the plan before inspecting fresh seeds 930–949.
+Use the prior seven 3D families, shared draws, four sample prefixes
+and noise SD of 0.1 times the clean RMS. Report three controls
+separately. Weak scales both interaction ratios of Generic by 0.1.
+Harmonic draws independent Gaussian tensors in observed coordinates,
+symmetrizes and removes traces, and normalizes powers of degrees one
+through three to 14, 61 and 144. It has no imposed tree structure.
+Hidden retains the four-leaf quartic.
+
+**Exploratory decision.** At 4000 examples and 32 probes, take
+Poly minus Tree-weighted in clean $R^2$. Average the seven paired
+differences within each seed and compute the mean and a two-sided
+90% Student interval across the 20 seed means (19 degrees of freedom).
+Use a practical tolerance of .001, about 10% of the previous mean
+normalized error at this width. Favor removing enumeration if the
+lower endpoint exceeds $-.001$ and Poly also exceeds Plain and
+Direct in mean $R^2$. Report the range of leave-one-seed-out means
+to expose sensitivity to unusual seeds. This threshold is a research
+choice for one operating point. It is neither a registered gate nor
+a test for identical functions.
+
+An empty list gives the original quadratic fallback for Tree-weighted.
+Count any such cases and report the available-pair difference alongside
+the operational comparison. If a primary list is missing, the screen
+for isolating the choice of covariance alone is inconclusive.
+For other widths, sizes and controls report descriptive results.
+Track negative scores, the .95 threshold, rank and conditioning.
+
+With the same environment and directory variable as above, run
+
+```bash
+python -u "$p/check_weight.py"
+python -u "$p/run_weight.py" --out /tmp/weight.json
+python "$p/weight_summary.py" /tmp/weight.json
+```
