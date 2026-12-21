@@ -392,3 +392,92 @@ between the two signs. Thus on an open set of probes **some**
 larger representation can match the scalar too. This alternative
 depends on the probe; it does not contradict separation of a fixed
 finite list.
+
+## Finite-sample pilot design (2026-12-21, off-protocol)
+
+Freeze the following comparison before inspecting panel rows. The
+question is whether an estimated list contains a useful continuation
+and, separately, whether additive statistics can choose it. This is
+a small feasibility study. It carries no registered gate decision.
+
+Use seeds 890–909 and prefixes of 4000, 16000, 64000 and 256000
+standard Gaussian examples. Rotate each teacher by a random orthogonal
+matrix. Add independent Gaussian noise of SD 0.1 times the clean
+population label RMS. For each dimension and seed share inputs, base
+rotation, standardized noise and pre-drawn probe weights across tasks.
+The 20 seeds are independent replicates within a family and size.
+Neither prefixes nor families are independent replicates.
+
+- **Dense** uses the worked $(1,2,3)$ example under a fresh rotation.
+  **Generic** redraws three weights independently from $U(.5,3)$ and
+  two independently signed ratios with magnitudes from $U(.5,2)$.
+- **Tie A/B** and **reflection A/B** use both members of each
+  three-dimensional collision above. **Near** changes the second
+  weight in reflection A from 1 to 1.01. The exact reflection pair
+  violates cyclicity. Also give the two exact functions in each pair
+  to a separate diagnostic selector to isolate probe sampling error.
+- **Hidden** uses the four-leaf example above. Force a three-axis fit
+  on the leading three eigenvectors of $H^2+mm^\top$. This is deliberate
+  misspecification. A cubic predictor necessarily misses quartic
+  power 9216 out of 13243.
+
+Accumulate count, $\sum yX$ and the full symmetric
+$\sum y(XX^\top-I)$ (10 distinct scalars in 3D). Project the empirical
+second moment to zero trace in the fitting space. Solve the singleton
+quartic and verify the reconstructed moments to relative tolerance
+$10^{-7}$. Count rejected roots and empty lists. On an empty list
+report the estimated degree-two prediction for every list selector,
+including the best-list reference. Count this as a recovery miss.
+
+Compare the following choices on **the same list and stream**.
+Use the first minimum in ascending singleton-root order for ties.
+
+- Match predicted energy to the raw training mean of $y^2$ (one more
+  sum), or to that mean divided by 1.01 given the relative noise law.
+  Also compare with access to exact clean energy and with an oracle
+  minimizing exact population error over the list. Only these last
+  two rules see the teacher.
+- Minimize mean squared discrepancy for the first 1, 4, 10 or 32
+  mixed sine/cosine probes with independent $w\sim N(0,I_p)$,
+  one sum each. Record the smallest pairwise RMS separation divided
+  by clean label RMS, when defined. Probes share the training stream
+  with the list estimator.
+- Compare with estimating the symmetric cubic coefficient tensor
+  directly. Project $\sum yX^{\otimes 3}/(6n)$ onto its trace-free
+  part. Gaussian pairings cancel trace terms and leave six
+  permutations of the cubic coefficient in expectation before
+  division by six. Use the estimate as a standalone continuation
+  of the fitted quadratic and as a nearest-cubic selector. This
+  takes 10 distinct sums in 3D (20 in 4D), before projection. Only
+  seven harmonic components remain in 3D. This compares storage,
+  without assuming equal compute. In 4D this control estimates the
+  cubic in ambient space with the same restricted lower orders.
+  The implementation keeps symmetric arrays densely and collects all
+  controls together.
+
+Score exactly under the clean Gaussian law, without test sampling or
+tuning. For symmetric trace-free coefficient tensors, degree-$j$
+squared error is $j!$ times the squared Frobenius coefficient error.
+Report median population $R^2$, including failures, and compare with
+the fitted quadratic. Count cubic recovery when squared cubic error
+is at most 10% of true cubic power. Report both availability anywhere
+on the list and success conditional on availability. Separately count
+axis recovery when some permutation has absolute cosine at least .99
+on **every** axis (3D only). This ignores signs and does not test
+sibling assignment. Neither tolerance asserts exact identification.
+
+Run from the repository root with the project environment active.
+
+```bash
+export PYTHONPATH="$PWD/src:$PWD"
+p=results/ml_gate/pilots/2026-12-21_rotated
+python -u "$p/pilot.py" --check
+python -u "$p/pilot.py" --out /tmp/rotated.json
+python "$p/summarize.py" /tmp/rotated.json
+```
+
+The runner reserves a fresh output, then checkpoints every seed.
+Each row carries the shared benchmark identity and hashes of the
+actual float64 tensors and their float32 conversions. The archive
+also records the Git revision and both pilot source hashes because
+the benchmark identity excludes the pilot directory.
