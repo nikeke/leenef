@@ -5,7 +5,7 @@ living design note for the multi-layer effort: ideas, their status, and
 the decisions taken.  Execution logs and results go elsewhere once
 experiments exist.
 
-**Status (2026-12-19):** G1 supported A on multi-index tasks but not
+**Status (2026-12-21):** G1 supported A on multi-index tasks but not
 both claims for B or the unified rule. G2 found matched-width gains
 on images but no passes against double width. Neither gate establishes
 a width-equivalence bound. E and F have exploratory evidence only.
@@ -37,8 +37,13 @@ to avoid repeatedly discounting the same uncertainty.
 [Unknown orthogonal axes](multilayer_rotated_axes.md): in the cyclic
 Gaussian model the moments reduce the problem to a finite list, not
 necessarily a unique function. A single mixed-parity Fourier feature
-separates a fixed finite list almost surely in population. Stability
-and enumeration cost are open.
+separates a fixed finite list almost surely in population.
+In the [three-axis pilot](multilayer_sweeps.md#idea-f-rotated-axis-pilot-2026-12-21-off-protocol),
+four fixed probes selected a good cubic in 67 of the 69 cases where
+one was available at 4000 examples. Only 69 of 140 lists contained
+one. Direct estimates of the cubic passed in 135 cases using ten
+extra sums. These post hoc counts pool seven related teacher families.
+Stability and enumeration cost in higher dimensions remain open.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -860,7 +865,7 @@ others. These are proposals for discussion, not additional results.
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
 | Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
 | What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
-| Is rotated-axis recovery stable? | Use the [finite-list construction](multilayer_rotated_axes.md) and fixed probes to distinguish candidates. Rotation preserves the Gaussian law; this first isolates the hidden basis. | Start with three active axes. Separate candidate generation, oracle selection and empirical selection; measure spectral gaps, probe gaps, miss rates and candidate counts. Treat nearly symmetric teachers separately. |
+| Can fixed probes improve the candidate list? | The [three-axis construction](multilayer_rotated_axes.md) matches the first moment and the trace-free second moment up to numerical tolerance. Consider allowing small deviations from those estimates to improve agreement with probe measurements. | Compare selection alone with joint estimation from the same sums. Track axes, cubic error and failures against the direct cubic control. Keep the collision and hidden-direction checks. |
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write

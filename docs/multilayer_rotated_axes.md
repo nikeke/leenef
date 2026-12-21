@@ -1,8 +1,9 @@
 # Idea F: recovering an unknown orthogonal coordinate system
 
-Exploratory population analysis, 2026-12-19. This is an inverse
-problem for the [uniform merge](multilayer_ideas.md), not evidence
-of finite-sample learning. Rotation hides the axes **without** changing
+Exploratory population analysis, 2026-12-19, with a
+[finite-sample pilot](multilayer_sweeps.md#idea-f-rotated-axis-pilot-2026-12-21-off-protocol)
+on 2026-12-21. This is an inverse problem for the
+[uniform merge](multilayer_ideas.md). Rotation hides the axes **without** changing
 the standard Gaussian input law. It does not test dependent inputs.
 
 **Result.** Assume a minimal active space and the cyclicity condition
@@ -335,12 +336,11 @@ It cannot distinguish representations of the same function.
 This is a use of [activation spectra](activation_spectra.md) for
 disambiguation, not approximation of the entire target by one neuron.
 
-There is no lower bound here on the gap between probes, no guarantee
-of stable enumeration from noisy moments, and no test yet of probe
-scale or number. A single frequency can have negligible overlap with
-the active span or be exponentially damped. A finite-sample pilot
-should separate failures to include the true candidate from failures
-to select it, and measure the cost of enumeration before scaling up.
+There is no lower bound here on the gap between probes and no
+guarantee of stable enumeration from noisy moments. A single
+frequency can have negligible overlap with the active span or be
+exponentially damped. The pilot below varies the number of probes
+at a fixed scale and separates list quality from selection.
 
 ## Why minimality matters
 
@@ -481,3 +481,55 @@ Each row carries the shared benchmark identity and hashes of the
 actual float64 tensors and their float32 conversions. The archive
 also records the Git revision and both pilot source hashes because
 the benchmark identity excludes the pilot directory.
+
+## Why the reflection pair can survive sampling (post hoc)
+
+In the [pilot](multilayer_sweeps.md#idea-f-rotated-axis-pilot-2026-12-21-off-protocol)
+every empirical reflection list had two candidates, even though the
+solver abstains on the exact noncyclic moments. Here is a local
+explanation specific to this pair.
+
+Write $u=m/\sqrt{11}$. The eigenvalues of $H$ are $-9,2,7$, with
+$Hu=2u$. Let $v$ be a unit eigenvector at $-9$. A singleton axis
+$e$ must satisfy $e^\top He=0$ and $(H-\lambda I)e\parallel m$.
+Its nonzero component perpendicular to $u$ is therefore an
+eigenvector. Only the negative eigenvalue can cancel the positive
+Rayleigh contribution along $u$. Orienting $e$ toward $m$ gives
+
+$$
+e=\frac{3u\pm\sqrt{2}v}{\sqrt{11}},\qquad
+m^\top e=3,\qquad r=1.
+$$
+
+The complementary compression has eigenvalues $\pm7$ and fixes the
+two sibling lines up to permutation. These are exactly the two known
+trees. Substitution into the adjugate formula at $-9$ gives the zero
+vector, so that formula alone cannot recover them at the collision.
+
+For nearby cyclic traceless moments, write $h_i$ for the eigenvalues
+and $b_i$ for the components of $m$ in a continuously oriented
+eigenbasis. The singleton equation is
+
+$$
+F(z)=\sum_i h_i b_i^2\prod_{j\ne i}(h_j-z)^2=0.
+$$
+
+Its limit is $22(z+9)^2(z-7)^2$. The leading coefficient stays
+nonzero, so two roots counting multiplicity approach each double
+root. At the negative eigenvalue $h_-$ the perturbed polynomial is
+strictly negative. At nearby fixed endpoints bracketing $-9$ it is
+positive for sufficiently small perturbations. Hence one real root
+lies on each side of $h_-$. No real roots can approach 7. Otherwise
+a convergent subsequence of normalized adjugate axes would give
+a unit vector $e$ with $e^\top He=0$ and $(H-7I)e$ parallel to
+$m$. This puts $e$ in the span of $u$ and the eigenvector at 7,
+where the quadratic form is strictly positive on unit vectors.
+
+For the two roots near $-9$ the ratio of the negative-mode component
+to the component along the perturbed $u$ direction is
+$b_{-}(h_u-z)/(b_u(h_{-}-z))$. The signs are opposite, so the two axes
+approach different members of the displayed pair. The sibling lines
+and ratios also converge up to signs and swaps because the plane
+eigenvalues remain distinct and the limiting leaf weights are
+nonzero. This describes the candidate set in exact arithmetic. It
+does not supply a uniform numerical tolerance or a selection rule.

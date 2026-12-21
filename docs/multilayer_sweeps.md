@@ -946,5 +946,114 @@ polynomials gives squared distance $1093680/1331$ (odd moments zero,
 even moment of order $2j$ equal to $(2j-1)!!$). The rotated-axis note
 also records polynomial certificates for generic three-axis energy
 separation and a cyclic three-axis exception. The six-dimensional
-example checks cyclicity by the displayed resultant. No selection
-experiment with noisy moments or sinusoidal probes has been run.
+example checks cyclicity by the displayed resultant. The finite-sample
+comparison follows below.
+
+## Idea F rotated-axis pilot (2026-12-21, off-protocol)
+
+[Design and commands](multilayer_rotated_axes.md#finite-sample-pilot-design-2026-12-21-off-protocol)
+at `039d0dd`. Archive in
+[`results/ml_gate/pilots/2026-12-21_rotated/`](../results/ml_gate/pilots/2026-12-21_rotated/).
+Use `summarize.py` on `pilot.json`. CPU float64, four threads, 640/640
+eligible rows. No panel deviations. Both source hashes matched.
+Replaying seeds 890 and 909 reproduced all metrics, candidate records,
+selections and data hashes exactly apart from timing. Checks included
+Gaussian quadrature, three uneven shards, known population collisions
+and a near-symmetric case requiring root refinement. Every empirical
+list contained two or four candidates. No real roots were rejected.
+Median enumeration time was 1.73 ms per list on a Ryzen 5 PRO 5650U.
+
+**Finding.** Four fixed probes usually selected a good continuation
+when one was present. At 4000 examples, estimating the candidate list
+was the main obstacle. Directly estimating the cubic was more accurate
+than even the best available tree in 114 of 140 three-dimensional
+comparisons there. This small-dimensional control can store the full
+symmetric third moment in ten additional scalars. The four-probe
+selector uses four additional scalars. There is no demonstrated
+prediction advantage for the tree construction here.
+
+### Estimation and selection
+
+A hit means cubic squared error at most 10% of true cubic power.
+“List” counts rows containing a hit. The next seven columns count
+hits selected from those lists. Energy uses the raw training
+mean of $y^2$, Corrected divides by 1.01, Clean supplies the true
+energy, and P denotes the number of mixed sine/cosine probes.
+Direct estimates the cubic without selecting a tree and has all
+140 rows as its denominator.
+
+| Examples | List / 140 | Energy | Corrected | Clean | P1 | P4 | P10 | P32 | Direct / 140 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4000 | 69 | 48 | 48 | 44 | 56 | 67 | 66 | 69 | 135 |
+| 16000 | 124 | 88 | 85 | 87 | 102 | 124 | 124 | 124 | 140 |
+| 64000 | 137 | 93 | 97 | 93 | 124 | 137 | 137 | 137 | 140 |
+| 256000 | 140 | 96 | 98 | 87 | 133 | 140 | 140 | 140 | 140 |
+
+These cross-family counts and the following pooled comparisons are
+**post hoc**, excluding the misspecified four-dimensional control.
+The panel has 20 independent seeds per family. The seven families
+share draws within seed and the sample sizes are nested. Treat counts
+as descriptive. The difference between four and ten probes at 4000
+does not establish an optimal width.
+
+At 4000, P4 picked the minimum-error tree in 132/140 cases, yet eight
+of its predictions had negative population $R^2$. Even the oracle
+choosing the best tree had eight negative scores. By 256000, P4 met
+the cubic threshold on all 140 and picked the exact list minimum on
+139. The median minimum normalized probe gap at 4000 was .0185 for
+P1 and .0567 for P4. The smallest P1 gap was only .0000057. The gap
+is between the closest candidates, which can both be poor fits.
+
+### Family checks
+
+Counts below have denominator 20 in each family. Each pair of
+numbers gives results at 4000 and 256000 examples, respectively.
+Axis recovery requires a matching with every absolute cosine at
+least .99. Supplied P4 is a separate choice between the two known
+functions in each collision. The two branches are scored separately.
+
+| Teacher | List cubic | P4 cubic | Energy cubic | List axes | P4 axes | Supplied P4 |
+|---|---:|---:|---:|---:|---:|---:|
+| Dense | 9 → 20 | 9 → 20 | 9 → 20 | 13 → 20 | 13 → 20 | — |
+| Generic | 10 → 20 | 10 → 20 | 10 → 20 | 12 → 20 | 12 → 20 | — |
+| Tie A | 15 → 20 | 14 → 20 | 4 → 6 | 17 → 20 | 16 → 20 | 20 → 20 |
+| Tie B | 18 → 20 | 17 → 20 | 8 → 14 | 18 → 20 | 17 → 20 | 20 → 20 |
+| Near | 4 → 20 | 4 → 20 | 4 → 11 | 12 → 20 | 12 → 20 | — |
+| Reflection A | 4 → 20 | 4 → 20 | 4 → 12 | 12 → 20 | 12 → 20 | 20 → 20 |
+| Reflection B | 9 → 20 | 9 → 20 | 9 → 13 | 11 → 20 | 10 → 20 | 20 → 20 |
+
+On the supplied collision pairs, one probe chose correctly in
+65/80 cases at 4000. Four chose correctly in 80/80 at every size.
+The reflection example is noncyclic at population moments. Its
+[local two-root explanation](multilayer_rotated_axes.md#why-the-reflection-pair-can-survive-sampling-post-hoc)
+is specific to that collision. The tuned tie agrees in energy to
+about $4\times10^{-12}$ relative in float64. The energy choices here
+are between empirically perturbed trees.
+
+### Clean prediction
+
+Post hoc medians of exact population $R^2$ over the same 140 rows.
+Best selects the minimum population error on each empirical list.
+Tensor selects the candidate closest to the measured harmonic cubic.
+The last column counts paired wins for Direct over Best.
+
+| Examples | Quadratic | Best | Energy | P1 | P4 | P10 | Tensor | Direct | Wins |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4000 | .3263 | .9219 | .8686 | .9003 | .9201 | .9219 | .9219 | .9767 | 114 |
+| 16000 | .3390 | .9853 | .9664 | .9805 | .9853 | .9850 | .9853 | .9946 | 113 |
+| 64000 | .3416 | .9957 | .9889 | .9948 | .9954 | .9955 | .9957 | .9986 | 115 |
+| 256000 | .3423 | .9989 | .9963 | .9985 | .9988 | .9989 | .9989 | .9996 | 109 |
+
+**Hidden direction.** At 256000 the four-leaf teacher yielded four
+candidates on every seed. Median $R^2$ was .0562 for the fitted
+quadratic, .0869 for P4, .1231 for Best and .3031 for Direct with
+an ambient cubic. No cubic can exceed $4027/13243\simeq .3041$ here.
+A nonempty list gives no assurance that the assumed dimension is
+adequate.
+
+**Decision.** Keep fixed probes as a selection mechanism. Before
+scaling enumeration, investigate whether the information that
+disambiguates candidates can also correct errors in their axes or
+coefficients. Keep direct estimation as a prediction control wherever
+the full cubic fits in memory. This pilot addresses independent
+Gaussian coordinates and three-axis fits only.

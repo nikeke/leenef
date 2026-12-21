@@ -59,7 +59,7 @@ def summarize(rows):
     )
     if rows[0]["family"] != "hidden":
         print("  axes (any, then selectors)", counts(axis_hit, ("any", *ARMS[2:-1])))
-    if rows[0]["supplied"]:
+    if all(r["supplied"] for r in rows):
         print(
             "  supplied",
             counts(lambda r, k: r["supplied"][str(k)]["selected"] == r["family"][-1], p.PROBES),
@@ -92,6 +92,42 @@ def main():
             print(family, n, len(subset))
             if subset:
                 summarize(subset)
+    # Post hoc paired counts. These pool related teachers, not independent draws.
+    for n in p.SIZES:
+        subset = [r for r in rows if r["n"] == n and r["family"] != "hidden"]
+        if not subset:
+            continue
+        print("post hoc 3D", n, len(subset))
+        summarize(subset)
+        print(
+            "  direct above best",
+            sum(r["metrics"]["direct"]["r2"] > r["metrics"]["best"]["r2"] for r in subset),
+        )
+        print(
+            "  selected best",
+            *(
+                sum(
+                    r["chosen"][k] is not None and r["chosen"][k] == r["chosen"]["best"]
+                    for r in subset
+                )
+                for k in ARMS[2:-1]
+            ),
+        )
+        pairs = [r for r in subset if r["supplied"]]
+        print(
+            "  supplied pairs",
+            len(pairs),
+            *(
+                sum(r["supplied"][str(k)]["selected"] == r["family"][-1] for r in pairs)
+                for k in p.PROBES
+            ),
+        )
+        for k in ("1", "4"):
+            gaps = [
+                r["normalized_min_probe_gap"][k] for r in subset if r["normalized_min_probe_gap"]
+            ]
+            if gaps:
+                print("  gap", k, min(gaps), median(gaps))
     print("rejected roots", sum(r["diagnostics"]["rejected_roots"] for r in rows))
     print("median enumeration ms", 1000 * median(r["diagnostics"]["seconds"] for r in rows))
     print("minimum R2", {k: min(r["metrics"][k]["r2"] for r in rows) for k in ARMS})
