@@ -1183,3 +1183,112 @@ Evaluate future designs by function error and failure rates. Exact
 architecture recovery remains a diagnostic. A useful next control
 would estimate the covariance without enumerating trees, keeping
 probe draws, storage and the final solve fixed.
+
+## Idea F measurement weighting without a tree (2026-12-21, off-protocol)
+
+The [design and commands](multilayer_rotated_axes.md#estimating-the-weights-without-a-tree-off-protocol-design)
+were frozen at `3bed8f2`. The [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/)
+contains `weight.json`, `weight.log` and `weight_summary.py`. All 800
+rows were eligible, with no protocol deviations or empty tree lists.
+Seeds 930–949, CPU float64, four threads. All 80 rows for seeds 930
+and 949 reproduced exactly except for timing. Shared inputs and
+probe hashes matched across 3D families. Checks covered Gaussian
+quadrature, the earlier tree-weighted solve in a different coordinate
+frame, merging three uneven shards, and running with tree enumeration
+disabled and control sums altered.
+
+**Decision.** Use two polynomial solves as the reference for
+unrestricted prediction with 32 probes in this Gaussian setting.
+The preliminary fit can supply the covariance weights without
+discovering latent axes. The same sums serve both solves. The tree
+comparison remains useful for testing the effect of structural
+constraints when measurements are scarce.
+
+### Primary comparison
+
+Mean clean population $R^2$ at 4000 examples and 32 probes. The
+seven three-dimensional tree families have equal weight. Each family
+has 20 seeds and each row contributes to all methods.
+
+| Source of weights | Mean | Median | Minimum | At least .95 / 140 |
+|---|---:|---:|---:|---:|
+| Plain, no weighting | .977572 | .979943 | .944756 | 136 |
+| Gram, feature second moments only | .974444 | .978144 | .914859 | 127 |
+| Selected tree, previous Free estimator | .989592 | .991994 | .937651 | 139 |
+| Poly, preliminary unweighted polynomial | .991182 | .992432 | .973982 | 140 |
+| Gram→Poly, preliminary Gram fit | .991248 | .992360 | .976443 | 140 |
+| Direct cubic, separate sums | .973425 | .976905 | .912104 | 130 |
+
+Poly exceeded tree weighting in 83/140 cases. Its paired mean
+difference was +.001590, with a 90% Student interval of
+[+.000562, +.002618]. The lower endpoint exceeded the planned
+−.001 tolerance. Omitting each seed in turn gave mean differences
+from +.001204 to +.001686. Poly also exceeded Plain by .013609 and
+Direct by .017757 on average, winning 133/140 against each. Both
+parts of the exploratory screen passed. The interval uses 20 seed
+means after averaging the seven family contrasts within seed.
+Related families and nested prefixes do not multiply the number
+of independent draws.
+
+Feature correlations alone did not explain the gain. Gram trailed
+Plain by .003128 on average, and Poly beat Gram in 135/140 cases.
+The preliminary model enters through the expectation of squared
+labels times feature products and the subtraction of the fitted
+mean outer product. Starting from Gram instead of Plain in this
+calculation yielded a difference of +.000066 ± .000084 SE for
+Gram→Poly against Poly. We retain the planned Plain initialization.
+
+### Width and sample size
+
+The following means use the same primary families at 4000 examples.
+Negative counts and maximum condition numbers refer to Poly's final
+weighted design.
+
+| Probes | Plain | Tree-weighted | Poly | Negative / 140 | Max condition |
+|---:|---:|---:|---:|---:|---:|
+| 4 | .556616 | .556616 | .556616 | 7 | 163.8 |
+| 7 | −1.238354 | −1.238354 | −1.238354 | 64 | 407.8 |
+| 10 | .718718 | .801455 | .812764 | 2 | 102.5 |
+| 16 | .940433 | .968676 | .969579 | 0 | 15.4 |
+| 32 | .977572 | .989592 | .991182 | 0 | 9.5 |
+
+At four and seven probes every primary system had full row rank.
+The unrestricted minimum-norm solution interpolates the observations
+at those widths, leaving weighting unable to change it. At seven,
+median $R^2$ was .10022 and the worst was −22.58. These controls
+are unrestricted fits, distinct from the earlier four-probe tree
+selector. Poly at 32 beat Poly at 16 in 133/140 paired comparisons.
+Direct still had the higher mean at 16 or fewer probes. It uses ten
+distinct cubic sums in 3D, compressible to seven harmonic components,
+versus 32 extra sums for the primary comparison.
+
+| Examples | Plain, 32 | Tree-weighted, 32 | Poly, 32 | Direct |
+|---:|---:|---:|---:|---:|
+| 4000 | .977572 | .989592 | .991182 | .973425 |
+| 16000 | .995490 | .997776 | .997853 | .994855 |
+| 64000 | .998738 | .999391 | .999392 | .998592 |
+| 256000 | .999615 | .999834 | .999834 | .999592 |
+
+The difference between Poly and tree weighting was below .000001
+at both largest sample sizes. The final fit assumes a Gaussian
+input law and a 15-dimensional harmonic output space. Removing the
+tree search does not remove the dense covariance calculation or
+establish a wall-clock or equal-storage advantage.
+
+### Separate controls
+
+Each entry is a mean over 20 seeds at 4000 examples and 32 probes
+for the weighted fits.
+
+| Teacher | Tree-weighted | Poly | Direct |
+|---|---:|---:|---:|
+| Weak interactions | .993001 | .992886 | .989640 |
+| Random harmonic polynomial | .983509 | .988767 | .979604 |
+| Hidden fourth axis | .061399 | .092483 | .239277 |
+
+The weak-interaction difference was −.000116 ± .000239 SE.
+On harmonic targets generated without imposing a tree, Poly won
+18/20 against tree weighting. The hidden quartic still failed.
+Even at 256000 examples Poly averaged .091790 against .303163
+for Direct with an ambient cubic. A better weighting of the
+available measurements did not recover the omitted direction.

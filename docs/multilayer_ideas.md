@@ -51,8 +51,15 @@ single correction along coefficient and rotation directions. With
 weights from the selected tree reached .99015 against .97509 for
 direct cubic estimation. At ten probes or fewer Direct retained
 the higher mean. Exact axis recovery remains a diagnostic. The
-fourth-axis control still failed. Stability and enumeration cost
-in higher dimensions remain open.
+fourth-axis control still failed.
+The [two-solve pilot](multilayer_sweeps.md#idea-f-measurement-weighting-without-a-tree-2026-12-21-off-protocol)
+removed tree discovery from the estimator. At 4000 examples and 32
+probes, fitting a preliminary polynomial and using its predicted
+measurement covariance in the final solve averaged $R^2=.99118$
+versus .98959 with tree weighting on the same fresh draws. Both
+solves reuse the same additive sums. The harmonic output space
+is still supplied. The pilot leaves open how to learn the useful
+function space and how to scale the covariance calculation.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -874,7 +881,7 @@ others. These are proposals for discussion, not additional results.
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
 | Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
 | What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
-| Can we estimate measurement uncertainty without recovering a tree? | The best mean prediction at 4000 examples used the selected tree to weight measurements. Test a preliminary polynomial fit as the source of covariance weights. | Hold the probes, statistic count and final harmonic fit fixed. Compare against tree weighting, no weighting and the direct cubic. Check low-width conditioning, weak interactions and the hidden direction. |
+| Can the preliminary fit help when the function space is unknown? | The [two-solve estimator](multilayer_rotated_axes.md#estimating-the-weights-without-a-tree-off-protocol-design) uses the same supplied harmonic basis twice. Test a broader basis and measure what the uncertainty weighting contributes. | Keep the probe budget and draws paired. Include targets outside the harmonic class and compare with the same enlarged space without reweighting. Check conditioning and the cost of the dense covariance. |
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
