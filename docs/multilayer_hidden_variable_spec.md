@@ -203,10 +203,10 @@ report.
 ## 7. Process (proposed)
 
 1. Discuss this draft; settle the open choices of §8.
-2. Literature check for §2 (delegated, bounded).
-3. Science review of the design by GPT-6.3 Astra.
-4. Implementation by GPT-6.2 Sol in `benchmarks/ml_gate/` (new module
-   and arms; existing G1 behavior unchanged), review by Claude Opus.
+2. Check the literature for §2.
+3. Obtain an independent scientific review of the design.
+4. Implement the new module and arms in `benchmarks/ml_gate/` and have
+   the code independently reviewed. Verify that G1 behavior is unchanged.
    Changing `benchmarks/` changes the content-based code identity; the
    G2 verdict is recorded and reproducible at `e189ef0`.
 5. Calibration, registration, run, analysis, ledger update.

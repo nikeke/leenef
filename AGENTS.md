@@ -40,73 +40,27 @@ PYTHON=$PWD/venv/bin/python SEEDS=0-9 \
 > commands have moved to `attic/`; only the `sl_clean` block above is
 > live.  See `docs/sl_clean_sweeps.md` for the running phase log.
 
-## Model roles and delegation
+## Research delegation
 
-The budget is limited, but never trade correctness for savings.  These
-repository rules take precedence over any generic default delegate; the
-user-level cost-conscious delegation rules and their dated price
-reference still apply to everything not covered here.  If these rules
-are limiting progress, say so and let the user decide.
+Use the user-level delegation rules for model selection and workflow.
+The following apply specifically to leenef experiments and papers.
 
-### Roles
-
-| Role | Model | Scope |
-|---|---|---|
-| Main agent during open-ended research | GPT-6.3 Astra (`gpt-6.3-astra`) | Out-of-the-box thinking, hypotheses, experiment design, go/no-go gate decisions, interpretation, final say on claims. |
-| Implementation | GPT-6.2 Sol (`gpt-6.2-sol`) | Bounded coding tasks with a written spec and acceptance checks. |
-| Review of GPT-written code (Sol or Astra as author) | Claude Opus (`claude-opus-5.5`) | Independent correctness and reproducibility review before commit. |
-| Review of Claude-written code (Fable or Opus as author) | GPT-6.2 Sol (`gpt-6.2-sol`) | Same, for code a Claude model wrote. |
-| Serious science review | Claude Fable 5.2 (`claude-fable-5.2`) | Claims headed to a manuscript, designs of expensive sweeps, or whenever a Sol review is not enough. |
-| Well-defined chores | GPT-6 Luna (`gpt-6-luna`, max reasoning effort) | Monitoring experiment output when a script cannot, digging through large amounts of code, data, or logs, web and literature search. Not design and not non-trivial implementation. |
-
-- **Cross-family review.** The reviewer must come from a different model
-  family than the author: Opus reviews GPT-written code, Sol reviews
-  Claude-written code, and Fable reviews GPT-authored science.  When
-  Claude-authored science needs serious review, Astra reviews it.
-- **Switching the main model.** The main agent must tell the user when a
-  cheaper main model would do the job (execution phases: running panels,
-  routine analysis, log and documentation updates) and when to switch
-  back (gates, surprising results, new designs).  Staying on the
-  expensive model is acceptable when getting it right requires it.
-
-### Workflow
-
-- **Scripts and ordinary tools first.**  Do not delegate what a script
-  or about five direct tool calls can finish.  Delegate what is cost
-  effective: substantial bounded work, parallel work, context isolation,
-  or a capability the main agent lacks.
-- **One coherent task per delegate.**  Give complete context, the
-  intended math or behavior, an exact spec, acceptance commands, the
-  expected concise report, and a stop condition.  Ask the delegate to
-  state explicitly when the spec is wrong or infeasible instead of
-  working around it.
-- **Delegates do not commit, switch branches, or push.**  They leave
-  changes in the working tree and report every deviation from the spec.
-- **The parent verifies independently before review.**  Inspect the
-  diff (out-of-spec edits in particular), rerun the acceptance checks
-  yourself, and where possible validate end to end against known
-  numbers rather than trusting the report.
-- **Review before commit.**  The reviewer is read-only, writes scratch
-  files outside the repository, and receives the spec, the intended
-  math, and an explicit list of scrutiny points, including every
-  out-of-spec change the implementer made.  Ask for a prioritized list
-  (blocker / should-fix / minor) with reproductions and a one-line
-  verdict.
-- **Fixes go back to the original implementer** as a follow-up message
-  so its context is reused; every bug the reviewer found must get a
-  regression test that fails without the fix.  Re-review only when the
-  fixes are non-trivial.
-- **The parent commits**, staging paths explicitly, with independent
-  changes in separate commits.
-- **One writer per working tree.**  Use a separate git worktree per
-  branch when delegates run concurrently.  The parent may edit disjoint
-  files in a tree a delegate is using, but must never commit the
-  delegate's unreviewed changes.
-- **Wait for completion notifications; do not poll.**  Read results
-  once, steer only when needed, cancel obsolete work.
-- **Count the whole lifecycle** (briefing, child context, review,
-  fixes, retries) when deciding whether delegation saves anything.  The
-  parent owns price checks; children do not research prices.
+- **Experiment handoff.** Give the implementer the relevant spec, equations,
+  controls, seed and split assignments, and decision rule. Identify which
+  runs are exploratory and which count toward the verdict. Assign each
+  concurrent runner distinct output paths so two processes cannot update
+  the same result file.
+- **Scientific review.** Before an expensive sweep, have an independent
+  reviewer challenge the design. Check that the controls isolate the
+  proposed mechanism, model selection cannot see held-out data, and the
+  planned comparisons can support the intended claim. Include the
+  [pre-launch checks](#reproducibility-hazards-must-not-regress) in the
+  same review when the implementation is ready.
+- **Verdicts and claims.** The lead researcher owns go/no-go decisions.
+  Apply the registered criteria to the eligible runs and record deviations
+  in the sweep log. Before adding a claim to a manuscript, have a reviewer
+  trace it to the result rows and check the analysis, uncertainty, and
+  limits of the claim. Keep off-protocol pilots separate from gate evidence.
 
 ## SSUP paper series (Papers I–II)
 
@@ -322,16 +276,11 @@ wait_for_b2_panels.sh}` and the B2 launch in
   `nohup ... &`.  After launch, immediately `ps -ef | grep` for the
   runner — a stale instance + the new instance racing on the same
   result JSON is the most common silent failure.
-- **Cross-model review pass.** Before launching any long sweep that will
-  consume hours of CPU/GPU, dispatch a `task` agent to review the hot
-  path for optimization opportunities (matmul shapes, dtype churn,
-  missing in-place ops) **and** reproducibility hazards (default-RNG
-  draws, scatter-with-collision patterns).  Pick the reviewer from the
-  "Model roles and delegation" section: it must come from a different
-  model family than the author of the code.  See
-  `7703a1010c10bbcf0c11d821792c3aad386ef6e7` for the precedent: a
-  second model's pattern-matching is genuinely complementary to the
-  author's.
+- **Pre-launch review.** Before any multi-hour CPU or GPU sweep, have
+  an independent reviewer check the hot path for avoidable work (matrix
+  shapes, dtype conversions, unnecessary copies) and reproducibility
+  hazards (global RNG draws, mismatched seeds, colliding scatter writes).
+  See commit `7703a1010c10bbcf0c11d821792c3aad386ef6e7` for an example.
 - **Scatter-write with possibly-colliding indices is non-deterministic.**
   `W[rows, cols] = vals` where `rows`/`cols` come from independent
   `randint` draws is non-deterministic on collisions because PyTorch

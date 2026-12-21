@@ -155,7 +155,7 @@ reproducible at commit `cc36a18`.
   cache. Before launching, check with `fetch_california_housing(
   download_if_missing=False)` under that environment; workers will
   not download the data.
-- Implementation by GPT-6.2 Sol, review by Claude Opus.  No separate
-  science review is planned: the sweep is cheap and the method is the
-  already-reviewed G1 rule; the criteria above are the part to
-  scrutinize.
+- The original G2 plan assigned implementation to GPT-6.2 Sol and
+  review to Claude Opus. It called for scrutiny of the criteria above
+  and omitted a separate science review because the sweep was cheap
+  and used the already-reviewed G1 rule.
