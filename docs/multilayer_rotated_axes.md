@@ -1644,3 +1644,114 @@ python -u "$p/check_graph_run.py"
 python -u "$p/run_graph.py" --out /tmp/direct-activity
 python "$p/graph_summary.py" /tmp/direct-activity
 ```
+
+## One extra neuron at a frozen population (off protocol)
+
+Does an extra input improve the next proposal before it has to
+displace a neuron or protect a parent? Keep the previous 18 targets,
+4000 noisy labels, independent 32000 calibration and 32000 clean
+test examples, CPU float64, four workers with two threads each.
+No start guard. Run the ordinary 34-neuron Gain trajectory once
+per target. At ages 0, 4 and 12 completed rounds, take the next
+34 ordinary proposals (an extra batch at age 12). Freeze all
+existing activities. From each of the following batches select
+one neuron to append, leaving the trajectory unchanged.
+
+* Raw uses the ordinary proposals unmodified.
+* Single augments each proposal with a uniformly sampled survivor's
+  activity.
+* Whole uses the current centered prediction.
+* Parts multiplies each activation kind's contribution to this
+  prediction by an independent random sign per proposal and sums
+  the four terms.
+* Null Whole and Null Parts repeat the corresponding construction
+  with a decoder fit on permuted labels. They share a permutation
+  within each seed and age. The population still reflects supervised
+  evolution. These controls test the intermediate decoder conditional
+  on that population.
+
+For the augmented arms use $\phi(g(\cos\theta(x^T e-o)+\sin\theta z))$,
+where $z$ has unit training RMS. Match the raw templates and share
+angles uniform on $[-\pi/2,\pi/2]$ across augmented arms. Share
+random streams across tasks. A conditional variant halves these
+angles to retain more of the raw projection. These comparisons
+include changes in the distribution of the neuron's input.
+
+With centered labels, standardized activities $A$ (samples in rows),
+residual $r$, and standardized candidate $v$, rank by the decrease
+in penalized training loss
+
+$$
+\frac{(v^T r)^2}{v^T v+\lambda -
+ (A^T v)^T(A^T A+\lambda I)^{-1}(A^T v)}.
+$$
+
+Trace scaling with $\alpha=10^{-6}$ gives the same $\lambda=.004$
+at both widths. Refit all 35 final decoder coefficients on the
+same training data, leaving the input to the new neuron frozen.
+Use the training transformations on test. Report clean test
+$R^2$ and changes from the same 34-neuron fit. All supervised
+steps reuse the same noisy rows, so a training gain can overfit.
+
+### Decision and conditional repeat
+
+Use only the four Rotated links at ages 4 and 12, averaging the
+eight paired differences within each seed. Require a positive
+lower endpoint of a two-sided 90% Student interval against Raw.
+Whole and Parts must also clear the same threshold against their
+respective permutation controls. This screens for relative value.
+Also check absolute changes from the frozen fit before interpreting
+a gain. This is exploratory with multiple comparisons.
+
+1. Screen Single, Whole and Parts on seeds 1864–1927.
+2. If any passes, repeat on 1928–1991 and stop. Otherwise use
+   1928–1991 for the original and half angles with identical
+   draws. Only the half angles can advance in that branch.
+3. If any half-angle route passes, run both sets again on
+   1992–2055 and stop. Require the same route and angle rule to
+   pass on two independent panels. Only complete panels may
+   trigger a fresh panel. Test data never select a fitted model.
+
+### A separate challenge for depth
+
+For the same Gaussian inputs set $h=(\|x\|^2-3)/\sqrt{6}$ and
+$w=\cos(5h)+\sin(5h)$. Rings predicts $w$ and Visible Rings
+predicts $h+w$. Center using the calibration data and apply the
+usual noise of 10% of target RMS. Both tasks enter the same
+addition experiments but have no vote in the decision. They
+probe whether a hidden coordinate is useful and whether a direct
+path to the output makes it easier to learn. The oscillatory
+term can itself correlate with $h$.
+
+Compare the ordinary trajectory to these diagnostic fits.
+
+* Oracle uses three coordinate squares and the exact outer wave,
+  with a fitted linear readout. This checks representability.
+* Quadratic fits the output from six squares of projections onto
+  the axes and normalized pair sums. They span homogeneous
+  quadratics in three dimensions. Measure squared test correlation
+  of this prediction with $h$ as a diagnostic only.
+* Index standardizes that prediction and adds 14 sine/cosine
+  pairs at frequencies 0.4, 0.8, …, 5.6. Refit the readout on
+  all 34 activities. This supplies a quadratic first layer and a
+  periodic second layer. It does not supply radial symmetry, the
+  correct quadratic coefficients or the exact frequency.
+* Shuffle uses the same two fits and features, permuting labels
+  only for the first fit.
+
+These references use the same noisy examples, training-only
+standardization and ridge policy. The task and diagnostic
+architectures were designed together. This checks a possible
+advantage at fixed width, with no claim that all flat learners
+must fail or that the architecture was discovered automatically.
+
+Use the preceding environment with a fresh directory. Add
+`--resume` at the same commit to continue a partial run.
+
+```bash
+python -m pytest -q "$p/check_marginal_data.py"
+python -u "$p/check_addition.py"
+python -u "$p/check_addition_run.py"
+python -u "$p/run_addition.py" --out /tmp/frozen-additions
+python "$p/addition_summary.py" /tmp/frozen-additions
+```
