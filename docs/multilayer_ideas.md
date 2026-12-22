@@ -106,6 +106,11 @@ variables. Splitting the prediction into contributions helped on
 average, especially on a matched pair interaction. Neither version
 beat unrestricted flat turnover across the group. After rotation,
 both lost even to flat turnover with the same protected neurons.
+[Discovering the parents first](multilayer_sweeps.md#idea-f-composing-after-turnover-2026-12-22-off-protocol)
+gave a repeatable gain over keeping 17 survivors flat after rotation.
+It still cost more accuracy to protect them. Keeping just four
+improved final predictions and nearly matched unrestricted flat
+continuation. Flat turnover with all examples throughout still led.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -942,7 +947,7 @@ Keep the following questions separate.
 | What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
-| Can evolution choose the parents before composing? | The [first competition](multilayer_rotated_axes.md#competing-for-a-second-layer-off-protocol-design) protected an arbitrary 17 neurons. First evolve flat, then choose which survivors supply a decoded prediction. Consider sparse parent sets to free more of the population. | Compare with continuing flat from the same checkpoint and retaining the same parents without composition. Charge the initial rounds, all dependencies and all labels. Keep the rotated targets. |
+| What should a second layer receive? | The [survivor pilot](multilayer_rotated_axes.md#composing-after-turnover-off-protocol-design) found that the protected activities retained more linearly accessible hidden signal than the contributions to the prediction. Try a single parent activity directly alongside a raw projection. Keep Whole and Parts as alternatives. | Score final predictions. Allow a parent to become replaceable when its last child leaves. Compare at full replay with the same width, proposal count and ordinary flat mutation. Account for any extra constraints on deletion. |
 | Can a candidate earn the cost of its parents? | Treat the last user of a parent as responsible for the space released when the connection is removed. Contrast a choice of raw or decoded input for the same template with fixed proposal quotas. | Count every activation once, including shared parents. Preserve the flat option and test dependence by removing routes and refitting. Keep simple forwarding and signed contributions distinct. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)

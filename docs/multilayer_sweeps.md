@@ -2172,3 +2172,242 @@ only then offer composition. Keep a flat continuation from the
 same checkpoint. Account for every parent, split, candidate and
 replay. The present experiment matches neither elapsed time nor
 the number of stored coefficients across methods.
+
+## Idea F composing after turnover (2026-12-22, off-protocol)
+
+The [conditional design](multilayer_rotated_axes.md#composing-after-turnover-off-protocol-design)
+and implementation were frozen at `d1dd075`. See the
+[archives](../results/ml_gate/pilots/2026-12-21_rotated/survivors/),
+`survivors.log` and `survivor_summary.py` in the
+[pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/).
+
+### What a second layer has to earn
+
+Four rounds of flat mutation on 1000 examples produce 34 survivors
+per target. Rank them by nested OBS pruning and keep all 34.
+**Checkpoint** refits the readout on the other 3000 examples.
+**Continue** spends eight more rounds on those examples with all
+neurons replaceable. **Locked** keeps the highest ranked parents
+throughout those eight rounds. Both offer only flat proposals.
+
+With those same parents protected, **Parts** uses half the remaining
+proposal slots for neurons that mix a raw projection with a signed
+sum of four contributions to the prefix prediction, one per
+activation type. **Whole** uses their sum without sign changes.
+**Null Parts** shuffles the labels for the prefix decoder only.
+It still uses the same supervised discovery. **Plain Parts** removes
+the routes from the selected model and refits the output.
+
+**Free** uses all 4000 examples on all 12 flat rounds. **Initial**
+fits the original neurons on those examples without turnover.
+All 12-round paths spend 408 proposals at width 34. Free uses
+48000 training row visits during proposal rounds, the others
+28000. These counts exclude fits outside those rounds and
+the extra decoder on the protected parents. There was no start
+guard. Shared and Rotated used the previous teacher construction
+with fresh directions, weights and rotation for each seed.
+The Shared learner can lose the very neurons that generate
+its hidden variables.
+
+Each stage covers all 18 tasks on 64 fresh seeds with four CPU
+workers and two threads per worker. Tables give clean test
+$R^2$ on 32000 examples. Intervals use paired seed averages and
+two-sided 90% Student bounds with no multiplicity correction.
+Rotated averages four links with unknown input directions. The
+older rotated mixture is a separate single-layer control.
+
+All 2304 rows were eligible. Reconstructing the inputs and targets
+matched all data hashes and noise scales. Independent calculations
+matched the branch decisions and their paired intervals. Replaying
+seeds 1480 and 1544 matched every field except elapsed time.
+
+### First stage, seeds 1480–1543
+
+On Rotated, protecting 17 survivors cost .01595 against Continue.
+Parts won back .00425, beating both Locked and Null Parts. It
+lost to Continue and Free, winning just 7/64 seed averages
+against each. Shared also showed a gain over Locked, with an
+inconclusive difference against Continue. The rule therefore
+launched the smaller parent set and repeated the 17-parent
+comparison on the same fresh draws.
+
+| Group | Initial | Free | Checkpoint | Continue | Locked | Whole | Parts | Null Parts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared | .64110 | .85906 | .79748 | .85192 | .83957 | .84891 | .85046 | .84026 |
+| Rotated | .56301 | .84448 | .76146 | .83753 | .82158 | .82402 | .82582 | .81992 |
+| Aligned | .99991 | .99974 | .99982 | .99967 | .99970 | .99970 | .99969 | .99969 |
+| Between | .84800 | .99643 | .98800 | .99584 | .99541 | .99416 | .99426 | .99413 |
+| square | .99991 | .99972 | .99976 | .99966 | .99971 | .99970 | .99970 | .99970 |
+| dense | .99991 | .99983 | .99956 | .99963 | .99963 | .99961 | .99961 | .99961 |
+| rotated mixture | .69091 | .97758 | .93607 | .97667 | .97224 | .96883 | .97004 | .96685 |
+
+| Contrast | Shared | Rotated | Between |
+| --- | ---: | ---: | ---: |
+| Continue − Free | −.00713 [−.00970, −.00457] | −.00695 [−.00992, −.00397] | −.00059 [−.00087, −.00032] |
+| Locked 17 − Continue | −.01235 [−.01473, −.00997] | −.01595 [−.01859, −.01332] | −.00043 [−.00064, −.00022] |
+| Parts 17 − Locked | .01089 [.00839, .01338] | .00425 [.00193, .00656] | −.00115 [−.00140, −.00090] |
+| Parts 17 − Null Parts | .01020 [.00809, .01231] | .00590 [.00333, .00847] | .00013 [−.00010, .00035] |
+| Parts 17 − Continue | −.00146 [−.00367, .00075] | −.01171 [−.01399, −.00943] | −.00158 [−.00187, −.00128] |
+| Parts 17 − Free | −.00859 [−.01147, −.00572] | −.01865 [−.02233, −.01498] | −.00217 [−.00251, −.00183] |
+| Parts 17 − Whole | .00156 [−.00031, .00343] | .00180 [−.00033, .00393] | .00010 [−.00010, .00030] |
+| Parts 17 − Plain Parts | .04563 [.04232, .04893] | .04324 [.04002, .04646] | .00107 [.00092, .00123] |
+
+### Paired comparison, seeds 1544–1607
+
+With 17 parents the gain over Locked repeated, as did the loss
+against Continue and Free. Reducing the protected set to four
+improved Rotated by .00559 for Parts and .01134 for Locked.
+The contribution of routing relative to Locked **fell** by .00576.
+Freeing slots helped the flat search more than the two-layer one.
+
+With four parents, Parts still beat Null Parts. Its differences
+from Locked and Continue on Rotated were inconclusive. Against
+Free the gap was −.01024. **Neither size passed.** The workflow
+stopped without launching the conditional confirmation.
+
+The first table protects 17 neurons and the second protects four.
+The first four score columns are the same models in both.
+
+| Group | Initial | Free | Checkpoint | Continue | Locked | Whole | Parts | Null Parts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared | .65205 | .86592 | .79972 | .85609 | .84665 | .85433 | .85351 | .84587 |
+| Rotated | .57184 | .85205 | .76989 | .84245 | .82949 | .83253 | .83622 | .82873 |
+| Aligned | .99991 | .99974 | .99983 | .99968 | .99970 | .99970 | .99970 | .99969 |
+| Between | .83127 | .99623 | .98462 | .99581 | .99517 | .99357 | .99342 | .99343 |
+| square | .99991 | .99972 | .99978 | .99965 | .99971 | .99971 | .99970 | .99970 |
+| dense | .99991 | .99983 | .99960 | .99963 | .99964 | .99962 | .99962 | .99962 |
+| rotated mixture | .70643 | .97790 | .93769 | .97753 | .97286 | .96863 | .96905 | .96791 |
+
+| Group | Initial | Free | Checkpoint | Continue | Locked | Whole | Parts | Null Parts |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared | .65205 | .86592 | .79972 | .85609 | .85461 | .85677 | .85873 | .85329 |
+| Rotated | .57184 | .85205 | .76989 | .84245 | .84083 | .84033 | .84181 | .83701 |
+| Aligned | .99991 | .99974 | .99983 | .99968 | .99968 | .99967 | .99967 | .99967 |
+| Between | .83127 | .99623 | .98462 | .99581 | .99569 | .99389 | .99386 | .99402 |
+| square | .99991 | .99972 | .99978 | .99965 | .99965 | .99963 | .99964 | .99964 |
+| dense | .99991 | .99983 | .99960 | .99963 | .99963 | .99962 | .99961 | .99962 |
+| rotated mixture | .70643 | .97790 | .93769 | .97753 | .97713 | .97164 | .97190 | .97234 |
+
+| Contrast | Shared | Rotated | Between |
+| --- | ---: | ---: | ---: |
+| Continue − Free | −.00983 [−.01263, −.00703] | −.00960 [−.01283, −.00636] | −.00042 [−.00065, −.00019] |
+| Locked 17 − Continue | −.00943 [−.01137, −.00750] | −.01296 [−.01542, −.01051] | −.00064 [−.00088, −.00040] |
+| Parts 17 − Locked | .00685 [.00461, .00910] | .00673 [.00383, .00964] | −.00175 [−.00206, −.00144] |
+| Parts 17 − Null Parts | .00764 [.00548, .00980] | .00750 [.00535, .00965] | −.00001 [−.00028, .00027] |
+| Parts 17 − Continue | −.00258 [−.00492, −.00024] | −.00623 [−.00929, −.00317] | −.00239 [−.00276, −.00202] |
+| Parts 17 − Free | −.01241 [−.01528, −.00954] | −.01582 [−.01891, −.01274] | −.00281 [−.00325, −.00237] |
+| Parts 17 − Whole | −.00082 [−.00258, .00094] | .00369 [.00165, .00574] | −.00015 [−.00044, .00013] |
+| Parts 17 − Plain Parts | .04421 [.04090, .04752] | .04457 [.04131, .04784] | .00109 [.00087, .00130] |
+| Locked 4 − Continue | −.00148 [−.00322, .00026] | −.00162 [−.00372, .00048] | −.00012 [−.00030, .00006] |
+| Parts 4 − Locked | .00412 [.00229, .00596] | .00098 [−.00150, .00345] | −.00182 [−.00214, −.00151] |
+| Parts 4 − Null Parts | .00544 [.00329, .00759] | .00480 [.00272, .00688] | −.00016 [−.00038, .00006] |
+| Parts 4 − Continue | .00264 [.00041, .00487] | −.00064 [−.00342, .00213] | −.00195 [−.00229, −.00160] |
+| Parts 4 − Free | −.00719 [−.01014, −.00424] | −.01024 [−.01286, −.00762] | −.00236 [−.00280, −.00193] |
+| Parts 4 − Whole | .00195 [.00013, .00378] | .00147 [−.00076, .00371] | −.00002 [−.00022, .00018] |
+| Parts 4 − Plain Parts | .05165 [.04752, .05578] | .05021 [.04654, .05388] | .00114 [.00091, .00137] |
+| Locked 4 − Locked 17 | .00795 [.00595, .00995] | .01134 [.00917, .01352] | .00052 [.00029, .00075] |
+| Parts 4 − Parts 17 | .00522 [.00310, .00734] | .00559 [.00322, .00795] | .00045 [.00017, .00072] |
+| (Parts − Locked) 4 − 17 | −.00273 [−.00539, −.00007] | −.00576 [−.00842, −.00309] | −.00008 [−.00039, .00024] |
+
+Shared with four parents was the one case where Parts beat
+Continue at group level. The mean gain was .00264 and the gap
+to Free remained negative. All tested settings cleared the −.01
+Between tolerance against Free despite a small loss on each panel.
+The unguarded paths again lost a little on Aligned. The advantage
+of Parts over Whole varied by group and stage. Removing the routes
+and refitting the raw survivors consistently hurt both Shared and
+Rotated. The models used what they learned.
+
+### What information traveled forward?
+
+The following probes use the true hidden values **only after**
+the models are frozen. Fit a linear readout on calibration inputs,
+then measure clean test $R^2$ for the hidden variable or the mean
+for the two variables in the pair. Bank uses all 34 checkpoint
+activities. Core uses the protected activities. Parts uses four
+contributions to the joint prefix prediction, Whole their sum.
+The last four columns measure linear access to hidden variables,
+a different outcome from accuracy on the task. Route counts refer
+to Parts and include every seed and link. Each panel gives the
+group means followed by individual links with probes for 17 parents.
+
+**First stage**
+
+| Group | Parents | Using routes | Mean routed | Bank | Core | Parts | Whole |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared | 17 | 256/256 | 7.23047 | .95174 | .87040 | .57207 | .34368 |
+| Rotated | 17 | 256/256 | 7.07031 | .90159 | .80395 | .52529 | .32163 |
+
+| Link | Free | Continue | Parts 17 | Bank probe | Core probe | Parts probe | Whole probe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared sin | .83324 | .82145 | .83536 | .95806 | .88693 | .69247 | .56059 |
+| Shared fold | .89469 | .89414 | .88640 | .95690 | .89222 | .67273 | .40070 |
+| Shared cos | .76804 | .75765 | .75017 | .92195 | .80213 | .32602 | .04267 |
+| Shared pair | .94026 | .93443 | .92992 | .97004 | .90033 | .59705 | .37075 |
+| Rotated sin | .82343 | .81459 | .81240 | .90240 | .81383 | .63987 | .51674 |
+| Rotated fold | .88481 | .87936 | .86574 | .90863 | .83229 | .60983 | .38067 |
+| Rotated cos | .75817 | .74723 | .73112 | .88892 | .75287 | .31391 | .04065 |
+| Rotated pair | .91150 | .90894 | .89403 | .90640 | .81680 | .53754 | .34846 |
+
+**Paired comparison**
+
+| Group | Parents | Using routes | Mean routed | Bank | Core | Parts | Whole |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared | 17 | 256/256 | 7.13672 | .95189 | .87257 | .56007 | .33768 |
+| Shared | 4 | 255/256 | 9.66406 | .95189 | .52048 | .43164 | .31907 |
+| Rotated | 17 | 255/256 | 7.46875 | .90249 | .81028 | .51288 | .31548 |
+| Rotated | 4 | 256/256 | 10.22656 | .90249 | .45509 | .37740 | .29375 |
+
+| Link | Free | Continue | Parts 17 | Parts 4 | Bank probe | Core probe | Parts probe | Whole probe |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared sin | .83887 | .83162 | .83635 | .84011 | .95684 | .88563 | .67012 | .54270 |
+| Shared fold | .90876 | .89868 | .89410 | .89994 | .95491 | .88630 | .65013 | .41221 |
+| Shared cos | .77308 | .75583 | .75137 | .75871 | .92666 | .81315 | .30313 | .03464 |
+| Shared pair | .94296 | .93823 | .93221 | .93615 | .96915 | .90520 | .61689 | .36118 |
+| Rotated sin | .82802 | .82168 | .82156 | .82620 | .90596 | .81982 | .62392 | .50105 |
+| Rotated fold | .89729 | .89015 | .88500 | .88876 | .91327 | .83467 | .60705 | .38859 |
+| Rotated cos | .76832 | .75016 | .74659 | .75293 | .87721 | .75697 | .28569 | .03590 |
+| Rotated pair | .91456 | .90781 | .89174 | .89935 | .91354 | .82966 | .53486 | .33636 |
+
+The rotated cosine illustrates the distinction. In the second
+stage the 17 parents supported .75697 for the hidden variable.
+The four contributions supported .28569 and the prediction alone
+.03590. A cosine can predict well without preserving the sign of
+its argument. The result measures what a *linear* observer can
+recover and does not establish why prediction fell short. Indeed,
+using four parents improved the average final prediction on Rotated
+while reducing linear access to the hidden variables.
+
+**Post hoc reference.** After seeing the first stage, we also
+measured the original 34 neurons and their original even subset
+of 17. This checks how much was already available from the start.
+Run `python "$p/initial_latents.py" "$p"/survivors/{first,sparse}.json`
+with the same environment. These additional contrasts had no
+role in the conditional run.
+
+| Rotated | Original 34 | Checkpoint minus original | Original even 17 | Selected 17 minus even |
+|---|---:|---:|---:|---:|
+| First | .84127 | .06032 [.04881, .07183] | .70825 | .09570 [.07476, .11664] |
+| Paired comparison | .85001 | .05249 [.04028, .06469] | .72569 | .08460 [.06422, .10497] |
+
+The full bank improved on 59/64 and 57/64 Rotated seed averages.
+A substantial part of the signal was present from the start.
+Evolution made more of it linearly accessible. The comparison of
+17 neurons combines evolution and ranking. Shared began with nearly
+perfect access by construction and lost some in every seed average.
+
+### Decision
+
+Keep unrestricted flat turnover as the accuracy benchmark. The
+17-parent result shows that a prefix prediction can help even
+after rotation when the parents must be kept anyway. The costs of
+protecting a fixed set and splitting the data remain material.
+The gap between Continue and Free also includes different search
+histories, ordering and replay counts.
+
+A focused next test would let a mutation read one existing
+activity directly, keep that parent only while a surviving child
+uses it, and spend all 12 rounds on all 4000 examples. Compare
+with flat mutation and charge every dependency and proposal.
+This would test a simpler way to spend the same population on
+depth. Keep decoded predictions available for comparison.
