@@ -1429,3 +1429,110 @@ python -u "$p/check_compose.py"
 python -u "$p/run_compose.py" --out /tmp/compose.json
 python "$p/compose_summary.py" /tmp/compose.json
 ```
+
+## Composing after turnover (off-protocol design)
+
+Can survivors of a flat search provide useful inputs to a second
+layer when we have no privileged access to the teacher's hidden
+features? Keep all 18 targets, their orientations, noise, splits
+and test metric from the preceding competition. Rotated is the
+primary group. The four Shared links still use the original even
+neurons in their teacher. Evolution can discard those neurons.
+
+### Common checkpoint
+
+Start with the same 34 neurons. Evolve for **four** ordinary Gain
+rounds on the first 1000 noisy examples. This leaves twice as many
+rounds for using the features as for discovering them. Rank the
+survivors by running the existing batch OBS deletion down to 17,
+then to four among those 17. Keep **all 34**. Put the four first,
+then the other 13, then the rest, preserving order within each
+block. Use this order even when testing just one size, so matched
+parent draws always start from the same ordered population.
+
+Refit normalization and the output decoder on the other 3000
+examples. Call that model Checkpoint. From here all continuations
+use those same 3000 rows and the same eight rounds of draws.
+
+- Continue can replace any neuron. Locked protects the first
+  $k$ neurons and still proposes only plain mutations.
+- Parts and Whole protect the same $k$. Fit the joint decoder
+  on those neurons using the original 1000 rows and each
+  survivor's actual activation type. Use the previous signed
+  contributions or sum respectively in 17 of the 34 proposal
+  slots every remaining round. Keep plain mutations in the other
+  slots. Every active parent still counts against width 34.
+- Null Parts permutes the prefix labels only for the joint decoder.
+  The discovered parents still carry information from supervision.
+  This tests the extra value of the decoder labels conditional on
+  that discovery. Plain Parts removes all routes after selection
+  and refits the raw templates on the same 3000 rows.
+
+Keep Initial and Free from the previous competition, both on all
+4000 labels. Use the full paths without a start or stop test.
+Each continuation and Free gets 408 proposals. The continuations
+charge 136 for discovery and 272 for the remaining rounds, with
+136 of those 272 routed in the two-layer arms. They use 28000
+row visits across proposal rounds versus 48000 for Free. These
+counts exclude initial fits, checkpoint refitting, the nested
+pruning on stored statistics and the frozen $k$-weight readout.
+The split, order and replay schedule differ from Free. Continue
+isolates the effect of introducing protection and composition
+together. Locked isolates composition given protection. There is
+no equal-time claim or direct test of OBS ranking versus random
+ranking.
+
+### Conditional run and stopping rule
+
+Use paired two-sided 90% Student intervals on differences in
+clean test $R^2$ across 64 equally weighted seed means per stage.
+Average the four Rotated links within seed. **Pass** only if
+Parts has a positive lower endpoint against each of Locked, Null
+Parts, Continue and Free. Use complete stages only.
+
+1. Test $k=17$ on seeds 1480–1543.
+2. On a pass, repeat unchanged on 1544–1607 and stop. Otherwise
+   use 1544–1607 to compare **both** $k=17$ and $k=4$ from the
+   same checkpoint. Four leaves 30 slots free and tests whether
+   cheaper protection offsets the loss of inputs to the decoder.
+   Report paired changes in Locked, Parts and the contribution
+   of routing (Parts minus Locked).
+3. Only if four passes that comparison against its four controls,
+   repeat four alone on 1608–1671 and stop. Otherwise stop after
+   the comparison. Require a pass in both the initial test of a
+   size and its independent repeat to advance that size.
+
+The workflow uses completed test panels to decide which separate
+study to run next. No scores select models within a panel. Keep
+stages separate and report every attempted size. This is an
+exploratory screen with no multiplicity adjustment. Report the
+secondary contrasts with Whole and Plain Parts, the original
+controls, dependence on routes and Between transfer against the
+previous −.01 margin versus Free. No secondary finding triggers a
+run. Missing, stale or duplicate seeds cannot authorize a branch.
+
+### Hidden-variable diagnostic
+
+After fitting all models, ask how well an observer given the true
+hidden values can linearly decode them from the checkpoint, the
+protected subset, the four signed-mixture inputs before mixing,
+or their sum. Fit Light ridge with an intercept on the 32000
+calibration inputs and evaluate on the 32000 clean test inputs.
+Use $h$ for the single-variable links and the mean of separate
+$R^2$ scores for $l,r$ for the pair. A missing activation type
+contributes zero. This measures linear accessibility. A good
+predictor can use a different representation entirely. Neither
+these fits nor their scores enter the learner or branching rule.
+
+Use the preceding environment. Supply a new output directory.
+An interrupted run can use the same command with `--resume`
+at the same commit and environment. The runner saves each
+complete seed atomically and locks the directory during a run.
+
+```bash
+python -u "$p/check_learned_core.py"
+python -u "$p/check_latent_audit.py"
+python -u "$p/check_survivors.py"
+python -u "$p/run_survivors.py" --out /tmp/survivors
+python "$p/survivor_summary.py" /tmp/survivors
+```
