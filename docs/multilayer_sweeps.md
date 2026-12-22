@@ -1983,3 +1983,192 @@ Detecting a real missing component and deciding how much evolution
 it warrants remain separate problems. The evidence covers one
 layer with labeled replay, Gaussian noise and related synthetic
 tasks. It leaves both replay reduction and depth open.
+
+## Idea F competing for a second layer (2026-12-22, off-protocol)
+
+The [design and commands](multilayer_rotated_axes.md#competing-for-a-second-layer-off-protocol-design)
+were frozen at `3915a1b`. See `compose.json`, `compose.log`,
+`compose_summary.py`, `check_compose.py` and `check_compose_prune.py`
+in the [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/).
+
+### What competes
+
+Every population has 34 neurons. In the two-layer option, 17 of
+those neurons remain available throughout. A joint ridge decoder
+on these 17 predicts the target from the first 1000 noisy examples.
+The learner can feed this prediction into a new neuron alongside
+a projection of the raw input. **Whole** forwards the centered
+prediction. **Parts** randomly flips signs on the four activation
+types' contributions before adding them. Both use the same fitted
+decoder. **Null Whole** and **Null Parts** fit it to permuted labels.
+
+The remaining 3000 examples drive mutation, selection and the
+analytic final readout on all 34 activities. Round one offers
+34 ordinary mutations. In each of 11 further rounds, 17 ordinary
+and 17 composed candidates compete for the 17 replaceable slots.
+OBS scores account for all 34 survivors and 34 proposals together.
+The protected neurons have direct connections to the final readout
+as well as feeding the prefix decoder. The deployed model evaluates
+each of them once. Membership in the final population and accuracy
+on 32000 clean test examples are separate outcomes.
+
+**Locked** has the same protected neurons and selection examples
+with all 408 proposals flat. **Free3** makes every neuron replaceable
+on the same 3000 examples. **Free** also uses the first 1000 examples
+for selection and readout. **Initial** fits the unmodified population
+on all 4000. A separate diagnostic removes the connection to the
+prefix prediction from each selected neuron, restores its raw
+template and refits the output on the same 3000 examples. A
+population may depend on its connections even if a separate flat
+search achieves better accuracy.
+
+All tasks use the same kind of 3D Gaussian inputs and training noise
+as the preceding pilot. The four added links are a sine, shifted
+absolute value, cosine and a sum with a product interaction. **Shared**
+builds their hidden inputs from the 17 protected neurons with unknown
+weights. **Rotated** applies the same functions after a common unknown
+orthogonal rotation of the inputs. These are paired synthetic tests
+of a supplied opportunity to use depth. They leave the identity of
+the protected neurons and the maximum depth fixed.
+
+### Prediction
+
+All 1152 rows were eligible, covering 18 tasks on 64 fresh seeds
+(1416–1479). The log and all dataset hashes matched. Replaying the
+first and last seeds reproduced all fields except elapsed time.
+The run used four CPU workers with two threads each in float64.
+The table gives mean clean test $R^2$ after 12 rounds, without
+the start check. Initial has no turnover. Rotated mixture is the
+older single-layer control, distinct from the four Rotated links.
+
+| Target | Initial | Free | Free3 | Locked | Whole | Null Whole | Parts | Null Parts |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Shared | .64345 | .85806 | .85074 | .82892 | .85068 | .81636 | .85651 | .82325 |
+| Rotated | .55404 | .84253 | .83536 | .79975 | .78525 | .77808 | .78835 | .78499 |
+| Aligned | .99992 | .99975 | .99966 | .99974 | .99973 | .99973 | .99973 | .99973 |
+| Between | .84108 | .99629 | .99571 | .99410 | .99067 | .99094 | .99066 | .99092 |
+| Square | .99992 | .99973 | .99963 | .99972 | .99971 | .99971 | .99971 | .99970 |
+| Dense | .99992 | .99983 | .99978 | .99982 | .99982 | .99982 | .99981 | .99981 |
+| Bend at zero | .90561 | .99686 | .99646 | .99510 | .99243 | .99271 | .99297 | .99239 |
+| Intermediate wave | .97291 | .99586 | .99558 | .99368 | .99197 | .99158 | .99191 | .99139 |
+| Peak at zero | .64471 | .99615 | .99510 | .99353 | .98762 | .98853 | .98709 | .98898 |
+| Rotated mixture | .72791 | .97938 | .97851 | .96650 | .95278 | .95176 | .95503 | .95438 |
+| Shared sine | .65550 | .83141 | .82387 | .80697 | .87381 | .79543 | .85364 | .80299 |
+| Shared fold | .69232 | .90422 | .89788 | .87934 | .89206 | .87143 | .89735 | .87544 |
+| Shared cosine | .44434 | .75875 | .74974 | .70700 | .70239 | .69176 | .71390 | .70402 |
+| Shared pair | .78164 | .93786 | .93149 | .92238 | .93447 | .90681 | .96117 | .91055 |
+| Rotated sine | .54303 | .82018 | .81017 | .78494 | .78113 | .76657 | .77744 | .77433 |
+| Rotated fold | .61717 | .88961 | .88531 | .85396 | .83861 | .83634 | .84389 | .84165 |
+| Rotated cosine | .41485 | .75685 | .74560 | .69538 | .67277 | .66572 | .68124 | .67708 |
+| Rotated pair | .64112 | .90350 | .90034 | .86472 | .84848 | .84369 | .85082 | .84687 |
+
+### Paired decisions
+
+These are differences in test $R^2$ with two-sided 90% Student
+intervals over the 64 seed means. Within seed the four links in
+each new group get equal weight, as do the three Between targets.
+These exploratory comparisons have no multiplicity correction.
+
+| Difference | Shared | Rotated | Between |
+|---|---:|---:|---:|
+| Free3 minus Free | −0.00732 [−0.00961, −0.00502] | −0.00718 [−0.01019, −0.00417] | −0.00058 [−0.00091, −0.00026] |
+| Locked minus Free3 | −0.02182 [−0.02471, −0.01893] | −0.03561 [−0.03949, −0.03172] | −0.00161 [−0.00197, −0.00124] |
+| Whole minus Locked | +0.02176 [+0.01735, +0.02616] | −0.01450 [−0.01793, −0.01107] | −0.00343 [−0.00409, −0.00278] |
+| Whole minus Null Whole | +0.03432 [+0.02960, +0.03904] | +0.00717 [+0.00425, +0.01009] | −0.00027 [−0.00079, +0.00025] |
+| Whole minus Free | −0.00738 [−0.01182, −0.00294] | −0.05729 [−0.06270, −0.05187] | −0.00562 [−0.00636, −0.00488] |
+| Parts minus Locked | +0.02759 [+0.02263, +0.03255] | −0.01140 [−0.01474, −0.00806] | −0.00345 [−0.00415, −0.00275] |
+| Parts minus Null Parts | +0.03326 [+0.02865, +0.03787] | +0.00337 [+0.00070, +0.00603] | −0.00026 [−0.00085, +0.00033] |
+| Parts minus Free | −0.00155 [−0.00598, +0.00288] | −0.05418 [−0.05909, −0.04927] | −0.00563 [−0.00650, −0.00477] |
+| Parts minus Whole | +0.00583 [+0.00282, +0.00884] | +0.00310 [+0.00037, +0.00584] | −0.00001 [−0.00064, +0.00061] |
+| Whole minus Plain Whole | +0.08477 [+0.07779, +0.09175] | +0.04034 [+0.03715, +0.04353] | +0.00062 [+0.00044, +0.00080] |
+| Parts minus Plain Parts | +0.10908 [+0.10087, +0.11728] | +0.05021 [+0.04605, +0.05438] | +0.00116 [+0.00093, +0.00140] |
+
+**Shared passed the supervised contribution screen for both
+methods.** Both beat Locked and their respective permuted controls.
+Parts improved on Whole. Neither demonstrated an advantage over
+Free. For Parts the interval against Free spans zero. On this
+favorable problem the measured cost of locking 17 neurons was
+.02182, with another .00732 lost by using fewer examples for
+selection. Parts gained .02759 over Locked, nearly covering both.
+
+**Rotated failed both the supervised and budget screens.**
+Both approaches beat their permuted controls, but fell behind
+Locked. Parts again improved on Whole. Free beat each method
+in all 64 four-link seed averages. Locking 17 neurons already
+cost .03561 against Free3. Allocating half the later proposal
+slots to composition cost Parts a further .01140 against Locked.
+The overlapping inputs to the teacher changed orientation together,
+so these comparisons do not isolate the effects of any one feature.
+
+**Between passed the −.01 transfer tolerance for both methods.**
+Free still led by about .0056, a substantial fraction of the
+remaining error. Neither method improved clearly on its permuted
+control. The original rotated mixture also favored Free.
+
+Two per-link observations help interpret the group means. With the
+shared sine, Whole beat Free on 53/64 seeds by a mean .04240.
+With the shared pair, Parts beat Free on 55/64 seeds by .02330
+and beat Whole on 61/64. The teacher partitions the activation
+types in exactly the way that signed mixtures can regroup. This
+built-in alignment makes the pair a favorable test. The shifted
+fold and cosine still favored Free, as did every rotated link
+on average. These descriptive contrasts do not identify a strategy
+for choosing a model on a future task.
+
+### Are the connections doing work?
+
+Each routing column gives the count of populations with at least
+one composed neuron and the mean number of composed neurons across
+all populations. The last two columns give test $R^2$ after removing
+those connections and refitting. All values use the unguarded paths.
+
+| Target | Cases | Whole | Null Whole | Parts | Null Parts | Plain Whole | Plain Parts |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Shared | 256 | 256 / 7.49 | 249 / 4.08 | 256 / 8.56 | 255 / 5.86 | .76591 | .74744 |
+| Rotated | 256 | 256 / 5.74 | 250 / 3.84 | 256 / 6.28 | 255 / 4.96 | .74491 | .73814 |
+| Aligned | 256 | 254 / 5.11 | 255 / 5.05 | 254 / 4.99 | 254 / 5.11 | .99980 | .99980 |
+| Between | 192 | 179 / 2.90 | 163 / 2.29 | 184 / 3.44 | 178 / 2.55 | .99005 | .98949 |
+
+Both routing methods passed the dependence screen for Shared and
+Rotated. Removing routes from Parts hurt all 256 Shared cases and
+254/256 Rotated cases. Even the weaker Rotated models therefore
+use their connections. A stronger flat population can nevertheless
+be found by spending those proposals on raw inputs throughout.
+In contrast, the Aligned fits routinely retained composed neurons
+when forced to evolve, even though removing routes improved the
+group means. Survival alone is a poor reason to conclude that a
+second layer helps.
+
+### Starting check
+
+As a secondary analysis, use Initial whenever the first batch
+of plain mutations fails the preliminary test on 3000 rows.
+The table counts cases with a start, distinct seeds with any start
+and mean batches inspected, including a rejected first batch.
+Scores give guarded mean test $R^2$.
+
+| Target | Cases | Starts | Seeds | Batches | Locked | Whole | Parts |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Shared | 256 | 256 | 64 | 12 | .82892 | .85068 | .85651 |
+| Rotated | 256 | 256 | 64 | 12 | .79975 | .78525 | .78835 |
+| Aligned | 256 | 0 | 0 | 1 | .99992 | .99992 | .99992 |
+| Between | 192 | 192 | 64 | 12 | .99410 | .99067 | .99066 |
+
+The guard kept Initial in every Aligned case, zero false starts
+over 64 seeds with shared noise. Both methods tied Initial there
+exactly. It also kept Initial for Square and Dense, and started
+on all cases of the original rotated mixture. All four added links
+in both orientations triggered turnover. Thus the check for residual
+signal alone cannot decide which kind of proposal to use.
+
+### Interpretation
+
+The experiment establishes useful connections in particular
+favorable settings. It gives no general depth advantage at a
+common neuron budget. Protecting half of an arbitrary population
+before learning which features matter is expensive. A natural next
+comparison is to let flat turnover choose the features first and
+only then offer composition. Keep a flat continuation from the
+same checkpoint. Account for every parent, split, candidate and
+replay. The present experiment matches neither elapsed time nor
+the number of stored coefficients across methods.
