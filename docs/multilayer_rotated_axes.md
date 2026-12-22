@@ -1536,3 +1536,111 @@ python -u "$p/check_survivors.py"
 python -u "$p/run_survivors.py" --out /tmp/survivors
 python "$p/survivor_summary.py" /tmp/survivors
 ```
+
+## Direct activity as a mutation (off-protocol design)
+
+Can evolving neurons use one another without setting aside a
+permanent first layer? The primary outcome is prediction after an
+unknown rotation. A second question is whether allowing longer
+chains earns anything over a single extra step.
+
+### One population with temporary dependencies
+
+Reuse all 18 tasks, data streams and scoring from the preceding
+comparison. Give every learner all 4000 training rows throughout.
+Start with the same 34 neurons in even-then-odd order. Keep the
+initial fit and run **Free** exactly as in the first composition
+pilot. Compare two changes to Free.
+
+- **Shallow** can add an input from any surviving neuron that
+  reads only the raw input.
+- **Recursive** can add an input from any surviving neuron,
+  including one already using another neuron.
+
+Each round starts with the usual 34 Gain mutations of raw
+templates. The first round is entirely ordinary. In each of the
+remaining 11 rounds, replace slots 1, 3, …, 33 (zero-based) by
+
+$$
+a_j(x)=\phi_j\left(g_j\left[
+\cos(\theta_j)(x^\top e_j-o_j)+\sin(\theta_j)z_{p(j)}(x)
+\right]\right).
+$$
+
+Here $z$ is the chosen parent's activity centered and divided
+by its standard deviation on training inputs. Use the frozen
+training transformation at inference, including at intermediate
+steps. Draw $\theta$ uniformly on $[-\pi/2,\pi/2)$ from the earlier
+composition stream. Choose the parent uniformly from eligible
+incumbents in their current order with an independent draw per
+slot. Share the underlying uniforms and mutation draws by seed,
+round and slot. The raw template donor and the extra input are
+separate choices. A mutation inherits only the raw template
+through Gain. It draws any extra input anew. Different survivors
+can produce different proposals under identical draws.
+
+Every neuron has a direct connection to the analytic output.
+Prune the pool of 68 to 34 by the same batched OBS rule as Free,
+restricting each deletion batch to neurons with no remaining
+children. Recompute eligibility after each batch. At pool size
+$n>34$, at least $n-34$ of this round's candidates remain and
+all are leaves. Thus the usual deletion count is always feasible.
+A parent can stay eligible for the decoder yet be unavailable for
+deletion even if its own decoder coefficient is negligible. Keep
+the incumbent graph if the proposed population fails to reduce
+the training ridge objective. Use no start or stop test.
+
+All evolved arms use 408 proposals and 48000 training row visits
+across rounds, excluding initialization, cached-statistic
+pruning and diagnostics. The extra edges and sequential
+evaluation cost are real. This compares policies at fixed neuron
+and proposal counts. It does not isolate the cost of protection
+or match compute time.
+
+### Decisions and diagnostics
+
+For each comparison average paired differences in clean test
+$R^2$ within seed, then compute a two-sided 90% Student interval
+over 64 seed means. A **pass** requires both lower endpoints for
+Recursive minus Free to clear their respective thresholds.
+
+- Rotated (four links) must improve by more than zero.
+- Between (three missing settings) must stay above −.01.
+
+1. Run seeds 1672–1735 with 17 routed proposals per mixed round.
+2. On a pass, repeat on 1736–1799 and stop. On failure, use
+   1736–1799 to compare 17 with six routed proposals on the same
+   seeds. The six use slots 1, 7, 13, 19, 25, 31. This retains
+   all four activation types but changes their proportions.
+   It leaves more ordinary mutations available and may reduce
+   the number of dependencies.
+3. Only if six passes, confirm six on 1800–1863 and stop.
+
+Advance a policy only with a pass and a successful independent
+repeat. Use complete stages only and report all attempted stages
+separately. Test outcomes can direct the next fresh panel only.
+This is exploratory with no multiplicity adjustment.
+
+Report Shallow against Free and Recursive against Shallow.
+The latter tests the value of allowing recursion as a policy,
+including changes in parent sampling and subsequent survival.
+Reserve claims about a reliable benefit of allowing deeper
+chains for positive lower endpoints on Rotated against Shallow
+on both qualifying panels. Count routed neurons, distinct
+protected parents, neurons at least two edges from raw activity
+and maximum edge depth (ordinary neurons have depth zero).
+For a dependence check strip every edge from the final templates,
+recompute activities and refit the decoder on training labels.
+A loss here can occur even when Free wins. Include Shared,
+Aligned and per-link scores. No diagnostic authorizes a branch.
+
+Use the preceding environment and a new output directory.
+The same command with `--resume` continues an interrupted study
+at the same commit and environment.
+
+```bash
+python -m pytest -q "$p/check_graph.py"
+python -u "$p/check_graph_run.py"
+python -u "$p/run_graph.py" --out /tmp/direct-activity
+python "$p/graph_summary.py" /tmp/direct-activity
+```
