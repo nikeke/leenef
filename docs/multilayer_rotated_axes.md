@@ -723,3 +723,130 @@ python -u "$p/check_weight.py"
 python -u "$p/run_weight.py" --out /tmp/weight.json
 python "$p/weight_summary.py" /tmp/weight.json
 ```
+
+## Choosing polynomial components (off-protocol design)
+
+The two research questions remain distinct. Can we infer a composition
+from measurements? Can a preliminary prediction tell us which functions
+to use next? The second question has a direct test. Choose components
+twice, once with feature correlations alone and once with the measurement
+uncertainty predicted by a first fit. Refit both choices with identical
+weights. Score the resulting functions, including cases where the choice
+stayed the same.
+
+### Available functions and measurements
+
+Let $\phi$ contain all products of normalized probabilists' Hermite
+polynomials with total degree one through four. Each degree is orthogonal
+to the others under the standard Gaussian input law. The squared norm of
+the coefficient error equals clean population MSE. Within each degree
+above one, split the coefficients into the kernel of the Laplacian
+(harmonic) and its orthogonal complement (trace). In normalized coordinates,
+a second derivative lowers index $j$ by two with multiplier
+$\sqrt{\alpha_j(\alpha_j-1)}$. Thus a matrix $L$ of these sums gives
+the trace projector $L^+L$. This decomposition commutes with rotations.
+
+There are seven blocks, with sizes 3, 5, 1, 7, 3, 9 and 6 in 3D.
+Consider all 127 nonempty subsets. The previous harmonic space is
+one choice. We supply the dictionary, grouping and maximum degree.
+No leaf directions, degree mask or teacher name enter the estimator.
+
+Keep $n$ and the sums defining $b=\overline{y g}$. The vector $g$
+contains degrees one and two and the same 32 mixed Fourier features.
+The older bank already stored the quadratic trace, previously unused
+in 3D. This gives 42 scalars including count in 3D and 47 in 4D.
+The known map $A=\mathbb E[g\phi^\top]$ includes probe entries
+
+$$
+e^{-\|w\|^2/2}(\Re+\Im)(i^{|\alpha|})
+\, w^\alpha/\sqrt{\alpha!}.
+$$
+
+Expand products of Hermites to integrate the covariance. The squared
+prediction requires terms through degree eight. Products with a
+quadratic and a probe use Fourier moments through degree ten. Counts
+exclude frequencies, precomputed matrices and temporary workspace.
+
+### One rule for comparing subsets
+
+Write $P$ for a subset projector and $q$ for its rank. Give the
+included coordinates equal prior variance $s^2/q$ and use a working
+Gaussian model for the means with covariance $s^2 K_P$. With $m$
+measurements, profiling out $s^2$ gives the score and posterior mean
+
+$$
+K_P=A P A^\top/q+V/n,\qquad
+J_P=\log\det K_P + m\log(b^\top K_P^{-1}b),\qquad
+c_P=P A^\top K_P^{-1}b/q.
+$$
+
+Use the smallest score, breaking ties by ascending integer subset
+mask. A zero observation vector gives the zero function. The common
+scale cancels. The prior shrinks poorly measured directions even
+when the full model is used. This is a working criterion. The true
+sampling covariance depends on the unknown target, and a covariance
+estimated on these same observations gives no calibrated posterior
+probabilities.
+
+First set $G=1.01\,\mathbb E[gg^\top]$ and fit the **full** set
+using $V=G$. Normalize that prediction to unit power and use it in
+the preceding section's covariance formula to obtain $V_*$, retaining
+$G$ if the prediction vanishes. Compute $V_*$ just once. The covariance
+does not depend on the candidate subset.
+
+| Arm | Subset | Fit |
+|---|---|---|
+| Plain, Weighted | Full | Unregularized minimum-norm moment solve, raw or whitened by $V_*$ |
+| Full I, G, V | Full | $c_P$ with $1.01 I$, $G$ or $V_*$ |
+| Pick G | Minimize $J_P$ at $G$ | $c_P$ with $G$ |
+| Freeze | Keep the choice from Pick G | $c_P$ with $V_*$ |
+| Pick V | Minimize $J_P$ at $V_*$ | $c_P$ with $V_*$ |
+| Poly | Earlier supplied harmonic space | Previous two-solve estimator including its 3D projection in 4D |
+| Direct | Full | Separate sums of $y\phi$, 35 or 70 scalars including count |
+
+### Sampling and decisions
+
+Freeze before viewing seeds 950–969. Use the same input, probe,
+rotation and noise streams across paired arms, noise SD of 0.1
+times clean RMS, and nested prefixes of 4000 and 64000 examples.
+Treat the following groups separately.
+
+- **Varied 3D** has eight equally weighted targets. Draw independent
+  Gaussian coefficients within each active degree and normalize to
+  equal power per degree and unit total power. Share directions for
+  each degree across targets. Use degrees 1, 2, 3, 2+3, 1+4, 4 and
+  1+2+3+4. Also include the pure trace cubic proportional to
+  $(v^\top X)(\|X\|^2-5)$ with a random unit vector $v$.
+- **Original 3D** pools the seven earlier tree families equally.
+  Report Weak, random Harmonic and Hidden separately as before.
+  For Hidden, use all four coordinates except in Poly. Even on the
+  true harmonic support, 41 cubic and quartic coefficients share
+  just 32 probes. Report the fraction of teacher power orthogonal
+  to the row space of $AP$ for the true $P$. This measures what the
+  minimum-norm projection misses. Additional structure may constrain
+  the unseen part.
+
+For each contrast average paired clean $R^2$ differences within
+seed, then compute a two-sided 90% Student interval across the 20
+seed means. At 4000 examples on Varied, favor Pick V over keeping
+the full space if the lower endpoint against Full V exceeds zero.
+Credit the preliminary fit with **improved selection** only if the
+lower endpoints against both Freeze and Pick G exceed zero. Keep
+unchanged masks in all comparisons. Report Freeze against Pick G
+to isolate refitting. Check portability to Original separately
+using the earlier lower-endpoint tolerance of $-.001$ against Poly.
+These exploratory comparisons have no multiple-testing adjustment.
+Report each family, exact block matches, omitted power, extra
+dimensions, changed choices and performance at the larger prefix.
+True blocks use a relative power cutoff of $10^{-14}$ in diagnostics
+only. No true support or held-out performance informs selection.
+
+From the repository root with the project environment active, run
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+export PYTHONPATH="$PWD/src:$PWD"
+python -u "$p/check_space.py"
+python -u "$p/run_space.py" --out /tmp/space.json
+python "$p/space_summary.py" /tmp/space.json
+```
