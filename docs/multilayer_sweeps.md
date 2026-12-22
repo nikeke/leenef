@@ -1468,3 +1468,136 @@ can constrain unseen coefficients. All selection here occurs during
 fitting. The deployed predictor is one polynomial. The experiment
 does not demonstrate learned neural depth, scalability of subset
 enumeration or generalization beyond Gaussian polynomial tasks.
+
+## Idea F prediction-guided neuron selection (2026-12-22, off-protocol)
+
+The [design and commands](multilayer_rotated_axes.md#prediction-guided-selection-of-ordinary-neurons-off-protocol-design)
+were frozen at `5d8a738`. The [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/)
+contains `ordinary.json`, `ordinary.log`, `ordinary_summary.py` and
+`check_ordinary.py`. The numerical checks covered the empirical
+covariance, agreement with the analytical solver given exact moments,
+activation formulas, label shard merging and unchanged coefficients
+when the test inputs change.
+
+Use 4000 labeled examples and 64000 independent unlabeled inputs,
+with a 4000-input reference prefix as a stress test. Keep the earlier
+nine low moments and 32 Fourier probes for both stages. Only the
+polynomial control uses exact integrations. Ordinary neurons use
+reference estimates of the measurement map, activation means and
+scales, and measurement covariance. Reference inputs and computations
+are extra costs. The recorded timings cover the probe fit alone and
+support no end-to-end comparison.
+
+For the probe fits, Full V keeps all 34 features. Pick G chooses
+groups and fits using the probe correlations. Freeze keeps that
+choice and refits using uncertainty estimated from the first full
+prediction. Pick V also uses the fitted uncertainty to choose groups.
+All four use 42 labeled statistics including count. Ref ridge uses
+35 with a reference Gram. Ridge and Light use the training Gram and
+630 statistics, including count, with trace-scaled regularization
+of .01 and .000001, respectively.
+
+All 1152 rows were eligible with no deviations. The 36 rows for
+seeds 1160 and 1223 reproduced exactly except for timing. Stored
+hashes verified shared input and frequency draws within seed.
+Freeze and Pick V scores agreed in every unchanged case. Intervals
+are two-sided 90% Student intervals on 64 paired seed means,
+averaging equally across the relevant families within seed.
+
+### Substituting unlabeled inputs for integration
+
+The exact-map Pick V mean was .96587 on the eight Varied polynomial
+families. Relative matrix errors below use Frobenius norms. For
+the covariance error both calculations use the analytical Full G
+coefficients, normalized under their respective input laws.
+
+| Reference inputs | Map error | Gram error | Covariance error | Pick V | Difference from exact, 90% interval | Mean absolute cell change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4000 | .16376 | .05365 | .57571 | .90098 | −.06489 [−.07804, −.05174] | .06842 |
+| 64000 | .04174 | .01338 | .20974 | .96159 | −.00428 [−.00623, −.00233] | .00910 |
+
+The primary interval lay inside the planned ±.01 band. The empirical
+substitution incurred a measurable loss even though it passed the
+mean tolerance. A reference sample the size of the labeled stream
+performed considerably worse. At 64000 the direct reference decoder
+scored .84137 and the training-Gram Ridge and Light scored .99976
+and .99990. These results concern the eight polynomial families.
+
+### Ordinary activities on held-out inputs
+
+Mean clean test $R^2$ on 32000 independent inputs. Aligned averages
+absolute value, wave, bump and mixed. Between averages the three
+intermediate settings using the same axes. The last three rows
+are separate controls. All use 64000 reference inputs.
+
+| Family | Full V | Pick G | Freeze | Pick V | Ref ridge | Ridge | Light |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Aligned** | .97179 | .99203 | .99371 | .99443 | .98976 | .99903 | .99989 |
+| Absolute value | .97568 | .99176 | .99489 | .99628 | .98669 | .99863 | .99989 |
+| Wave | .97318 | .99233 | .99376 | .99383 | .99079 | .99929 | .99989 |
+| Bump | .96271 | .99475 | .99559 | .99592 | .99111 | .99885 | .99989 |
+| Mixed | .97558 | .98928 | .99062 | .99171 | .99046 | .99936 | .99989 |
+| **Between** | .68201 | .68964 | .66428 | .66579 | .83919 | .84632 | .85171 |
+| Bend at zero | .84163 | .85901 | .85179 | .85418 | .88837 | .90018 | .90196 |
+| Intermediate frequency | .92042 | .89515 | .88805 | .88993 | .96462 | .97130 | .97325 |
+| Peak at zero | .28398 | .31476 | .25301 | .25326 | .66458 | .66748 | .67991 |
+| Square | .96499 | .99414 | .99847 | .99847 | .97580 | .99843 | .99989 |
+| Dense | .96816 | .94530 | .95639 | .95777 | .98451 | .99889 | .99989 |
+| Rotated | .50566 | .46842 | .44217 | .45395 | .70796 | .71297 | .71841 |
+
+With only 4000 reference inputs, Pick V scored .98493 on Aligned
+and .65673 on Between. Ref ridge scored .98038 and .82871. More
+unlabeled data alone did little to close the gap on Between.
+
+### Paired contrasts at 64000 reference inputs
+
+The range in the last column omits one seed at a time.
+
+| Group | Contrast | Mean, 90% interval | Median | Omission range |
+|---|---|---:|---:|---:|
+| Aligned | Pick V minus Full V | +.02265 [+.02044, +.02485] | +.02080 | +.02193 to +.02291 |
+| Aligned | Pick V minus Pick G | +.00241 [+.00167, +.00315] | +.00164 | +.00210 to +.00248 |
+| Aligned | Freeze minus Pick G | +.00169 [+.00119, +.00218] | +.00132 | +.00148 to +.00173 |
+| Aligned | Pick V minus Freeze | +.00072 [+.00031, +.00113] | .00000 | +.00058 to +.00075 |
+| Aligned | Pick V minus Ref ridge | +.00467 [+.00417, +.00517] | +.00466 | +.00459 to +.00475 |
+| Between | Pick V minus Full V | −.01622 [−.03141, −.00104] | −.02691 | −.02087 to −.01366 |
+| Between | Pick V minus Pick G | −.02385 [−.04089, −.00681] | −.02188 | −.02697 to −.01766 |
+| Between | Freeze minus Pick G | −.02536 [−.03019, −.02052] | −.02493 | −.02655 to −.02423 |
+| Between | Pick V minus Freeze | +.00151 [−.01501, +.01803] | .00000 | −.00135 to +.00789 |
+| Between | Pick V minus Ref ridge | −.17340 [−.18927, −.15753] | −.16828 | −.17526 to −.16826 |
+
+**Decision.** Both planned screens passed on Aligned. Changing
+the selected groups improved 13 of the 15 changed predictions.
+The other 241 choices stayed fixed. A post hoc check against the
+generating groups gave 240/256 exact matches for Pick G and
+251/256 for Pick V. Light beat Pick V in all 256 cases.
+
+Neither screen passed on Between. Changing groups helped in 31
+of 51 changes, with an uncertain mean effect. The loss against
+Pick G was already present with the choices frozen. Ref ridge
+beat Pick V in 191/192 cases with fewer labeled sums. The peak
+at zero accounted for all 12 negative Pick V scores on Between.
+Even Light reached only .67991 on those peaks, yet the same
+candidate set supported substantially better predictions than
+the probe fit achieved.
+
+**Interpretation.** Let $c_*$ minimize population prediction error
+in the supplied span and $r=y-\phi^\top c_*$. Least squares gives
+$\mathbb E[\phi r]=0$. The generic probes instead see
+
+$$
+\mathbb E[g y] = A c_* + \mathbb E[g r].
+$$
+
+When the span misses part of the target, the last term can persist
+even with perfect integration. A fit that treats it as sampling
+noise can sacrifice prediction accuracy to match probes. This is
+one possible mechanism. These comparisons also change regularization
+and the measurement map, so they do not isolate that term. A direct
+test could use neuron activities themselves as the probes and hold
+the remaining rule fixed.
+
+The result establishes a limited transfer to nonpolynomial outputs
+on Gaussian inputs. The low measurements still include quadratics.
+The experiment supplies the neurons, their groups and the measurement
+bank. It learns no new centers, directions or layers.

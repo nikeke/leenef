@@ -74,6 +74,14 @@ refitting the same components and .96396 when the first prediction
 also guided the choice. Keeping all components led on targets
 using every block. These fits still assume the input law, a
 finite dictionary and dense model-based covariance calculations.
+The [ordinary neuron pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
+used unlabeled inputs to estimate the same relationships for fixed
+absolute-value, sinusoidal and Gaussian activities. With 4000 labels
+and 64000 reference inputs the selection rule reached .99443 when
+the chosen neuron settings were available. At intermediate centers
+and frequencies it averaged .66579 versus .83919 for a direct decoder
+using the reference Gram. The failure appeared even when keeping
+the first choice of groups fixed.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -898,7 +906,13 @@ others. These are proposals for discussion, not additional results.
 | Can we soften the choice of components? | The [component rule](multilayer_rotated_axes.md#choosing-polynomial-components-off-protocol-design) makes a hard decision among 127 options. Consider a mixture of their predictions or continuous block weights. | Compare against hard selection and the full fit. Include weak effects and fully occupied spaces. Account for solve cost as the number of groups grows. |
 | When can discovering structure compensate for limited measurements? | The hidden 4D control still leaves nine unmeasured directions even on the true harmonic support. A compositional model could couple these coefficients to observable terms. | Keep structural discovery and prediction from successive fits open. Test on matched sums and score predictions even when multiple structures agree. |
 
-**Proposed next test beyond polynomials.**
+**First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
+tested the proposal below. One open question is whether using the
+activities themselves as measurements can protect the best available
+approximation when the target falls outside their span. Compare the
+same uncertainty rule with generic and activity measurements, keeping
+a direct decoder as a reference. Another is whether a decoded signal
+can guide placement of a missing bend or peak.
 
 Can the first prediction guide a second fit when the candidate functions
 are ordinary neuron activities? The distinction between what we measure
