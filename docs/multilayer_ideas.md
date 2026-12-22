@@ -82,6 +82,12 @@ the chosen neuron settings were available. At intermediate centers
 and frequencies it averaged .66579 versus .83919 for a direct decoder
 using the reference Gram. The failure appeared even when keeping
 the first choice of groups fixed.
+[Measuring the activities themselves](multilayer_sweeps.md#idea-f-activity-measurements-2026-12-22-off-protocol)
+improved mean test $R^2$ on intermediate targets from .63601 to
+.76195 on fresh paired seeds. Keeping all neurons in the first
+activity fit reached .82957. For aligned targets, selection
+improved on the full fit. The next question is how to supply a
+missing feature while protecting a useful approximation.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -906,13 +912,23 @@ others. These are proposals for discussion, not additional results.
 | Can we soften the choice of components? | The [component rule](multilayer_rotated_axes.md#choosing-polynomial-components-off-protocol-design) makes a hard decision among 127 options. Consider a mixture of their predictions or continuous block weights. | Compare against hard selection and the full fit. Include weak effects and fully occupied spaces. Account for solve cost as the number of groups grows. |
 | When can discovering structure compensate for limited measurements? | The hidden 4D control still leaves nine unmeasured directions even on the true harmonic support. A compositional model could couple these coefficients to observable terms. | Keep structural discovery and prediction from successive fits open. Test on matched sums and score predictions even when multiple structures agree. |
 
+**Missing neurons and turnover.** The [selection, compression and
+replication notes](multilayer_paper_notes.md#25-cross-links-to-neuron-selection-compression-and-replication)
+suggest a fixed-width test. Start with the full decoder. Compare
+fresh proposals, residual-directed proposals and mutations of
+survivors, with equal candidate budgets and the same deletion
+criterion. Include a control that retains the original population.
+Separate moving offsets and directions from changing gains because
+the frequency task needs a different scale. Keep the intermediate
+settings hidden from the proposal process. Test held-out prediction
+even when the discovered neuron parameters differ from the teacher.
+Record any labeled replay needed to evaluate new activities.
+A separate question is whether a preliminary prediction can guide
+the mutations. Avoid giving only that arm more candidate evaluations.
+
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
-tested the proposal below. One open question is whether using the
-activities themselves as measurements can protect the best available
-approximation when the target falls outside their span. Compare the
-same uncertainty rule with generic and activity measurements, keeping
-a direct decoder as a reference. Another is whether a decoded signal
-can guide placement of a missing bend or peak.
+tested the proposal below. Its [follow-up](multilayer_sweeps.md#idea-f-activity-measurements-2026-12-22-off-protocol)
+tested using the activities as measurements.
 
 Can the first prediction guide a second fit when the candidate functions
 are ordinary neuron activities? The distinction between what we measure

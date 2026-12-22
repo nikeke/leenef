@@ -1601,3 +1601,114 @@ The result establishes a limited transfer to nonpolynomial outputs
 on Gaussian inputs. The low measurements still include quadratics.
 The experiment supplies the neurons, their groups and the measurement
 bank. It learns no new centers, directions or layers.
+
+## Idea F activity measurements (2026-12-22, off-protocol)
+
+The [design and commands](multilayer_rotated_axes.md#neuron-activities-as-measurements-off-protocol-design)
+were frozen at `d1d6e96`. See `activity.json`, `activity.log`,
+`activity_summary.py` and `check_activity.py` in the
+[pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/).
+This keeps the 34 ordinary neurons, seven groups, 127 choices and
+fitting rule fixed. Generic uses the previous 41 measurements.
+Matched uses the first 34. Activity measures the 34 standardized
+candidate activities themselves. Including count, these cost 42,
+35 and 35 labeled scalars. Ref ridge also costs 35. Ridge and
+Light use the actual training Gram and 630 statistics.
+The reference data and calculations are additional costs.
+
+Each seed has 4000 training examples, 64000 independent reference
+inputs with a 4000 prefix, and 32000 separate clean evaluation
+inputs. Calibration of the label noise uses a fourth stream.
+The three Between families place a bend, wave or peak between
+the supplied parameters on the same directions. Aligned averages
+four families using settings present in the bank. The remaining
+three families are controls. Decisions use the full reference set.
+All intervals are two-sided 90% Student intervals over 64 paired
+seed means, with equal family weights within group.
+
+All 640 rows were eligible with no deviations. Both boundary seeds
+reproduced all 20 rows exactly apart from timing. Hashes matched
+across families for shared draws. Freeze and Pick V scores were
+identical on every unchanged choice. Checks also covered merging
+uneven shards, the first-stage ridge identity and an independent
+QR projection for the residual diagnostic.
+
+### Predictions with 64000 reference inputs
+
+Mean clean test $R^2$. Generic and Matched show Pick V. The middle
+three columns use Activity. Full G fits all neurons using the reference
+Gram. Full V reweights that fit with predicted uncertainty. Pick V
+also selects a subset. Ref ridge uses the same activity sums as
+Activity. Its trace multiplier is .01 against .008585 for Full G.
+
+| Target | Generic | Matched | Full G | Full V | Pick V | Ref ridge | Ridge | Light |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Between** | .63601 | .62712 | .82957 | .82252 | .76195 | .82898 | .83616 | .84222 |
+| Bend at zero | .86331 | .86238 | .89575 | .89638 | .87946 | .89587 | .90794 | .90980 |
+| Intermediate frequency | .87941 | .86274 | .96402 | .96276 | .94487 | .96376 | .97042 | .97271 |
+| Peak at zero | .16531 | .15623 | .62893 | .60842 | .46153 | .62731 | .63012 | .64413 |
+| **Aligned** | .99303 | .99126 | .99044 | .99079 | .99714 | .99048 | .99897 | .99990 |
+| Absolute value | .99625 | .99547 | .98735 | .98801 | .99722 | .98742 | .99831 | .99990 |
+| Wave | .99269 | .98959 | .99162 | .99181 | .99746 | .99167 | .99928 | .99990 |
+| Bump | .99506 | .99321 | .99192 | .99189 | .99788 | .99186 | .99899 | .99990 |
+| Mixed | .98811 | .98677 | .99086 | .99145 | .99598 | .99096 | .99932 | .99990 |
+| Square | .99858 | .99836 | .97820 | .97507 | .99746 | .97863 | .99854 | .99990 |
+| Dense | .96420 | .94943 | .98582 | .98541 | .98149 | .98603 | .99888 | .99990 |
+| Rotated | .44632 | .38172 | .68653 | .67886 | .65699 | .68591 | .69167 | .69720 |
+
+With 4000 reference inputs, Generic, Activity Full G and Activity
+Pick V scored .63495, .81999 and .74929 on Between, and .98436,
+.98146 and .99438 on Aligned. At each reference size Generic had
+16 negative scores on Between, all for peaks. Activity Pick V had
+none across the ten families at either size.
+
+### Decisions and mechanism
+
+Contrasts below use Activity unless another measurement is named.
+The last column gives the range of means after omitting each seed.
+
+| Group | Contrast | Mean difference, 90% interval | Median | Omission range |
+|---|---|---:|---:|---:|
+| Between | Pick V minus Generic Pick V | +.12595 [+.10832, +.14357] | +.12518 | +.12250 to +.12862 |
+| Between | Pick V minus Matched Pick V | +.13483 [+.11645, +.15322] | +.13233 | +.13073 to +.13730 |
+| Between | Pick V minus Ref ridge | −.06703 [−.07745, −.05660] | −.05805 | −.06812 to −.06495 |
+| Between | Full V minus Full G | −.00705 [−.00867, −.00543] | −.00454 | −.00722 to −.00654 |
+| Between | Pick V minus Full V | −.06057 [−.07072, −.05041] | −.04988 | −.06150 to −.05845 |
+| Between | Pick V minus Pick G | −.01265 [−.02282, −.00247] | −.01015 | −.01517 to −.00998 |
+| Between | Freeze minus Pick G | −.01019 [−.01217, −.00821] | −.00732 | −.01038 to −.00971 |
+| Between | Pick V minus Freeze | −.00246 [−.01260, +.00768] | −.00049 | −.00505 to +.00028 |
+| Aligned | Pick V minus Generic Pick V | +.00411 [+.00333, +.00489] | +.00317 | +.00385 to +.00417 |
+| Aligned | Pick V minus Full V | +.00634 [+.00600, +.00669] | +.00596 | +.00626 to +.00638 |
+| Aligned | Pick V minus Pick G | +.00056 [+.00039, +.00072] | +.00032 | +.00051 to +.00058 |
+| Aligned | Freeze minus Pick G | +.00049 [+.00034, +.00063] | +.00031 | +.00044 to +.00051 |
+| Aligned | Pick V minus Freeze | +.000068 [+.000011, +.000125] | .00000 | +.000046 to +.000069 |
+
+**The overall screen failed.** Activity Pick V beat Generic in
+174/192 Between cases, but beat Ref ridge in only 13. Its lower
+endpoint against Ref ridge missed the −.01 tolerance. The three
+other primary conditions passed. Keeping the full activity bank
+gives a stronger approximation baseline here. Of the .06762 loss
+from Full G to Pick V, .00705 arose on reweighting the full fit
+and .06057 on switching to a subset under that weighting. The
+latter step changes both the included groups and shrinkage per
+coefficient.
+
+Between failed both selection checks. Refitting the first choice
+reduced the mean from .77460 to .76441. Changing groups helped
+30 of 74 changed cases. Aligned passed both checks. Refitting
+raised the mean from .99658 to .99707. Just four choices changed,
+all on the absolute value task, all improving the score. Treat
+that small incremental gain cautiously. Light outscored Activity
+Pick V in every Aligned and Between case.
+
+**Residual diagnostic.** Removing only the clean training residual
+orthogonal to the activity columns raised Generic Pick V on Between
+from .63601 to .77007, a gain of .13407 [+.11940, +.14873].
+On peaks the mean rose from .16531 to .51223. On Aligned the
+change was +.000003 [−.000015, +.000020]. The mean fraction of
+clean training power removed was .15167 on Between and .000014
+on Aligned. The original noise and test targets stayed fixed.
+This demonstrates sensitivity to that empirical residual. It does
+not attribute the entire difference between measurement systems to
+one cause. The diagnostic used clean labels and the training design
+and is unavailable from Generic sums alone.
