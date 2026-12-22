@@ -111,6 +111,11 @@ gave a repeatable gain over keeping 17 survivors flat after rotation.
 It still cost more accuracy to protect them. Keeping just four
 improved final predictions and nearly matched unrestricted flat
 continuation. Flat turnover with all examples throughout still led.
+[Letting mutations read one surviving neuron](multilayer_sweeps.md#idea-f-direct-activity-as-a-mutation-2026-12-22-off-protocol)
+allowed depth to emerge without a fixed first layer. The networks
+used these connections, yet unrestricted flat mutation fit better
+and predicted better on average after rotation. Offering fewer
+connections narrowed the gap.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -947,7 +952,7 @@ Keep the following questions separate.
 | What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
-| What should a second layer receive? | The [survivor pilot](multilayer_rotated_axes.md#composing-after-turnover-off-protocol-design) found that the protected activities retained more linearly accessible hidden signal than the contributions to the prediction. Try a single parent activity directly alongside a raw projection. Keep Whole and Parts as alternatives. | Score final predictions. Allow a parent to become replaceable when its last child leaves. Compare at full replay with the same width, proposal count and ordinary flat mutation. Account for any extra constraints on deletion. |
+| What should a second layer receive? | The [direct activity pilot](multilayer_rotated_axes.md#direct-activity-as-a-mutation-off-protocol-design) left the source of the training deficit open. Compare single activities, Whole and Parts with ordinary proposals at identical flat checkpoints. | Measure the value of one additional neuron before charging for deletion. Match raw templates and candidate counts. Choose on training data and score on independent examples. Keep the single population with temporary parent protection available for any promising proposal rule. |
 | Can a candidate earn the cost of its parents? | Treat the last user of a parent as responsible for the space released when the connection is removed. Contrast a choice of raw or decoded input for the same template with fixed proposal quotas. | Count every activation once, including shared parents. Preserve the flat option and test dependence by removing routes and refitting. Keep simple forwarding and signed contributions distinct. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)

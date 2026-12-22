@@ -2411,3 +2411,100 @@ uses it, and spend all 12 rounds on all 4000 examples. Compare
 with flat mutation and charge every dependency and proposal.
 This would test a simpler way to spend the same population on
 depth. Keep decoded predictions available for comparison.
+
+## Idea F direct activity as a mutation (2026-12-22, off-protocol)
+
+The [design](multilayer_rotated_axes.md#direct-activity-as-a-mutation-off-protocol-design)
+and implementation were frozen at `f6b07af`. See the
+[archives](../results/ml_gate/pilots/2026-12-21_rotated/direct/),
+`direct.log` and `graph_summary.py` in the
+[pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/).
+The driver completed two stages without deviations. Each contains
+64 seeds × 18 tasks. Source and data hashes, the decision path
+and one exact replay per stage excluding timing were verified.
+
+**Free** offers 34 ordinary Gain mutations per round. **Shallow**
+lets a mutation read one ordinary neuron's standardized activity
+alongside its raw input. **Recursive** lets it read any surviving
+neuron. Parents remain available to the output and become
+replaceable when their last child disappears. Every evolving arm keeps 34
+neurons and uses all 4000 training examples for all 12 rounds.
+The first round is ordinary. Numbers below count proposals with
+an extra input in each subsequent round. In the archives suffix
+`_2` means 17 and `_6` means six (the stride between slots).
+
+### Prediction and decisions
+
+Mean clean test $R^2$ over equally weighted seeds and tasks
+within group. The first stage used seeds 1672–1735. The second
+used 1736–1799 for a paired comparison of both proposal counts.
+
+| Stage | Group | Free | Shallow 17 | Recursive 17 | Shallow 6 | Recursive 6 |
+|---|---|---:|---:|---:|---:|---:|
+| First | Rotated | .85188 | .84504 | .84251 | — | — |
+| First | Shared | .86469 | .86130 | .85790 | — | — |
+| First | Between | .99644 | .99469 | .99456 | — | — |
+| First | Aligned | .99974 | .99974 | .99974 | — | — |
+| Second | Rotated | .85071 | .84271 | .84251 | .84813 | .84694 |
+| Second | Shared | .86248 | .86039 | .85824 | .86229 | .86181 |
+| Second | Between | .99674 | .99459 | .99421 | .99621 | .99615 |
+| Second | Aligned | .99974 | .99974 | .99974 | .99974 | .99974 |
+
+Each entry gives Recursive minus
+the listed comparator. Brackets give two-sided 90% Student
+intervals on the 64 within-seed means.
+
+| Stage, proposals | Rotated vs Free | Between vs Free | Rotated vs Shallow |
+|---|---:|---:|---:|
+| First, 17 | −.00937 [−.01179, −.00695] | −.00188 [−.00222, −.00155] | −.00253 [−.00507, +.00001] |
+| Second, 17 | −.00820 [−.01109, −.00531] | −.00253 [−.00299, −.00207] | −.00020 [−.00242, +.00201] |
+| Second, 6 | −.00376 [−.00620, −.00133] | −.00059 [−.00080, −.00037] | −.00119 [−.00380, +.00143] |
+
+All cleared the −.01 Between tolerance. All missed the required
+positive lower endpoint on Rotated. The first failure triggered
+the paired comparison. Six improved Rotated over 17 by .00443
+[.00222, .00665] on the same seeds, winning 43/64. It still lost
+to Free on average on each of sine, fold, cosine and pair. The
+driver stopped without confirmation. Shallow with six was
+inconclusive against Free at −.00258 [−.00538, +.00022].
+
+### What survived on Rotated?
+
+Means over 256 fitted Recursive networks per stage and setting.
+Depth counts extra edges from an ordinary activity. The last
+column gives the loss in test $R^2$ from stripping every edge
+and refitting the raw templates' decoder on training data.
+
+| Stage, proposals | Routed neurons | Distinct parents | Neurons at depth ≥2 | Mean max depth | Networks reaching depth ≥2 | Loss after stripping |
+|---|---:|---:|---:|---:|---:|---:|
+| First, 17 | 11.48 | 9.73 | 2.56 | 2.16 | 86.7% | .07587 |
+| Second, 17 | 11.70 | 9.79 | 2.75 | 2.21 | 89.8% | .07736 |
+| Second, 6 | 4.34 | 4.08 | .38 | 1.31 | 29.7% | .03328 |
+
+Removing the edges hurt all 64 seed averages in each comparison.
+The selected networks relied on those edges. A fresh population
+using only ordinary proposals still predicted better. This
+distinction matters when judging composition by ablation alone.
+
+**Post hoc training check.** Was the deficit visible during
+fitting? On each Rotated task compute
+$100(J_{\mathrm{Recursive}}/J_{\mathrm{Free}}-1)$ from the archived
+`train_objective` values and average the four percentages within
+seed. Positive values mean higher penalized training error.
+With 17 proposals it averaged +10.5% and +10.3% across the two
+stages (higher on 62 and 60 of 64 seeds). With six it averaged
++3.9% (43/64). This check had no role in the decision. The
+deficit was already present on the training objective. The
+experiment cannot separate weaker proposals, displaced ordinary
+mutations and constraints on deletion.
+
+### Decision
+
+Keep Free as the benchmark. Stop varying the fraction of random
+links for now. A useful next comparison would freeze the same
+flat population at several ages and ask what one more neuron
+can add. Offer the same raw templates alone, with a single
+activity, or with a decoded prediction. Measure marginal value
+before any deletion and score the training-selected additions
+on fresh examples. This separates proposal quality from the
+cost of maintaining dependencies in a population of fixed width.
