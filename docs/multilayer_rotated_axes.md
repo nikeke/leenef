@@ -994,3 +994,91 @@ python -u "$p/check_ordinary.py"
 python -u "$p/run_ordinary.py" --out /tmp/ordinary.json
 python "$p/ordinary_summary.py" /tmp/ordinary.json
 ```
+
+## Neuron activities as measurements (off-protocol design)
+
+Keep the preceding ten ordinary targets, fixed population, 127 choices,
+estimation rule, data sizes and paired streams. Use fresh seeds
+1224–1287. The primary question is whether measuring neuron activities
+improves predictions on Between, where the desired bends, frequencies
+and peaks lie between the supplied settings.
+
+For each reference size compute the same standardized training
+activities $X$ and reference activities $F$ for all methods. Compare
+three choices for the vector $g$ in the measurement map, label sums
+and covariance, with all outputs expressed in the same 34 features.
+
+| Measurements | Features | Labeled scalars including count |
+|---|---|---:|
+| Generic | Previous nine low terms plus 32 Fourier features | 42 |
+| Matched | Same nine terms plus the first 25 Fourier features | 35 |
+| Activity | All 34 standardized neuron activities | 35 |
+
+The activity measurements require fixed reference means and scales
+before accumulation. The full set of measurements remains available
+when fitting a subset. Keep Ref ridge, Ridge and Light from the
+previous experiment, with 35, 630 and 630 labeled statistics.
+The reference inputs and matrices are extra. No turnover, new neurons
+or adapted parameters enter this test.
+
+### Connection to an ordinary decoder
+
+For Activity, let $H=F^\top F/M$ and $b=X^\top y/n$.
+Then $A=H$ and $G=1.01H$. With nonsingular $H$, inserting these
+into the first fit on subset $S$ of size $q$ gives
+
+$$
+(c_G)_S=(H_{SS}+1.01q I/n)^{-1}b_S.
+$$
+
+The unselected coordinates vanish. Every column has reference mean
+square one. Thus Full G is Ref ridge with trace multiplier
+$1.01\times34/4000=.008585$ in place of .01. Check this algebra
+numerically. The subsequent fitted covariance changes the shrinkage
+and can also change the subset.
+
+### Clean residual diagnostic
+
+At 64000 reference examples, form the projection $P_X=XX^+$ with
+the earlier SVD tolerance. Require full column rank and check that
+$X^\top(I-P_X)y_{\mathrm{clean}}$ vanishes to numerical precision.
+Run a separate Generic fit with training labels
+
+$$
+y' = y - (I-P_X)y_{\mathrm{clean}}.
+$$
+
+This changes only the clean component orthogonal to the empirical
+training span. It retains the realized label noise and the Activity
+label sums. Score on the same original clean test targets. This
+diagnostic needs the full training design and privileged clean
+labels. Keep it out of estimator selection and all decisions. It
+tests sensitivity to the sample residual, including any centering
+offset. It cannot establish the size of a population bias by itself.
+
+### Exploratory decisions
+
+Use the same within-seed averages of paired clean test $R^2$ and
+two-sided 90% Student intervals across 64 seeds. Keep Aligned and
+Between separate. Use 64000 reference inputs for decisions, 4000
+as a stress test. Favor Activity Pick V if all four lower endpoints
+meet the following criteria.
+
+- On Between, exceed zero against both Generic and Matched Pick V.
+- On Between, exceed −.01 against Ref ridge.
+- On Aligned, exceed −.01 against Generic Pick V.
+
+The .01 tolerance is an exploratory practical choice in absolute
+$R^2$. Separately within each group, credit changing the subset
+if Activity Pick V has positive lower endpoints against Activity
+Freeze and Pick G. Check whether it beats Full V by the same
+criterion. Keep unchanged choices in all comparisons. Report
+the effect of refitting alone, medians, leave-one-seed-out means,
+changes of choice, negative scores and comparisons to the training
+Gram decoders. There is no multiple-comparison adjustment.
+
+```bash
+python -u "$p/check_activity.py"
+python -u "$p/run_activity.py" --out /tmp/activity.json
+python "$p/activity_summary.py" /tmp/activity.json
+```
