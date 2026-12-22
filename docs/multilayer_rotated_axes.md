@@ -1285,3 +1285,147 @@ python -u "$p/check_stopping.py"
 python -u "$p/run_stopping.py" --out /tmp/stopping.json
 python "$p/stopping_summary.py" /tmp/stopping.json
 ```
+
+## Competing for a second layer (off-protocol design)
+
+Can a useful second layer arise from the same survival rule as
+ordinary mutations? Give the learner the option to route a new
+neuron through an earlier prediction. Charge every neuron that
+produces that prediction to the same width limit. The choice is
+between depths one and two. We supply the possible wiring, so
+the test concerns the value of using it.
+
+### Populations and labels
+
+Use fresh seeds 1416–1479, the same 3D Gaussian inputs, 4000 noisy
+training labels, independent 32000-row calibration and 32000 clean
+test rows. Keep the original 34 neurons and Gain mutations. Order
+the original even indices first (zero-based), then the odd indices.
+This fixes the parent ordering across arms at initialization.
+The even 17 cover two square, five absolute-value, five sinusoidal
+and five Gaussian neurons. Each has its own input direction.
+In the arms with a frozen subset, retain those 17 in every OBS
+solve. Score deletions with the full Gram and remove only eligible
+neurons, using the same 10% batch size calculated on the whole
+current pool. Refit the final decoder on all 34 neurons together,
+including direct connections from the frozen subset. A population
+can remain completely flat.
+
+- **Initial** fits only the original population on 4000 labels.
+- **Free** evolves all 34 on all 4000 labels. **Free3** does so
+  on the last 3000 labels. **Locked** uses those same 3000 labels
+  but protects the first 17 neurons. All three are flat.
+- **Whole** and **Parts** fit the same joint ridge decoder on the
+  frozen neurons using only the first 1000 labels. The last 3000
+  labels drive turnover and the output decoder. This split avoids
+  showing a prediction its own fitting label during selection.
+  The prefix decoder and its normalization stay fixed throughout.
+- **Null Whole** and **Null Parts** repeat the corresponding
+  procedure after a common random permutation of the first 1000
+  labels, preserving the original inputs and all later labels.
+
+Center each fit's labels and standardize its activities on its
+own rows. Use the previous Light ridge policy throughout. No final
+refit uses the other split. The prefix readout uses 17 weights in
+addition to the output decoder. The comparison matches deployed
+neuron count and proposed neurons, with extra connections and
+computation for the two-layer option. It does not equalize time,
+storage or scalar operations. Free has more rows per replay.
+
+### Which mutations may survive?
+
+Every evolving policy proposes 34 neurons per round for 12 rounds
+with full replay of its selection rows. All slots inherit a raw
+direction, offset, gain and type by the Gain rule, including when
+the parent is itself composed. Routing is drawn anew. Use common
+random draws for mutations, angles and signs by seed, round and
+slot. Center quantiles index each arm's own selection rows.
+
+Round one uses only plain mutations. In the four arms with a
+prefix decoder, each later round offers 17 plain and 17 composed
+proposals, half of each activation type. For a centered prefix
+prediction $z$, let $z_k$ be the contribution from activation type
+$k$ in that same joint readout, so $z=\sum_k z_k$. Whole sets
+$s_k=1$. Parts draws four independent random signs per composed
+slot. With $v=\sum_k s_k z_k$, a composed neuron emits
+
+$$
+\phi\left(g\left[\cos(\theta)(x^\top e-o)
+ +\sin(\theta)\frac{v}{\mathrm{sd}_{\mathrm{prefix}}(v)}\right]\right),
+\qquad \theta\sim U[-\pi/2,\pi/2).
+$$
+
+The decoder output excludes its constant intercept. The standard
+deviation uses divisor 1000. The plain case has $\theta=0$.
+All candidates enter the same pool and compete by the previous
+greedy batch OBS rule with incumbent fallback. The output uses a
+single evaluation of each protected neuron for both paths.
+
+Add **Plain Whole** and **Plain Parts** as diagnostic refits. After
+selection, restore the raw templates of all survivors by setting
+$\theta=0$. Refit standardization and the output on the same 3000
+rows, keeping every survivor. Require a positive lower endpoint
+for the original minus the corresponding refit to infer dependence
+on the deployed connections. The raw templates were selected with
+the routes active. Use Locked and Free for independent flat searches.
+
+Use the full 12-round paths for the primary analysis. Separately
+apply the previous 99th-percentile start check on the common first
+plain proposals and last 3000 rows, with Initial as fallback. This
+guard is a secondary readout of the same experiment for Locked and
+the composed arms. Count the first batch even on a rejection.
+A test that sees only plain proposals could miss a useful composition.
+
+### Tasks and decisions
+
+Retain the ten ordinary families. Add four paired targets with
+shared and rotated directions. Restrict the previous dense teacher
+to the same even 17 centered activities. Let $h$ be this sum scaled
+to unit calibration RMS, and $l,r$ its separately scaled sums from
+the first two and last two activation types. Use the following four
+links, centering each on calibration inputs.
+
+- $\sin(1.5h)$
+- $|h+0.5|$
+- $\cos(1.5h)$
+- $l+r+lr$
+
+Shared deliberately supplies the correct hidden span. Rotated applies
+the identical functions to the previous unknown orthogonal rotation
+of the input, retaining the same scales and centering constants. The
+two halves need not be independent. Even links need not erase all
+marginal information. No latent values, teacher weights or family
+labels enter the learner. Give each target independent-of-input
+Gaussian noise at .1 of its own calibration RMS using one shared
+standardized noise draw per seed.
+
+Report paired two-sided 90% Student intervals over 64 seed means,
+weighting the four links equally within each group. This exploratory
+screen uses no multiplicity correction. Assess Shared and Rotated
+separately, with Whole as the simple primary rule and Parts as an
+extension.
+
+1. Credit a supervised contribution if the lower endpoints against
+   both Locked and the corresponding permuted-label arm exceed zero.
+2. For a gain at the common neuron and label budget, additionally
+   require a positive lower endpoint against Free. Report Free3 to
+   separate the cost of protecting neurons from using fewer rows.
+3. Credit routing the contributions separately only with a positive
+   lower endpoint for Parts minus Whole. Report the individual links,
+   the fraction of populations using depth and the mean number of
+   composed neurons. Survival alone cannot establish a gain.
+4. Check transfer separately on the original Between targets, asking
+   whether the lower endpoint against Free exceeds −.01. Report the
+   guarded Aligned score versus Initial, guard counts, the original
+   controls and the cost of the split. A gain on Shared alone is a
+   feasibility result.
+
+Use the previous directory and environment. The checks use separate
+seeds outside the comparison.
+
+```bash
+python -u "$p/check_compose_prune.py"
+python -u "$p/check_compose.py"
+python -u "$p/run_compose.py" --out /tmp/compose.json
+python "$p/compose_summary.py" /tmp/compose.json
+```
