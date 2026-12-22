@@ -2508,3 +2508,105 @@ activity, or with a decoded prediction. Measure marginal value
 before any deletion and score the training-selected additions
 on fresh examples. This separates proposal quality from the
 cost of maintaining dependencies in a population of fixed width.
+
+## Idea F one extra neuron before pruning (2026-12-22, off protocol)
+
+[Design and commands](multilayer_rotated_axes.md#one-extra-neuron-at-a-frozen-population-off-protocol)
+frozen at `be524af`. Under `results/ml_gate/pilots/2026-12-21_rotated/`,
+see `additions/{first,repeat}.json`, `additions.log` and
+`addition_summary.py`. Both panels contain 64 seeds × 20 tasks
+with three checkpoints per row. The gate identity is
+`722816f2433ab2fe9c5347d638cdaf72367580d5`. A separate audit
+regenerated data hashes for all seeds, checked source hashes and
+branch decisions and replayed seeds 1864 and 1928 exactly except
+timing. A quoting error interrupted the watcher. The single
+runner continued without restart. No design deviations.
+
+### Can an extra input improve a single addition?
+
+Yes on the four Rotated links after ordinary evolution. At each
+age, each arm selected the best one of 34 matched templates on
+noisy training data, then refit the output. No deletion. Changes
+below are mean clean test $R^2$ relative to the frozen 34 neurons.
+
+| Seeds | Rounds | Frozen score | Raw | Single activity | Whole prediction | Signed parts | Null whole | Null parts |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1864–1927 | 0 | .577570 | +.044344 | +.038509 | +.042364 | +.044251 | +.022852 | +.032499 |
+| | 4 | .791244 | +.006496 | +.007549 | +.017130 | +.011144 | +.004539 | +.006765 |
+| | 12 | .851874 | +.002847 | +.003672 | +.009644 | +.005822 | +.002437 | +.003336 |
+| 1928–1991 | 0 | .550335 | +.044097 | +.038428 | +.048846 | +.049261 | +.023117 | +.032623 |
+| | 4 | .776725 | +.007298 | +.008168 | +.016952 | +.011012 | +.004680 | +.006436 |
+| | 12 | .838276 | +.003258 | +.003760 | +.010749 | +.006192 | +.002745 | +.003439 |
+
+The registered comparisons average ages 4 and 12 and all four
+links within seed. Brackets are paired two-sided 90% Student
+intervals across 64 such means. Wins count positive seed means.
+
+| Difference | First [interval] | Wins | Repeat [interval] | Wins |
+|---|---:|---:|---:|---:|
+| Single − Raw | +.000939 [.000525, .001353] | 42 | +.000686 [.000305, .001066] | 40 |
+| Whole − Raw | +.008716 [.007799, .009632] | 63 | +.008572 [.007534, .009610] | 63 |
+| Whole − Null Whole | +.009899 [.008996, .010801] | 64 | +.010138 [.009161, .011116] | 63 |
+| Parts − Raw | +.003812 [.003164, .004459] | 61 | +.003324 [.002499, .004149] | 57 |
+| Parts − Null Parts | +.003432 [.002762, .004103] | 59 | +.003664 [.002856, .004472] | 59 |
+
+**Decision.** All three routes passed, triggering the independent
+repeat. All three passed again. Stop as planned without testing
+half angles. Whole had the largest mean gain. It improved on the
+frozen fit by .013387 and .013851 against .004671 and .005278 for
+Raw, averaged over the decision cells. Its advantage over Raw
+was largest on cosine and sine and positive on average on all
+four links on each panel. The effect depends on the task and age.
+Whole trailed Raw on the three Between tasks at every age on
+both panels. Adding any neuron slightly hurt Aligned on average.
+The nulls permute intermediate labels after the bank is learned.
+
+This isolates the value of one training-selected addition at
+width 35. It does not explain how much of the earlier fixed-width
+deficit came from protecting parents, displacing ordinary mutations
+or making several additions together. Single, the closest analogue
+to the preceding graph experiment, gave the smallest advantage.
+
+### A hard case with a small known solution
+
+For Rings, a periodic function of standardized squared radius $h$
+is the entire target. Visible Rings adds $h$ directly. Compare
+the original 34-neuron trajectory after 12 rounds, one extra
+neuron from Whole, and separate diagnostic architectures. Oracle
+uses the supplied exact four-neuron composition. Index fits a
+quadratic prediction and feeds it through 28 periodic features,
+refitting all 34 outputs. Shuffle permutes only the first fit's
+labels. Alignment is squared correlation of that unpermuted first
+prediction with $h$ on test data. All remaining columns report
+mean test $R^2$.
+
+| Task | Panel | Flat | +1 Whole score | Quadratic | Index | Shuffle | Oracle | Alignment |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Rings | First | .21207 | .22545 | .00481 | .18805 | −.72561 | .99999 | .84616 |
+| Rings | Repeat | .21048 | .22692 | .00508 | .09878 | −1.51392 | .99999 | .82937 |
+| Visible Rings | First | .56349 | .62968 | .45174 | .94900 | −.10249 | .99999 | .99840 |
+| Visible Rings | Repeat | .55979 | .62276 | .45098 | .93110 | −.23209 | .99999 | .99830 |
+
+**Post hoc checks.** On Visible Rings, Index beat Flat on 63/64
+seeds per panel with medians .97161 and .96821. On Rings the
+corresponding counts were 37 and 33. The medians were .25453
+and .21227, with minima −1.94917 and −2.24060. Shuffle reached
+−21.51120 on one repeat seed. Negative scores include all
+failures. A good mean alignment can coexist with poor prediction
+through an oscillatory link.
+
+The first quadratic fit predicted Visible Rings less accurately
+than the flat population, yet closely tracked the variable needed
+by the next layer. A useful intermediate representation can be
+a mediocre stand-alone predictor. This architecture was designed
+for the challenge. Visibility also changes the target variance
+and absolute noise. Neither the failure of every shallow model
+nor automatic discovery of the architecture follows.
+
+**Next question.** Can training data identify a useful intermediate
+prediction among several simple choices? Compare the full prediction
+with predictions restricted to feature groups under the same outer
+map and neuron budget, with a training-only selection criterion.
+Keep both shell tasks and add unknown quadratic forms. Preserve
+the separate question of whether repeated additions justify the
+cost of keeping their inputs.

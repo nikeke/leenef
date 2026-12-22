@@ -116,6 +116,17 @@ allowed depth to emerge without a fixed first layer. The networks
 used these connections, yet unrestricted flat mutation fit better
 and predicted better on average after rotation. Offering fewer
 connections narrowed the gap.
+[Adding just one neuron before pruning](multilayer_sweeps.md#idea-f-one-extra-neuron-before-pruning-2026-12-22-off-protocol)
+gave a different result. At the same evolved flat checkpoints,
+using the current prediction beat raw proposals by .00872 and
+.00857 in rotated test $R^2$ on two panels. Single activities and
+signed contributions gave smaller gains. A separate challenge
+with a periodic function of squared radius and a direct radial
+term favored an engineered quadratic prediction followed by
+Fourier features at the same width as flat evolution. Removing
+the direct term left that two-stage fit unreliable. Discovering
+the intermediate variable and paying for dependencies remain
+distinct problems.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -952,7 +963,7 @@ Keep the following questions separate.
 | What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
-| What should a second layer receive? | The [direct activity pilot](multilayer_rotated_axes.md#direct-activity-as-a-mutation-off-protocol-design) left the source of the training deficit open. Compare single activities, Whole and Parts with ordinary proposals at identical flat checkpoints. | Measure the value of one additional neuron before charging for deletion. Match raw templates and candidate counts. Choose on training data and score on independent examples. Keep the single population with temporary parent protection available for any promising proposal rule. |
+| Which prediction should become an input? | [One extra neuron](multilayer_rotated_axes.md#one-extra-neuron-at-a-frozen-population-off-protocol) favors Whole on evolved Rotated banks. The shell challenge suggests that restricting the first predictor can expose a useful variable. | Put the same outer functions on full and restricted predictions. Choose by downstream benefit using only training data. Test unseen quadratic forms, with and without a visible linear path. Keep raw additions, Whole and shuffled intermediate labels. |
 | Can a candidate earn the cost of its parents? | Treat the last user of a parent as responsible for the space released when the connection is removed. Contrast a choice of raw or decoded input for the same template with fixed proposal quotas. | Count every activation once, including shared parents. Preserve the flat option and test dependence by removing routes and refitting. Keep simple forwarding and signed contributions distinct. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
