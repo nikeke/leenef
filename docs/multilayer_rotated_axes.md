@@ -850,3 +850,21 @@ python -u "$p/check_space.py"
 python -u "$p/run_space.py" --out /tmp/space.json
 python "$p/space_summary.py" /tmp/space.json
 ```
+
+### Independent repeat of the selection comparison
+
+The first 20 seed means gave a wide interval for Pick V against
+Freeze. Two unusually large gains motivated one independent repeat.
+Keep the rule, all eight Varied families, 4000 examples and 32 probes
+fixed. Use 160 fresh seeds 1000–1159, eight times the first sample
+size to reduce the expected standard error by a factor of $\sqrt{8}$
+at equal variance. Use only these new seeds for the repeat decision.
+Require both paired 90% Student intervals (159 degrees of freedom)
+against Freeze and Pick G to lie above zero. Report the median,
+seed win and tie counts and leave-one-seed-out range to check for
+rare large effects. No early stopping or further sample extensions.
+
+```bash
+python -u "$p/repeat_space.py" --out /tmp/repeat.json
+python "$p/repeat_space.py" --summary /tmp/repeat.json
+```
