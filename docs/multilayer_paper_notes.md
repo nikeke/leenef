@@ -109,7 +109,7 @@ energy, with exact exceptional ties. For cyclic Gaussian trees
 a fixed random sinusoidal probe separates the finite list of distinct
 functions almost surely. No finite-sample, runtime or novelty claim.
 
-### 2.5 Cross-links to the neuron-selection and compression work
+### 2.5 Cross-links to neuron selection, compression and replication
 
 Branches `research/neuron-selection` and `research/compression`
 (`docs/research_ledger.md`, `docs/neuron_selection_notes.md` there; item
@@ -129,6 +129,40 @@ Reusable primitives: tag `selection-core` (`src/leenef/selection.py`:
 exact saliency and pruning from statistics, residual-moment proposals).
 They work from `(A^T A, A^T Y)` for any target, hence also for a hidden
 target.  Not merged into `multi-layer`.
+
+**Proposals for missing neurons.** In `research/neuron-selection`
+at `d94f42d`, ledger items P26 and P37–P38 distinguish mutation in
+predictive coding, its proposed transfer to supervised learning and
+further evolutionary ideas. For fixed regularization the exact increase
+in the optimized ridge objective after deleting neuron $i$ with
+decoder row $d_i$ is $\lVert d_i\rVert^2/[(A^\top A+\lambda I)^{-1}]_{ii}$
+for activity matrix $A$ and ridge strength $\lambda$. This is a
+single-deletion score. Using it to prune a batch is greedy. Exchanging
+neurons also requires a way to obtain label and cross moments for
+the new activities. The old bank's sums cannot generally supply them.
+
+On `research/compression` at `53d97bb`, see
+`docs/compression_sweeps.md`, Probe 17 and CT-3. The registered
+CT-2 comparison of turnover at 200 against a random 800 succeeded
+on four of five families. Probe 17 separately found that mutation of
+survivors beat fresh proposals in ten of ten comparisons, improving
+ideal codelength by .004–.12 bits per symbol. This is exploratory
+coding evidence. CT-3 specifies a normalized direction perturbation
+of scale .3 and moves the offset 30% toward a sampled projection,
+retaining the parent's gain. A supervised test with a missing
+frequency would need to distinguish this proposal from one that
+also changes gain. Compare with fresh proposals and residual-directed
+growth at equal width and proposal count. Count replay or additional
+measurement costs.
+
+On `research/replication` at `a0c1611`, `docs/replication_notes.md`
+documents the B0 frozen teacher interface for MLPs, a CNN and a
+forest. P11–P12 in the neuron-selection ledger distinguish direct
+score regression, directed replication, locating ReLU hinges by
+querying a teacher, and access to a neural teacher’s weights. These are different information budgets.
+The scaffold supplies a way to test them. It establishes no recovery
+result. Keep a fixed-data comparison separate from one where the
+learner may request new labels at chosen inputs.
 
 ## 3. What the paper can currently say
 
