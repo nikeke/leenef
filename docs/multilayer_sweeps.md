@@ -1292,3 +1292,121 @@ On harmonic targets generated without imposing a tree, Poly won
 Even at 256000 examples Poly averaged .091790 against .303163
 for Direct with an ambient cubic. A better weighting of the
 available measurements did not recover the omitted direction.
+
+## Idea F choosing polynomial components (2026-12-22, off-protocol)
+
+The [design](multilayer_rotated_axes.md#choosing-polynomial-components-off-protocol-design)
+and implementation were frozen at `872b740`. The [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/)
+contains `space.json`, `space.log` and `space_summary.py`. All 720
+rows from seeds 950–969 were eligible. Inputs and probes matched
+across paired 3D families. The 72 rows for seeds 950 and 969
+reproduced exactly except for timing. Checks covered Gaussian
+integration, polynomial projections, the previous predictor,
+merging shards, rescaling labels and the profile likelihood.
+All experiments here used CPU float64 and four threads.
+
+The same 32 probes and low moments support a choice among 127
+subsets of seven polynomial blocks. Pick G chooses and fits using
+feature correlations alone. Freeze keeps that choice and refits
+with uncertainty from a preliminary full prediction. Pick V uses
+that uncertainty for both choice and fit. Comparing Pick V to
+Freeze measures the effect of changing the subset under the same
+final fitting rule. Changing the number of coefficients also changes
+shrinkage per coefficient.
+
+### First sample
+
+Mean clean population $R^2$ across eight Varied and seven Original
+families, each weighted equally within its group. Direct measures
+all 34 coefficients separately in 3D, using 35 sums including count
+versus 42 for the probe bank. It differs from the earlier direct
+harmonic cubic. Poly is the earlier two-solve harmonic predictor.
+
+| Method | Varied 4000 | Varied 64000 | Original 4000 | Original 64000 |
+|---|---:|---:|---:|---:|
+| Plain | .17774 | .94770 | .12881 | .92779 |
+| Weighted | .65326 | .98088 | .78832 | .98556 |
+| Full I | .86830 | .97443 | .87366 | .97476 |
+| Full G | .78679 | .97511 | .85520 | .98385 |
+| Full V | .90058 | .98661 | .91719 | .99139 |
+| Pick G | .90954 | .98025 | .95504 | .99851 |
+| Freeze | .94508 | .98524 | .97027 | .99941 |
+| Pick V | .96639 | .99681 | .98890 | .99941 |
+| Poly | .22952 | .24483 | .99061 | .99941 |
+| Direct | .82736 | .98968 | .87328 | .99358 |
+
+At 4000 examples the raw full design reached condition number 339.
+Plain yielded 33 negative scores on Varied. Shrinkage alone (Full I)
+removed all 33. Pick V reached .95 in 126/160 cases and had minimum
+.66485. The intervals below use the 20 seed means of the paired
+differences, including unchanged choices. They are two-sided 90%
+Student intervals.
+
+| Group at 4000 | Contrast | Mean difference | Interval |
+|---|---|---:|---:|
+| Varied | Pick V minus Full V | +.06582 | [+.05734, +.07429] |
+| Varied | Pick V minus Pick G | +.05686 | [+.03316, +.08055] |
+| Varied | Freeze minus Pick G | +.03555 | [+.02630, +.04479] |
+| Varied | Pick V minus Freeze | +.02131 | [−.00348, +.04610] |
+| Original | Pick V minus Freeze | +.01863 | [+.01265, +.02461] |
+| Original | Pick V minus Poly | −.00171 | [−.00305, −.00036] |
+
+The first screen favored selecting a subset over retaining all
+components. Refitting alone accounted for a substantial gain.
+The planned test of improving selection itself was inconclusive.
+On Varied, changing subsets helped 25 times, hurt 11 times and made
+no difference 124 times. Seeds 953 and 967 contributed unusually
+large gains of .26565 and .11118 averaged over the eight families.
+On Original the lower endpoint against Poly missed the −.001
+tolerance. Keep Poly as the reference when its assumptions hold.
+
+### Where the first fit changed the prediction
+
+Scores below use 4000 examples unless specified. Exact counts
+are out of 20 and compare the selected blocks to the generating
+blocks. A true block with tiny power can be expensive to estimate.
+
+| Family | Full V | Freeze | Pick V | Exact G → V | Pick V at 64000 |
+|---|---:|---:|---:|---:|---:|
+| Linear | .95823 | .99945 | .99945 | 20 → 20 | .99998 |
+| Quadratic | .94839 | .99799 | .99799 | 18 → 18 | .99987 |
+| Trace cubic | .90561 | .99844 | .99847 | 19 → 20 | .99992 |
+| Cubic | .90622 | .97468 | .99068 | 17 → 20 | .99936 |
+| Quadratic + cubic | .92605 | .96315 | .98671 | 11 → 17 | .99930 |
+| Linear + quartic | .88133 | .92759 | .95026 | 13 → 19 | .99568 |
+| Quartic | .77702 | .88243 | .94398 | 11 → 18 | .99515 |
+| All degrees | .90176 | .81694 | .86362 | 15 → 9 | .98523 |
+| Dense tree | .91666 | .98055 | .99037 | 14 → 20 | .99949 |
+| Generic | .92786 | .98630 | .98737 | 18 → 19 | .99949 |
+| Tie A | .93763 | .98620 | .99255 | 17 → 20 | .99955 |
+| Tie B | .93161 | .98177 | .99270 | 16 → 20 | .99951 |
+| Near | .90297 | .95293 | .98740 | 6 → 20 | .99927 |
+| Reflection A | .90300 | .95250 | .98740 | 6 → 20 | .99927 |
+| Reflection B | .90058 | .95162 | .98451 | 8 → 19 | .99926 |
+| Weak | .95821 | .99567 | .99620 | 0 → 0 | .99936 |
+| Random harmonic | .92033 | .98187 | .98427 | 17 → 19 | .99941 |
+| Hidden 4D | .36004 | .40502 | .35208 | 4 → 1 | .59514 |
+
+Across Varied, G → V changed exact matches from 124 to 141 of
+160, mean omitted power from .02442 to .00418 of the total,
+and excess dimensions from .581 to .031. At 64000 the counts
+were 146 → 157. Across Original, the corresponding values at
+4000 were 85 → 138 of 140, .00498 → zero and 1.607 → .050.
+At 64000 the counts were 138 → 139.
+
+- **A useful omission.** On Weak, all 20 Pick V fits retained
+  the linear and harmonic quadratic terms and omitted the true
+  cubic. It carried .00126 of total power on average. Pick V
+  beat Poly in 18/20 cases (.99620 versus .99366). At 64000
+  examples Poly led .99958 to .99936.
+- **A costly omission.** When every block mattered, Pick V lost
+  to Full V in 10/20 cases and tied in nine. On seed 965 it
+  removed both harmonic cubic and harmonic quartic terms, reducing
+  the score from .87281 to .66485.
+- **Missing information.** In 4D the true 54-dimensional support
+  had measurement rank 45 on every seed. The teacher component
+  orthogonal to the measured rows on that support carried .22434
+  of the power on average. Even at 64000, Pick V averaged .59514,
+  Freeze .60304 and Poly .06833. Direct attained .97780 with 70
+  stored scalars versus 47. A stronger structural assumption could
+  still predict parts invisible to this linear measurement map.
