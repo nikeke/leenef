@@ -103,6 +103,7 @@ accuracy / `R^2`, 5 seeds.
 | Ordinary neuron selection, seeds 1160–1223 | [Idea F neuron pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol), `results/ml_gate/pilots/2026-12-21_rotated/ordinary.json` | With 4000 labels and 64000 independent reference inputs, choosing and fitting groups reached .99443 on aligned neurons and .66579 on intermediate centers and frequencies. Direct reference-Gram ridge reached .98976 and .83919. Both selection screens passed only on aligned targets. Gaussian inputs and supplied groups. |
 | Neuron activity measurements, seeds 1224–1287 | [Idea F activity pilot](multilayer_sweeps.md#idea-f-activity-measurements-2026-12-22-off-protocol), `results/ml_gate/pilots/2026-12-21_rotated/activity.json` | On intermediate targets, measuring the candidate neurons raised selected mean test $R^2$ from .63601 to .76195. The full first-stage decoder reached .82957 with the same 35 labeled statistics. The tolerance against reference ridge failed. Selection helped on aligned targets. The projection diagnostic used clean labels. |
 | Fixed-width neuron turnover, seeds 1288–1351 | [Idea F turnover](multilayer_sweeps.md#idea-f-fixed-width-neuron-turnover-2026-12-22-off-protocol), `results/ml_gate/pilots/2026-12-21_rotated/growth.json` | On intermediate targets, mean test $R^2$ rose from .84762 with the original 34 neurons to .98894 with fresh proposals and .99640 with gain mutation. Each method used 12 rounds of 34 proposals and full labeled replay. Neither residual guidance test passed. Every active method lost slightly to the original fit on all aligned cases. No depth claim. |
+| Starting and stopping turnover, seeds 1352–1415 | [Idea F stopping](multilayer_sweeps.md#idea-f-deciding-when-to-evolve-2026-12-22-off-protocol), `results/ml_gate/pilots/2026-12-21_rotated/stopping.json` | A partial F check of the first 34 proposals gave zero false starts in 64 aligned seeds and retained all 192 intermediate gains. Repeating the check helped the weakest blends but missed the graded tolerance at .20. Both use labeled replay. The validation rule lost accuracy on intermediate waves. |
 
 **Theory, not a panel:** [Rotated axes](multilayer_rotated_axes.md)
 gives a population reconstruction argument and a dense example. Three
@@ -156,6 +157,25 @@ frequency would need to distinguish this proposal from one that
 also changes gain. Compare with fresh proposals and residual-directed
 growth at equal width and proposal count. Count replay or additional
 measurement costs.
+
+**When to replace neurons.** The most relevant caution from the
+neuron-selection ledger is N40. In exploratory compression runs,
+resuming turnover on a transferred bank after only a few hundred
+examples hurt on all four synthetic sources. N38 also found that
+spacing out turnover early lost to freezing later. These results
+motivate measuring the value of a change before accepting it. The
+[supervised stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design)
+asks whether candidate responses help explain residuals. P9 and P41
+ask different questions about Bayesian evidence and charging the
+description cost of a change. Our pilot uses neither criterion.
+
+Keep the other proposals distinct. P4 and P6 let new units collect
+evidence on later observations and fit residuals by cohort. P22
+suggests a uniform reservoir for replay. P38 would adapt mutation
+scale to survival or combine parents. P39 would retain an archive
+of useful discarded neurons. Frozen transfer (P25), resuming
+turnover under drift versus forgetting alone (P27) and actual
+coding (P30) belong to the other track. A static supervised trial cannot settle them.
 
 On `research/replication` at `a0c1611`, `docs/replication_notes.md`
 documents the B0 frozen teacher interface for MLPs, a CNN and a

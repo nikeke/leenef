@@ -93,9 +93,13 @@ then allowed full labeled replay. On intermediate targets a fixed
 reached .98894 and survivor mutation including gains reached .99640.
 Varying sinusoidal gains helped the wave target. Neither tested
 residual-guided proposal rule beat its controls. Every growth arm
-slightly hurt every aligned case. The open questions are when to
-stop, how to reduce replay, and how to carry useful discoveries
-forward into another layer.
+slightly hurt every aligned case.
+[Testing the first batch of mutations](multilayer_sweeps.md#idea-f-deciding-when-to-evolve-2026-12-22-off-protocol)
+then protected the original fit on all 64 aligned seeds while
+retaining the full gain on all 192 intermediate cases. Repeated
+checks stopped too early on some mixtures. The open questions
+include how much adaptation a detectable residual warrants, how
+to reduce replay and what a second layer can gain.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -929,7 +933,7 @@ Keep the following questions separate.
 
 | Question | Candidate mechanism | Discriminating check |
 |---|---|---|
-| When should the original bank survive? | Check candidate gains on independent training rows or require predictive agreement across shards before accepting growth. | Include both missing features and already adequate banks. Count the cost of withholding data. Track intermediate cases with small systematic residuals. |
+| What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
 | Does a second layer gain from the discoveries? | Let the next population encode a decoded intermediate prediction as well as the original inputs. | Compare to more turnover in the same layer at matched width and replay cost. Use held-out prediction to score alternatives, keeping fit decisions separate. |

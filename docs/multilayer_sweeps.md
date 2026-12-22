@@ -1848,3 +1848,138 @@ rotated control improved from .73050 to .97793 under Gain. This is
 evidence for adapting a fixed-width single layer with replay on these
 Gaussian problems. It supplies no comparison with a wider unpruned
 layer at matched cost and establishes no depth advantage.
+
+## Idea F deciding when to evolve (2026-12-22, off-protocol)
+
+The [design and commands](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design)
+were fixed at `1fce1da`. The [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/)
+contains `stopping.json`, `stopping.log`, `stopping_summary.py`,
+`check_stopping.py` and `check_turnover_f.py`. This is a supervised
+experiment with stationary Gaussian inputs in three dimensions.
+The [earlier turnover pilot](#idea-f-fixed-width-neuron-turnover-2026-12-22-off-protocol)
+motivated the choice of mutation rule and the tolerances.
+
+All predictions deploy 34 neurons. The full-data trajectory uses the
+same 4000 noisy labels at each round. Start checks whether the first
+34 proposed neurons can explain some of the current residual after
+accounting for their additional degrees of freedom. If so, it runs
+all 12 rounds. Stop repeats the check before every round, ending on
+the first failure. The test concerns an expanded span of up to 68
+neurons. The actual model still has to discard half the pool.
+Only the first check uses a population independent of label noise.
+
+Split and Validate use a second trajectory evolved with 3200 labels.
+Split takes its last snapshot. Validate uses the other 800 noisy
+labels to choose the earliest snapshot within two paired standard
+errors of the best validation MSE. Both refit on 4000 labels.
+The clean test set of 32000 examples per seed enters only the final
+evaluation. All methods share inputs and standardized noise within
+seed. Each graded group adds a missing bend, wave or peak at the
+listed strength to the corresponding aligned target, scaling each
+component to unit calibration RMS before addition.
+
+### Results
+
+All 1216 rows from 64 seeds (1352–1415) and 19 targets were eligible.
+All dataset hashes matched regenerated tensors. Replaying the first
+and last seeds reproduced the rows exactly apart from elapsed time.
+The run used four CPU workers with two threads each and float64.
+The table gives mean clean test $R^2$. The first four columns are
+fixed snapshots of the full-data path.
+
+| Target | Initial | Four | Eight | Twelve | Start | Stop | Split | Validate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Aligned | .999908 | .999791 | .999759 | .999740 | .999908 | .999908 | .999770 | .999908 |
+| Between | .840070 | .987800 | .994338 | .996075 | .996075 | .996066 | .996308 | .994537 |
+| Bend at zero | .910983 | .991995 | .996128 | .997388 | .997388 | .997361 | .997450 | .997003 |
+| Intermediate wave | .971717 | .992220 | .995089 | .995984 | .995984 | .995982 | .996141 | .992052 |
+| Peak at zero | .637509 | .979185 | .991796 | .994854 | .994854 | .994854 | .995333 | .994554 |
+| Added .025 | .999809 | .999779 | .999750 | .999730 | .999816 | .999838 | .999752 | .999815 |
+| Added .075 | .999040 | .999719 | .999719 | .999715 | .999719 | .999718 | .999711 | .999645 |
+| Added .20 | .994203 | .999365 | .999563 | .999601 | .999601 | .999522 | .999570 | .999331 |
+| Square | .999907 | .999776 | .999739 | .999716 | .999907 | .999907 | .999750 | .999907 |
+| Dense | .999908 | .999853 | .999835 | .999829 | .999908 | .999908 | .999805 | .999907 |
+| Rotated | .701920 | .941875 | .969378 | .977257 | .977257 | .977257 | .977648 | .972286 |
+
+Start and Stop make the same decision at generation zero. The
+following counts include every case, even when generation zero
+wins. Rounds give the mean generation selected. Batches count the
+distinct batches of candidates a rule needs to inspect, including
+the one that causes it to stop. Validate always inspects 12.
+
+| Group | Cases | Start and Stop kept zero | Start rounds / batches | Stop rounds / batches | Validate kept zero | Validate rounds |
+|---|---:|---:|---:|---:|---:|---:|
+| Aligned | 256 | 256 | 0 / 1 | 0 / 1 | 256 | 0 |
+| Between | 192 | 0 | 12 / 12 | 11.80 / 11.88 | 2 | 7.71 |
+| Added .025 | 192 | 117 | 4.69 / 5.30 | .44 / 1.44 | 180 | .07 |
+| Added .075 | 192 | 14 | 11.13 / 11.20 | 1.77 / 2.77 | 97 | 1.03 |
+| Added .20 | 192 | 0 | 12 / 12 | 4.79 / 5.74 | 17 | 2.72 |
+| Square | 64 | 64 | 0 / 1 | 0 / 1 | 64 | 0 |
+| Dense | 64 | 64 | 0 / 1 | 0 / 1 | 63 | .03 |
+| Rotated | 64 | 0 | 12 / 12 | 12 / 12 | 0 | 8.88 |
+
+Even a decision to stay put requires measuring 34 new activities on
+all 4000 rows. For comparability this harness computes both complete
+paths and evaluates each full-data proposal twice, once for the
+diagnostic and once inside the unchanged growth step. No timing
+comparison follows from the batch counts.
+
+### Decisions
+
+Use paired differences in $R^2$ with 90% Student intervals over 64
+seed means. Each of Start, Stop and Validate kept every Aligned
+fit, giving exact ties with Initial. The first statistic is shared
+up to rounding across the four Aligned targets because the original
+span absorbs each signal and the noise vectors differ only by a
+scale factor. There were **zero false starts in 64 seeds**. A
+zero-width interval on the observed ties cannot quantify future
+risk.
+
+| Between comparison | Mean difference | 90% interval |
+|---|---:|---:|
+| Start minus Initial | +.156006 | [+.148044, +.163968] |
+| Stop minus Initial | +.155996 | [+.148035, +.163958] |
+| Validate minus Initial | +.154467 | [+.146437, +.162497] |
+| Start minus Twelve | 0 | [0, 0] |
+| Stop minus Twelve | −.0000095 | [−.0000171, −.0000019] |
+| Validate minus Twelve | −.001539 | [−.002009, −.001068] |
+| Split minus Twelve | +.000232 | [−.000066, +.000531] |
+| Validate minus Split | −.001771 | [−.002116, −.001426] |
+
+**Start and Stop passed protection and retention.** Start chose
+Twelve in all 192 Between cases. Stop ran all 12 rounds in 177,
+giving up a small amount of accuracy within the .0005 tolerance.
+Validate failed retention. Its loss was concentrated in the wave
+family. The final snapshot of the very same split path scored
+.996141 there versus .992052 for Validate. Withholding labels alone
+does not explain the loss. This comparison evaluates the specific
+two-standard-error choice among snapshots.
+
+For the graded screen, the table gives **lower endpoints** of
+paired 90% intervals in millionths of $R^2$. Each entry must exceed
+−50. Each group averages the three corresponding families within
+seed.
+
+| Added | Start vs Initial | Start vs Twelve | Stop vs Initial | Stop vs Twelve | Validate vs Initial | Validate vs Twelve |
+|---|---:|---:|---:|---:|---:|---:|
+| .025 | +.76 | +80.93 | +24.77 | +100.98 | +2.38 | +77.60 |
+| .075 | +635.85 | +2.11 | +635.62 | −5.57 | +563.31 | −84.76 |
+| .20 | +5101.23 | 0 | +5025.44 | −92.05 | +4829.39 | −300.42 |
+
+**Only Start passed the graded screen.** Stop improved on Start at
+.025 by .00002199 [+.00001738, +.00002660]. At .20 it stopped after
+4.79 rounds on average and lost .00007944 [−.00009205, −.00006683].
+A failed batch can end the process while later rounds would still
+improve prediction.
+
+A descriptive check of the two endpoints explains why blanket
+admission can still be costly. At .025, Twelve beat Initial in
+48/192 cases. Start detected 47 of those but also chose Twelve in
+28 cases that lost. At .075 it detected all 135 improvements and
+chose Twelve in another 43 cases that lost. Of those 43, 40 were
+waves. At .20 all 192 cases benefited and Start chose Twelve in
+all of them. These use clean test scores only for interpretation.
+Detecting a real missing component and deciding how much evolution
+it warrants remain separate problems. The evidence covers one
+layer with labeled replay, Gaussian noise and related synthetic
+tasks. It leaves both replay reduction and depth open.
