@@ -5,7 +5,7 @@ living design note for the multi-layer effort: ideas, their status, and
 the decisions taken.  Execution logs and results go elsewhere once
 experiments exist.
 
-**Status (2026-12-21):** G1 supported A on multi-index tasks but not
+**Status (2026-12-22):** G1 supported A on multi-index tasks but not
 both claims for B or the unified rule. G2 found matched-width gains
 on images but no passes against double width. Neither gate establishes
 a width-equivalence bound. E and F have exploratory evidence only.
@@ -57,9 +57,23 @@ removed tree discovery from the estimator. At 4000 examples and 32
 probes, fitting a preliminary polynomial and using its predicted
 measurement covariance in the final solve averaged $R^2=.99118$
 versus .98959 with tree weighting on the same fresh draws. Both
-solves reuse the same additive sums. The harmonic output space
-is still supplied. The pilot leaves open how to learn the useful
-function space and how to scale the covariance calculation.
+solves reuse the same additive sums. That comparison supplied
+the harmonic output space.
+The [component selection pilot](multilayer_sweeps.md#idea-f-choosing-polynomial-components-2026-12-22-off-protocol)
+allowed all Gaussian polynomial degrees one through four. A first
+prediction estimated measurement uncertainty for a choice among
+127 subsets of seven rotation-invariant blocks. On the seven tree
+families at 4000 examples it recovered the generating blocks in
+138/140 cases and scored .98890 against .99061 with the harmonic
+space given. On weak interactions it omitted a real cubic on every
+seed and beat the supplied-space reference on 18/20. The score
+of the final function remains the objective.
+On eight varied 3D families, the independent 160-seed repeat
+averaged .89706 using feature correlations alone, .95020 after
+refitting the same components and .96396 when the first prediction
+also guided the choice. Keeping all components led on targets
+using every block. These fits still assume the input law, a
+finite dictionary and dense model-based covariance calculations.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -881,7 +895,8 @@ others. These are proposals for discussion, not additional results.
 | Can one recognize linear populations before fitting ratios? | Rows of the augmented matrix $[m\mid M]$ with a zero diagonal in $M$ are proportional within a true linear group. Compare row directions or rank-one residuals without dividing by tiny $m_i$. | Test signed and near-null loadings, and separate mixed groups from oversplitting. Null rows have no direction. Check whether membership and prediction improve together. |
 | Can we detect when to abstain or change estimators? | Look for weak marginal signal relative to pair energy or disagreement across shards. Retain direct quadratic decoding as a fallback; use context-conditioned higher moments when marginal signals disappear. | Contrast weak roots, product twins and irrelevant inputs. The two-moment bank cannot recover information it discarded: context probes must be accumulated ahead of time or require replay. |
 | What survives outside an axis-aligned product law? | Separate rotations that mix true groups from skewed dependent inputs and overlapping fixed leenef activities. Whitening is not independence. | First isolate which identity breaks: zero within-group moments, common external profiles or the variance recursion. Compare to known-group controls before using a neural front end. |
-| Can the preliminary fit help when the function space is unknown? | The [two-solve estimator](multilayer_rotated_axes.md#estimating-the-weights-without-a-tree-off-protocol-design) uses the same supplied harmonic basis twice. Test a broader basis and measure what the uncertainty weighting contributes. | Keep the probe budget and draws paired. Include targets outside the harmonic class and compare with the same enlarged space without reweighting. Check conditioning and the cost of the dense covariance. |
+| Can we soften the choice of components? | The [component rule](multilayer_rotated_axes.md#choosing-polynomial-components-off-protocol-design) makes a hard decision among 127 options. Consider a mixture of their predictions or continuous block weights. | Compare against hard selection and the full fit. Include weak effects and fully occupied spaces. Account for solve cost as the number of groups grows. |
+| When can discovering structure compensate for limited measurements? | The hidden 4D control still leaves nine unmeasured directions even on the true harmonic support. A compositional model could couple these coefficients to observable terms. | Keep structural discovery and prediction from successive fits open. Test on matched sums and score predictions even when multiple structures agree. |
 
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write

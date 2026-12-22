@@ -1410,3 +1410,61 @@ At 64000 the counts were 138 → 139.
   Freeze .60304 and Poly .06833. Direct attained .97780 with 70
   stored scalars versus 47. A stronger structural assumption could
   still predict parts invisible to this linear measurement map.
+
+### Independent repeat
+
+The [repeat plan](multilayer_rotated_axes.md#independent-repeat-of-the-selection-comparison)
+and `repeat_space.py` were frozen at `2cbc35c`. Before launch the
+runner reproduced all 24 Varied cells at 4000 for seeds 950,
+953 and 969 except for timing. The repeat uses only seeds 1000–1159
+and the same eight Varied families, with no pooling of the first
+sample. See `repeat.json` and `repeat.log`.
+
+All 1280 rows were eligible. The 16 rows for the first and last
+seed reproduced exactly except for timing. Training inputs and
+frequencies matched across families. Whenever the chosen subsets
+agreed, Freeze and Pick V had identical scores and errors.
+There were no protocol deviations in either sample.
+
+| Method at 4000 | Mean $R^2$ | Pick V minus method, 90% interval | Median paired difference | Positive / tied seeds | Range of means omitting one seed |
+|---|---:|---:|---:|---:|---:|
+| Full V | .90267 | +.06129 [+.05864, +.06394] | +.05979 | 160 / 0 | +.06092 to +.06162 |
+| Pick G | .89706 | +.06691 [+.05666, +.07715] | +.04397 | 152 / 0 | +.06401 to +.06747 |
+| Freeze | .95020 | +.01377 [+.00836, +.01917] | +.00063 | 91 / 24 | +.01227 to +.01417 |
+| Pick V | .96396 | | | | |
+
+The remaining means were −.36163 for Plain, .64545 for Weighted,
+.86960 for Full I, .77819 for Full G, .21227 for Poly and .83878
+for Direct. Selection with the fitted covariance changed 327/1280
+decisions, improving prediction in 222 of those cases. Exact block
+matches increased from 973 to 1123. Mean omitted power fell from
+.01532 to .00493 and mean excess dimensions from .809 to .047.
+
+| Family | Full V | Freeze | Pick V | Exact G → V out of 160 |
+|---|---:|---:|---:|---:|
+| Linear | .96257 | .99948 | .99939 | 158 → 156 |
+| Quadratic | .94511 | .99648 | .99735 | 134 → 150 |
+| Trace cubic | .89598 | .99871 | .99869 | 158 → 158 |
+| Cubic | .89906 | .98148 | .98975 | 129 → 155 |
+| Quadratic + cubic | .92371 | .97346 | .98664 | 98 → 139 |
+| Linear + quartic | .89120 | .90350 | .94065 | 93 → 143 |
+| Quartic | .79659 | .88758 | .92594 | 84 → 147 |
+| All degrees | .90717 | .86091 | .87331 | 119 → 75 |
+
+**Decision.** Both lower endpoints in the independent selection
+test exceeded zero. The preliminary prediction helped choose the
+components for the next fit on average, given this dictionary,
+working likelihood and mix of targets. Of the mean .06691 gain
+over Pick G, .05314 came from refitting and .01377 from changing
+the subset. The latter contrast had a much smaller median. The
+largest mean gains from changing the subset came on the two
+families with quartics and no quadratic or cubic terms.
+
+Keep both research directions open. Pick V is a useful reference
+when the order is unknown. Full V still led when all blocks mattered,
+and the supplied Poly space retained an edge on the original trees.
+The 4D control gives a reason to study whether compositional structure
+can constrain unseen coefficients. All selection here occurs during
+fitting. The deployed predictor is one polynomial. The experiment
+does not demonstrate learned neural depth, scalability of subset
+enumeration or generalization beyond Gaussian polynomial tasks.
