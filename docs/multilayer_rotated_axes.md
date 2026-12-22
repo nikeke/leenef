@@ -868,3 +868,129 @@ rare large effects. No early stopping or further sample extensions.
 python -u "$p/repeat_space.py" --out /tmp/repeat.json
 python "$p/repeat_space.py" --summary /tmp/repeat.json
 ```
+
+## Prediction-guided selection of ordinary neurons (off-protocol design)
+
+Can the previous choice of components work when we only have
+examples of the input law? Can we then replace the polynomial outputs
+with ordinary fixed neuron activities? Change these assumptions in
+separate steps. Keep the previous Gaussian inputs, the same $g$
+(nine linear and quadratic terms plus 32 mixed Fourier features),
+and all 127 choices among seven groups.
+
+### An unlabeled reference sample
+
+On $M$ independent reference inputs let $U$ contain rows of $g$
+and $F$ rows of the 34 candidate features $\phi$. Replace the exact
+map and first working covariance by
+
+$$
+\widehat A=U^\top F/M,\qquad G=1.01\,U^\top U/M.
+$$
+
+Use the preceding working likelihood unchanged. Evaluate its full
+$G$ fit on the reference inputs, giving $z=F c/\mathrm{RMS}(F c)$.
+With $D=\mathrm{diag}(z) U$ and $d$ the vector of column means of
+$D$, use
+
+$$
+V_* = (D^\top D+0.01\, U^\top U)/M-dd^\top.
+$$
+
+Only the products receive the covariance mean correction. A
+vanishing prediction falls back to $G$. The covariance ignores
+sampling error in the map and uncertainty in the first fit. The
+same reference inputs supply all expectations. A poor preliminary
+fit can systematically miss parts of the target.
+
+**Polynomial check.** Retain the eight Varied targets, orthonormal
+Hermite coordinates, projectors and exact population scoring.
+Compare with the analytical estimator on the same draws. Check
+relative Frobenius errors for $A,G,V_*$, evaluating both covariance
+rules at the same exact-map Full G coefficients, each normalized by
+its own prediction RMS. Score the actual two-stage empirical fit
+separately, starting from its own Full G coefficients.
+
+**Ordinary neurons.** Center and scale each candidate activity
+using only its reference mean and population SD on the reference
+sample. Groups are supplied by activation and parameter setting.
+Columns within and across groups can be correlated. The prior still
+assigns equal variance to each selected coefficient. The expected
+power of a prior draw is one at unit scale. The same function can
+have similar approximations using different groups.
+
+| Activation | Groups | Neurons per group | Gain | Centers along each encoder |
+|---|---:|---:|---|---|
+| Square | 1 | 4 | 1 | 0 |
+| Absolute value | 2 | 5 | 1 | −.7, +.7 |
+| Cosine plus sine | 2 | 5 | 1.25, 2.5 | 0 |
+| Gaussian bump | 2 | 5 | 2 | −.7, +.7 |
+
+Draw independent standard Gaussian directions normalized to unit length
+for each type, sharing directions within a pair of groups. To construct
+targets only, subtract the analytical Gaussian means from the activities.
+Normalize one Gaussian decoder draw per group to unit norm and divide
+the sum over active groups by the square root of their count. Reuse
+directions and weights across related targets.
+
+- **Aligned** averages four targets. Three use both groups of one
+  type (absolute value, sinusoid or bump). Mixed uses the negative
+  absolute-value center, high frequency and positive bump center.
+  Empirical centering can introduce a constant offset.
+- **Between** places the bend or bump at zero or uses frequency
+  1.875 on the same directions and with the first decoder of that
+  type. These three settings are absent from the candidate set.
+- **Controls** use the square group, all seven groups, or the sum
+  of the three intermediate functions divided by $\sqrt{3}$ after
+  a shared independent orthogonal rotation of the inputs.
+
+### Costs and comparisons
+
+All probe methods use 42 labeled statistics including count.
+Compare the previous Plain, Weighted, Full I/G/V, Pick G, Freeze
+and Pick V arms. Also fit three single-layer decoders on the same
+candidate activities. Ref ridge uses 35 labeled statistics, counting
+the activity-label sums and count. It uses $n F^\top F/M$ in place
+of the training Gram. Ridge and Light use the actual training Gram,
+630 packed statistics including count. Use trace-scaled regularization
+of .01 for both ridge methods and .000001 for Light to estimate the
+quality achievable within the supplied span. Reference storage and
+computation are extra. The pilot retains the reference activities and
+probes to evaluate $V_*$ after fitting. Labeled rows need no replay.
+
+### Sampling and decisions
+
+Freeze before viewing seeds 1160–1223. Use 4000 training examples,
+a separate reference set of 64000 with a nested 4000 stress test,
+and independent standard Gaussian streams. Share inputs, noise
+draws and probe directions within seed. Independent noise has SD
+.1 times clean RMS, estimated for neuron targets on a separate
+32000-input calibration draw. Score neuron predictions against
+clean targets on a further 32000 independent inputs using test
+variance around the test mean. No held-out scores select features
+or regularization.
+
+Average paired differences across families within seed, then use
+two-sided 90% Student intervals across 64 seed means. Decisions use
+the large reference sample only. For polynomial substitution require
+the interval for empirical minus exact Pick V to lie inside
+$[-.01,.01]$ in mean $R^2$. This exploratory tolerance is about
+a quarter of the previous mean error. Report mean absolute cell
+changes to check cancellation.
+
+Judge Aligned and Between separately. Favor the overall rule if
+Pick V has positive lower endpoints against Full V and Pick G.
+Credit changing the choice if its lower endpoints against Freeze
+and Pick G are both positive. Include unchanged choices. Report
+Freeze against Pick G, changed choices, seed medians, ranges after
+omitting one seed and direct decoder comparisons. Compare to the
+ordinary ridge fits even if a screen passes. There is no correction
+for multiple comparisons. All decisions remain exploratory.
+
+With the environment and pilot directory variable above, run
+
+```bash
+python -u "$p/check_ordinary.py"
+python -u "$p/run_ordinary.py" --out /tmp/ordinary.json
+python "$p/ordinary_summary.py" /tmp/ordinary.json
+```
