@@ -1082,3 +1082,98 @@ python -u "$p/check_activity.py"
 python -u "$p/run_activity.py" --out /tmp/activity.json
 python "$p/activity_summary.py" /tmp/activity.json
 ```
+
+## Fixed-width neuron turnover (off-protocol design)
+
+Can changing the available neurons help where selecting groups of
+the original neurons failed? Keep the previous ten ordinary target
+families, initial 34 neurons, Gaussian streams and noise rule. Use
+fresh seeds 1288–1351, 4000 labeled training inputs and 32000
+independent clean test inputs. The teacher alone uses the separate
+32000-input noise calibration sample. Score the final function
+after 12 rounds. No held-out score chooses a round or a proposal.
+
+### Common fit and survival
+
+Allow full labeled replay. Fit an unpenalized intercept by centering
+the labels and standardize each activity on the training sample
+with divisor $n$. No external reference sample is needed. Use the
+Light decoder throughout, with trace-scaled ridge multiplier
+$10^{-6}$. Every standardized column has squared norm 4000, so
+the ridge strength is .004 even after deletion. Compare within
+this experiment since the previous pilot centered on reference
+inputs without fitting an intercept.
+
+Keep the original fit unchanged as Initial. Each active arm evaluates
+34 new neurons per round against all training inputs. Pool them with
+the current 34, then use the refit version of Optimal Brain Surgeon
+(OBS) pruning from the neuron-selection branch. For design $A$,
+ridge solution $d$ and $B=(A^\top A+.004I)^{-1}$, the increase in
+the minimized penalized sum of squares from deleting neuron $i$
+alone is $d_i^2/B_{ii}$. Remove the lowest-scoring 10% rounded down,
+at least one and at most the number still to remove. Refit and
+repeat until 34 remain. Ties remove earlier indices first. A batch
+is a greedy approximation. Keep the incumbent if the reduced fit
+fails to improve its training objective. The budget per active arm
+is 408 new neuron evaluations per example, or 48000 training row
+visits after initialization, with additional work for proposals,
+pruning and refitting.
+
+### Proposals
+
+Every round supplies four square, ten absolute-value, ten sinusoidal
+and ten Gaussian neurons. Within each type draw parents uniformly
+with replacement from the bank before growth. If a type disappears,
+use its initial slots as parents and count the fallback. Share
+random innovations across arms and target families by seed, round
+and slot. Let $u=z/\|z\|$ for an isotropic normal vector $z$ and
+$\rho=.3$. Centers are offsets along a unit direction. Where gains
+vary multiply the source gain by $\exp(\rho Z)$ with independent
+standard normal $Z$ and clip to $[.25,6]$. Pure gain changes vanish
+after standardizing square and absolute-value neurons.
+
+- **Fresh** draws $e'=u$ and $o'=x_c^\top e'$ from a uniform
+  training row, varying sinusoidal and Gaussian gains around the
+  initial slot gains.
+- **Mutate** adapts CT-3 to fixed proposal counts per type. Use
+  $e'=(e+\rho u)/\|e+\rho u\|$ and
+  $o'=(1-\rho)o+\rho x_c^\top e'$ with inherited gain.
+- **Frequency** adds gain variation to sinusoidal mutations only.
+  **Gain** varies both sinusoidal gains and Gaussian inverse widths.
+- **pHd** changes only the Fresh directions. For centered inputs
+  $x_i$ and current training residuals $r_i$, form
+  $H=\sum_i r_i x_i x_i^\top/n$. Normalize $|H|^{1/2}z$ using
+  the spectral absolute value. Fall back to $u$ when the Frobenius
+  norm of $H$ is at most $10^{-10}$ times residual RMS.
+- **Guided** changes only the Gain center sampling probabilities
+  to be proportional to $|r_i|$, uniform if all vanish. **Shuffled**
+  randomly permutes the weights across inputs before sampling.
+  These arms use the same uniform quantiles. As populations diverge
+  they also acquire different residuals.
+
+### Decisions
+
+Use paired differences in clean test $R^2$ averaged within seed
+and two-sided 90% Student intervals across 64 seed means. Favor Gain
+if the lower endpoints against both Initial and Fresh exceed zero
+on Between, and the lower endpoint against Initial on Aligned
+exceeds −.01. Check the gain mechanism separately with Frequency
+minus Mutate on the intermediate wave and Gain minus Frequency on
+the intermediate peak. For residual guidance require positive
+lower endpoints on Between against both Gain and Shuffled. Test
+pHd against Fresh on Between. Report Mutate against Fresh and Gain
+against Mutate, the separate families, training objective and
+admissions. These screens are exploratory with no multiplicity
+adjustment. A descriptive similarity check averages the largest
+squared test correlation with any final activity for each of the
+five missing teacher terms, independent of their decoder weights.
+It has no role in fitting or decisions.
+
+Use the previous pilot directory and environment. The runner uses
+four two-thread workers and one atomic results writer.
+
+```bash
+python -u "$p/check_growth.py"
+python -u "$p/run_growth.py" --out /tmp/growth.json
+python "$p/growth_summary.py" /tmp/growth.json
+```
