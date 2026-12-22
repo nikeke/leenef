@@ -1177,3 +1177,111 @@ python -u "$p/check_growth.py"
 python -u "$p/run_growth.py" --out /tmp/growth.json
 python "$p/growth_summary.py" /tmp/growth.json
 ```
+
+## When to evolve a population (off-protocol design)
+
+Can a preliminary fit decide when to leave the population alone and
+when to stop replacing neurons? Keep the preceding Gain method,
+34 neurons and at most 12 rounds. Use fresh seeds 1352–1415 with
+the same ten families, 4000 noisy labels, independent calibration and
+32000 clean test examples. Add nine graded tasks. For each of the
+absolute value, wave and bump targets, divide both the aligned and
+corresponding missing-feature function by their respective calibration
+RMS. Add .025, .075 or .20 times the second to the first. Calibrate
+noise to .1 times each resulting RMS, sharing the same standardized
+noise across all 19 tasks. These are correlated comparisons. None of
+the fits receives the noise scale, teacher, calibration set or task ID.
+
+### Two questions for the same candidate pool
+
+For each full-data round, compare the spans of the current activities
+and the pooled old and proposed activities *before* OBS selection.
+Compute the drop in unregularized squared residuals per added independent
+direction, divided by pooled residual variance. For centered data with
+activity ranks $r$ and $s$ and residual sums of squares $L$ and $M$,
+use
+
+$$
+F = \frac{(L-M)/(s-r)}{M/(n-1-s)}.
+$$
+
+Compute these projections by QR and small singular value decompositions.
+Retain singular values above $10^{-12}\sqrt{n}$ for standardized
+old activities and then for proposals after removing the old span.
+Fail the run on an undefined statistic.
+
+Require a value above the 99th percentile of $F_{s-r,n-1-s}$.
+The first proposals depend on inputs and independent draws alone.
+Under a correct initial span and independent Gaussian errors of
+constant variance this gives a nominal 1% false start rate for a
+fixed design of the assumed rank. In particular, the four Aligned
+functions are all in the initial span. The shared noise, up to scale,
+gives identical first statistics in exact arithmetic. Count distinct
+seeds with false starts. With no false starts a zero-width paired
+interval records a sample tie and gives no bound on future losses.
+Later generations have used the
+labels for selection. The cutoff then serves as a heuristic. A
+useful expanded span also need not survive pruning. Prediction always
+uses the original ridge policy, including for the initial fit.
+
+- **Start** applies the check once. Keep generation zero on failure,
+  otherwise run all 12 rounds.
+- **Stop** checks every round, keeping the current fit on the first
+  failure, before pruning. It can stop at any generation from 0 to 12.
+- **Initial**, **Four**, **Eight** and **Twelve** keep the corresponding
+  unconditional full-data snapshots. The experiment computes the
+  complete path to compare these rules. Start and Stop use only their
+  respective prefixes. Count the inspected batches including the
+  failing one, even when zero generations are used. Each batch
+  requires 34 proposed activities on 4000 inputs. The diagnostic
+  itself adds work. The comparison harness recomputes these same
+  activities for OBS on the full path so it can use the previous
+  implementation unchanged. Counts describe distinct batches the
+  rule would inspect, with no measured speedup claim.
+
+### Independent validation control
+
+Evolve on the first 3200 rows, fixing the path without access to the
+remaining 800. Evaluate all 13 snapshots on the remaining noisy
+labels. **Validate** keeps the earliest snapshot within two paired
+standard errors of the lowest validation MSE. For each comparison
+use the sample standard deviation of per-example squared error
+differences divided by the square root of 800. This is a selection
+heuristic with repeated comparisons. **Split** uses generation 12
+from this same path, to show the cost of withholding data during
+selection. Both refit the chosen fixed activities, standardization,
+intercept and decoder on all 4000 rows. Validate always requires the
+whole path. A generation-zero choice always deploys Initial.
+
+### Decision rules
+
+Treat Start and Stop as separate exploratory screens. Use paired
+two-sided 90% Student intervals across the 64 seed means of clean
+test $R^2$ differences, equally weighting families within each group.
+Require all of the following for protection and retention.
+
+- Keep generation zero in at least 95% of Aligned cases and a lower
+  endpoint above −.00001 against Initial there. This allows about a
+  tenth of the previous Initial error.
+- On Between, require a positive lower endpoint against Initial and
+  a lower endpoint above −.0005 against Twelve. This allows about a
+  seventh of the previous Twelve error.
+
+Report the same comparisons for Validate. For a separate check of
+weak effects, require a lower endpoint above −.00005 against **both**
+Initial and Twelve at **each** of the three added strengths. This
+tolerance is about half the previous Aligned error. Report each
+strength even if the joint check fails, also the three controls,
+snapshot means, frequency of retaining generation zero and the
+number of rounds. No multiplicity adjustment or general stopping
+claim. A useful decision to start need not imply a useful decision
+to stop early.
+
+Use the preceding environment and directory. Run the checks first.
+
+```bash
+python -u "$p/check_turnover_f.py"
+python -u "$p/check_stopping.py"
+python -u "$p/run_stopping.py" --out /tmp/stopping.json
+python "$p/stopping_summary.py" /tmp/stopping.json
+```
