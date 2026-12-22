@@ -86,8 +86,16 @@ the first choice of groups fixed.
 improved mean test $R^2$ on intermediate targets from .63601 to
 .76195 on fresh paired seeds. Keeping all neurons in the first
 activity fit reached .82957. For aligned targets, selection
-improved on the full fit. The next question is how to supply a
-missing feature while protecting a useful approximation.
+improved on the full fit.
+[Fixed-width turnover](multilayer_sweeps.md#idea-f-fixed-width-neuron-turnover-2026-12-22-off-protocol)
+then allowed full labeled replay. On intermediate targets a fixed
+34-neuron layer scored .84762. Fresh proposals with OBS selection
+reached .98894 and survivor mutation including gains reached .99640.
+Varying sinusoidal gains helped the wave target. Neither tested
+residual-guided proposal rule beat its controls. Every growth arm
+slightly hurt every aligned case. The open questions are when to
+stop, how to reduce replay, and how to carry useful discoveries
+forward into another layer.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -914,17 +922,17 @@ others. These are proposals for discussion, not additional results.
 
 **Missing neurons and turnover.** The [selection, compression and
 replication notes](multilayer_paper_notes.md#25-cross-links-to-neuron-selection-compression-and-replication)
-suggest a fixed-width test. Start with the full decoder. Compare
-fresh proposals, residual-directed proposals and mutations of
-survivors, with equal candidate budgets and the same deletion
-criterion. Include a control that retains the original population.
-Separate moving offsets and directions from changing gains because
-the frequency task needs a different scale. Keep the intermediate
-settings hidden from the proposal process. Test held-out prediction
-even when the discovered neuron parameters differ from the teacher.
-Record any labeled replay needed to evaluate new activities.
-A separate question is whether a preliminary prediction can guide
-the mutations. Avoid giving only that arm more candidate evaluations.
+motivated the [fixed-width pilot](multilayer_rotated_axes.md#fixed-width-neuron-turnover-off-protocol-design).
+It compared proposals under common greedy batch deletion, including
+changes to frequencies and widths. The pilot used labeled replay.
+Keep the following questions separate.
+
+| Question | Candidate mechanism | Discriminating check |
+|---|---|---|
+| When should the original bank survive? | Check candidate gains on independent training rows or require predictive agreement across shards before accepting growth. | Include both missing features and already adequate banks. Count the cost of withholding data. Track intermediate cases with small systematic residuals. |
+| Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
+| Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
+| Does a second layer gain from the discoveries? | Let the next population encode a decoded intermediate prediction as well as the original inputs. | Compare to more turnover in the same layer at matched width and replay cost. Use held-out prediction to score alternatives, keeping fit decisions separate. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
 tested the proposal below. Its [follow-up](multilayer_sweeps.md#idea-f-activity-measurements-2026-12-22-off-protocol)

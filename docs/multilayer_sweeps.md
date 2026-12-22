@@ -1712,3 +1712,139 @@ This demonstrates sensitivity to that empirical residual. It does
 not attribute the entire difference between measurement systems to
 one cause. The diagnostic used clean labels and the training design
 and is unavailable from Generic sums alone.
+
+## Idea F fixed-width neuron turnover (2026-12-22, off-protocol)
+
+The [design and commands](multilayer_rotated_axes.md#fixed-width-neuron-turnover-off-protocol-design)
+were frozen at `777964a`. The [pilot directory](../results/ml_gate/pilots/2026-12-21_rotated/)
+contains `growth.json`, `growth.log`, `growth_summary.py` and
+`check_growth.py`. Four CPU workers used two threads each, one
+writer and float64 throughout.
+
+Each method starts from the same 34 neurons with an analytical
+decoder, a fitted intercept and training-sample standardization.
+The initial model stays fixed in one control. Each growth method
+proposes 34 neurons per generation for 12 generations. All use the
+same activation counts, full labeled replay, refit OBS pruning
+and training-objective acceptance. The fit may retain the incumbent
+after a poor round. All score 34 neurons after the last round.
+A test input never determines which neuron or generation survives.
+
+The population occupies the same inference width as in the
+[activity pilot](#idea-f-activity-measurements-2026-12-22-off-protocol).
+Growth needs the 4000 labeled training examples again at each
+generation to measure the new features. Each active method thus
+evaluates 408 additional neurons per training example and builds
+joint statistics at width 68. No external reference inputs enter
+fitting. Compare with Initial on the same seeds here since the
+intercept and normalization also changed from the activity pilot.
+The per-seed fit timer includes all methods together and excludes
+evaluation. It gives no per-method speed comparison.
+
+All 640 rows were eligible with no protocol deviations. Seeds 1288
+and 1351 reproduced all 20 rows exactly except for timing. Checks
+covered shared input and encoder hashes, monotone accepted training
+objectives, direct single-deletion refits, activation parity, and
+independence from other families' labels in the same batch. Use
+the archived ten-family batch shape for reproduction. On smoke seed
+992, changing from three targets to one changed pHd parameters by
+up to $8.8\times10^{-7}$ and predictions by $2.6\times10^{-7}$.
+Changing other labels at fixed shape left the tested parameters
+and readout identical.
+
+### Clean test predictions
+
+Each cell is mean $R^2$ on 32000 independent inputs per seed.
+Mutate perturbs survivor directions and offsets. Frequency also
+mutates sinusoidal gains. Gain additionally mutates Gaussian inverse
+widths. Guided and Shuffled use Gain with centers sampled according
+to current absolute training errors or their random permutation.
+The pHd arm shapes fresh directions by residual second moments.
+
+| Target | Initial | Fresh | Mutate | Frequency | Gain | pHd | Guided | Shuffled |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Between** | .84762 | .98894 | .99267 | .99649 | .99640 | .98568 | .99623 | .99638 |
+| Bend at zero | .90374 | .99032 | .99642 | .99663 | .99664 | .98780 | .99668 | .99699 |
+| Intermediate wave | .97275 | .99106 | .98478 | .99626 | .99654 | .99033 | .99598 | .99625 |
+| Peak at zero | .66637 | .98544 | .99681 | .99659 | .99601 | .97889 | .99601 | .99589 |
+| **Aligned** | .999913 | .999748 | .999749 | .999744 | .999741 | .999752 | .999740 | .999740 |
+| Absolute value | .999913 | .999734 | .999743 | .999738 | .999736 | .999745 | .999725 | .999730 |
+| Wave | .999913 | .999745 | .999740 | .999740 | .999734 | .999744 | .999739 | .999736 |
+| Bump | .999913 | .999751 | .999750 | .999747 | .999744 | .999749 | .999739 | .999743 |
+| Mixed | .999913 | .999760 | .999763 | .999752 | .999751 | .999768 | .999755 | .999753 |
+| Square | .999914 | .999725 | .999732 | .999720 | .999717 | .999730 | .999721 | .999720 |
+| Dense | .999913 | .999843 | .999835 | .999835 | .999837 | .999847 | .999833 | .999824 |
+| Rotated | .73050 | .97409 | .96863 | .97474 | .97793 | .96917 | .97903 | .97732 |
+
+### Paired decisions
+
+Each row compares 64 seed means using two-sided 90% Student
+intervals. Between weights the three intermediate families equally.
+Aligned weights the four supplied settings equally. The wave and
+peak contrasts each use only that intermediate target.
+
+| Group | Difference | Mean, 90% interval | Positive seeds |
+|---|---|---:|---:|
+| Between | Gain minus Initial | +.148778 [+.141272, +.156284] | 64 |
+| Between | Gain minus Fresh | +.007455 [+.006783, +.008128] | 64 |
+| Aligned | Gain minus Initial | −.000172 [−.000178, −.000166] | 0 |
+| Between | Mutate minus Fresh | +.003725 [+.003041, +.004410] | 56 |
+| Between | Gain minus Mutate | +.003730 [+.003395, +.004065] | 63 |
+| Wave | Frequency minus Mutate | +.011477 [+.010612, +.012342] | 64 |
+| Peak | Gain minus Frequency | −.000581 [−.001036, −.000125] | 24 |
+| Between | Guided minus Gain | −.000173 [−.000417, +.000071] | 32 |
+| Between | Guided minus Shuffled | −.000150 [−.000463, +.000164] | 33 |
+| Between | pHd minus Fresh | −.003268 [−.004360, −.002176] | 11 |
+
+**Decision.** Gain passed all three planned conditions. It beat Fresh
+in 189/192 individual Between cases and every three-family seed mean.
+The mean gain over Fresh ranged from .00731 to .00753 omitting one
+seed at a time. Much of the improvement over the initial population
+was already available with fresh draws and selection. The separate
+sinusoidal gain test passed. Adding Gaussian width changes reduced
+mean peak accuracy. Descriptively, Frequency beat Fresh in 192/192
+Between cases. This count compares related families on shared seeds.
+
+Neither residual rule passed. Weighting proposed centers by absolute
+residuals showed no clear advantage over uniform draws or shuffled
+weights. The comparison is between evolving policies whose residuals
+can diverge. Shaping fresh directions by pHd hurt on average here.
+These outcomes leave open other ways to guide proposals. OBS survival
+itself uses the target in every growth method.
+
+### Training and representation diagnostics
+
+For each case divide the final penalized training loss by the
+initial loss, then average those ratios. Admissions are the mean
+number of new neurons kept per generation. Rejected rounds count
+as zero admissions. Fallback counts are total proposal slots
+drawn from initial parents after a type disappeared, or from isotropic
+directions after a negligible pHd moment. Between and Aligned have
+78336 and 104448 proposal slots per active arm, respectively.
+
+| Arm | Between loss | Admitted | Fallback | Aligned loss | Admitted | Fallback |
+|---|---:|---:|---:|---:|---:|---:|
+| Fresh | .2283 | 7.68 | 0 | .9849 | 5.01 | 0 |
+| Mutate | .2404 | 9.47 | 632 | .9847 | 5.80 | 1548 |
+| Frequency | .1722 | 9.79 | 1582 | .9844 | 5.64 | 1108 |
+| Gain | .1713 | 9.68 | 1950 | .9840 | 5.69 | 1068 |
+| pHd | .2458 | 7.01 | 0 | .9851 | 5.08 | 0 |
+| Guided | .1720 | 9.69 | 1526 | .9840 | 5.86 | 904 |
+| Shuffled | .1707 | 9.52 | 1980 | .9839 | 5.68 | 898 |
+
+Each growth method improved on Initial on all 192 Between tasks.
+Each also lost to Initial on all 256 Aligned tasks, despite reducing
+training loss on average. The Aligned loss in test $R^2$ was small
+enough for the planned tolerance. The direction was consistent.
+A rule for stopping or retaining the initial predictor is worth testing.
+
+The mean squared correlation of each missing teacher activity with
+its closest final neuron rose from .502 to .866 for bends, .721 to
+.752 for waves and .276 to .771 for peaks under Gain. In the wave
+case the final prediction reached .99654 despite moderate individual
+matches. This diagnostic permits reuse of the same closest neuron and
+does not establish recovery of a particular architecture. Even the
+rotated control improved from .73050 to .97793 under Gain. This is
+evidence for adapting a fixed-width single layer with replay on these
+Gaussian problems. It supplies no comparison with a wider unpruned
+layer at matched cost and establishes no depth advantage.
