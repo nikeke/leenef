@@ -898,6 +898,36 @@ others. These are proposals for discussion, not additional results.
 | Can we soften the choice of components? | The [component rule](multilayer_rotated_axes.md#choosing-polynomial-components-off-protocol-design) makes a hard decision among 127 options. Consider a mixture of their predictions or continuous block weights. | Compare against hard selection and the full fit. Include weak effects and fully occupied spaces. Account for solve cost as the number of groups grows. |
 | When can discovering structure compensate for limited measurements? | The hidden 4D control still leaves nine unmeasured directions even on the true harmonic support. A compositional model could couple these coefficients to observable terms. | Keep structural discovery and prediction from successive fits open. Test on matched sums and score predictions even when multiple structures agree. |
 
+**Proposed next test beyond polynomials.**
+
+Can the first prediction guide a second fit when the candidate functions
+are ordinary neuron activities? The distinction between what we measure
+and what we predict may be useful here. With fixed probes $g$ and
+candidate activities $\phi$, the previous rule needs the map
+$A=\mathbb E[g\phi^\top]$ and a working covariance of $y g$. On an
+independent, unlabeled reference sample we can estimate the map and
+substitute first-fit predictions for the unknown clean labels in the
+covariance calculation. Keep the label noise term explicit. This costs
+reference inputs and computation even if the labeled sums stay additive.
+
+1. Check this substitution on the polynomial pilot against its exact
+   integrals. Keep the input law and the small subset search fixed.
+2. Change the candidate functions. Start with small groups of biased
+   `abs`, `cos_sin` and `gauss` neurons. Keep `square` as the interaction
+   control and `step` for a distinct routing test. Include a target with
+   a bend or localized peak between the supplied features. Under
+   misspecification, predictions can miss a systematic residual.
+3. Score held-out predictions on shared draws. Compare the full fit,
+   refitting a fixed choice and letting the first prediction change the
+   choice. Include a conventional single-layer decoder and account for
+   its statistics and the reference sample separately.
+
+Keep the small search as a control for continuous weighting. A separate
+test of a repeatable layer rule should ask whether a decoded prediction
+can generate useful new activities on the next pass. Check the cost of
+replay, gains beyond a second fit and when to stop. Structural discovery
+remains a separate route for functions that the probe bank underspecifies.
+
 **Separate diagnostic: the balanced quadratic in G1.** This is a
 single-input index problem, not the independent-block theorem. Write
 $h=x^\top Sx/\sqrt{2d}$, $x\sim\mathcal N(0,I)$, $S=S^\top$,
