@@ -1959,3 +1959,113 @@ diagnostics from the saved panels.
 ```bash
 python "$p/fitness_summary.py" /tmp/mutation-fitness
 ```
+
+## Exact banks and hidden supervision (off protocol)
+
+The mutation-fitness pilot showed a small and uncertain benefit
+of downstream fitness over immediate fitness on rotated Wave.
+Keep its 12 rotated tasks and ask how final prediction changes
+when we supply the exact activity bank or supervise the scalar
+decoder on the hidden coordinate. The six rotated Wave tasks are
+primary. The six rotated Abs tasks are a secondary comparison.
+
+### Matched banks and scalar decoders
+
+Run the unchanged mutation fitness and retain the deployable
+Next chooser and 49-activity Flat results for context. For each
+task, the evolved bank is the six-neuron Next group of the
+matching kind, including when the chooser prefers another group.
+The exact bank has six neurons from the teacher of that kind,
+evaluated after the teacher's rotation. Their activation and slot
+gains match the corresponding evolved group's.
+
+| Scalar passed to the final layer | First decoder fit |
+| --- | --- |
+| $E_y$ | The frozen Next first decoder for the matching evolved bank, fit on noisy $y$ |
+| $T_y$ | The exact bank, fit on noisy $y$ |
+| $E_h$ | The same bank as $E_y$, fit on the exact hidden coordinate $h$ |
+| $T_h$ | The same bank as $T_y$, fit on $h$ |
+| $T_{\mathrm{population}}$ | The exact bank, fit on clean $y$ from 65536 independent generated examples |
+| $H$ | The exact $h$ supplied as a scalar |
+
+The first four cells use the first 2500 training rows for both
+ridge fits. The next 750 noisy rows rank mutations and the last
+750 choose the deployable Next model. Neither split refits a
+decoder. The privileged references are fit after that choice.
+They have no part in either selection step. The population
+reference uses the same trace ridge policy and an independent
+substream for its first fit. It approximates the clean-label
+projection for this bank and policy. Its comparison with $T_y$
+changes label noise and projection sample size together and
+uses separate rows for the two decoder fits.
+
+Each scalar uses the same final fitting procedure from the
+mutation-fitness pilot. Estimate the scalar and outer feature
+standardizers on the 2500 fit rows and fit the final readout to
+their noisy $y$ with the existing outer trace ridge policy.
+The unchanged Next fit supplies both stages of $E_y$. Calibration,
+the teacher, input distribution and noise are unchanged.
+Use 32000 independent clean examples after every path and fit
+is frozen. Report final clean $R^2$, squared Pearson correlation
+of each scalar with $h$, and first-stage $R^2$ against the clean
+target in the units it was fit to ($y$ or $h$). The supplied
+scalar $H$ has no first decoder. Alignment describes what the
+scalar retains. The primary outcome is final $R^2$.
+
+The supplied coordinate checks the last stage with direct access
+to $h$. Require $T_h$'s hidden-coordinate $R^2$ and squared
+correlation to be at least .99999, and its final $R^2$ to be within
+.005 of $H$ on each seed and task. Investigate failures before
+advancing. The exact bank comparisons describe the effect of
+replacing the bank produced by this search. The evolved bank
+was selected with ordinary noisy supervision, even in $E_h$.
+
+### Paired contrasts and independent repeat
+
+For each seed, average the six Wave-task differences in final
+clean $R^2$. Compute two-sided 90% Student intervals over the 64
+paired seed averages per panel. The primary contrasts are
+$T_y-E_y$, $T_h-T_y$, $E_h-E_y$, $T_h-E_h$,
+$T_{\mathrm{population}}-T_y$ and
+$T_h-T_{\mathrm{population}}$. Also report the interaction
+$(T_h-T_y)-(E_h-E_y)$, the individual task results by link and
+direct weight, and the corresponding Abs-teacher results.
+These descriptive breakdowns do not affect the decision.
+
+1. Run the Fourier outer basis on seeds 2440–2503. Run the
+   independent Fourier repeat on seeds 2504–2567 once the first
+   panel is complete and passes the integrity checks.
+2. A contrast replicates positive if its lower endpoint is
+   strictly positive on both Fourier panels. It replicates
+   negative if its upper endpoint is strictly negative on both.
+   Otherwise it is unresolved.
+3. If any contrast replicates in either direction, use the
+   absolute-value outer basis on seeds 2568–2631 and report the
+   same contrasts as a robustness check. Stop after this check,
+   or after the repeat if all six contrasts are unresolved.
+
+Intervals quantify variation over seeds for these tasks. The
+pilot makes no simultaneous inference or claim about a broader
+task distribution. Smoke checks use only seeds 995–998.
+
+Use the project environment and a fresh output directory at the
+registered commit. Resume with the same environment and commit.
+The runner saves a complete seed block atomically, with hashes
+for its data, models and source files. Each row carries the
+shared benchmark content identity. The archive configuration
+records the launch Git revision.
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q "$p/check_diagnosis.py"
+setsid python -u "$p/run_diagnosis.py" --out /tmp/rotated-diagnosis </dev/null >/tmp/rotated-diagnosis.log 2>&1 &
+disown
+pgrep -af '[r]un_diagnosis.py --out /tmp/rotated-diagnosis( |$)'
+```
+
+Confirm a single runner. After it exits, read the saved results.
+
+```bash
+python "$p/run_diagnosis.py" --out /tmp/rotated-diagnosis --summary
+```
