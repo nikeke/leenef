@@ -2696,8 +2696,9 @@ in the decision.
 * As a hindsight bound, take the highest test score among the
   five fitted compositions separately for every task and seed.
   On the primary tasks this averaged .68599, .68254 and .69092,
-  less than .001 above Next on each panel. Test scores were
-  used only for this diagnostic. On the rotated Wave teachers
+  less than .001 above Next on each panel. Only this diagnostic
+  chose a composition by test score. Panel scores also determined
+  eligibility for the absolute-value check. On rotated Wave teachers
   even the mean hindsight scores (.31018, .28743, .27977) trailed Flat
   (.35842, .33277, .31212). Choosing among these five predictions
   more accurately cannot close this gap.
