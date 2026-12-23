@@ -45,6 +45,21 @@ PYTHON=$PWD/venv/bin/python SEEDS=0-9 \
 Use the user-level delegation rules for model selection and workflow.
 The following apply specifically to leenef experiments and papers.
 
+- **Durable storage from the first command.** Use a fresh, untracked
+  directory in this persistent worktree, such as `.research-runs/<study>/<run>/`.
+  Give every agent the path. Keep scripts, configs, checkpoints, logs,
+  results, verification reports and handoff notes there or in their
+  permanent project locations. Never put research work in temporary
+  storage, including `/tmp`, RAM disks, session directories and paths
+  cleaned up on process exit. This applies to pilots and replays too.
+  Replace temporary paths in old commands before running them.
+- **Recovery.** Record the commit, environment, command and resume procedure
+  with the run. Checkpoint each completed unit atomically in the run
+  directory. After interruption, check for a live writer and validate
+  saved identities and counts before resuming. Preserve prior attempts.
+  Copy the evidence for the record into the tracked results tree and
+  verify the copy before handoff. Git ignores `.research-runs/`, so a
+  worktree removal or `git clean -x` can destroy the only copy.
 - **Experiment handoff.** Give the implementer the relevant spec, equations,
   controls, seed and split assignments, and decision rule. Specify when
   to repeat, run a conditional comparison, stop, or escalate. Identify which

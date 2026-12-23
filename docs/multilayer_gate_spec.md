@@ -368,8 +368,9 @@ INCONCLUSIVE / INCOMPLETE per criterion.
     $V/python -m pytest tests/test_ml_gate.py tests/test_core.py -q
     $V/ruff check src/leenef/ tests/ benchmarks/
     $V/ruff format --check src/leenef/ tests/ benchmarks/
-    $V/python -u -m benchmarks.ml_gate.run_gate --smoke --out /tmp/ml_gate_smoke.json
-    $V/python -m benchmarks.ml_gate.analyze_gate /tmp/ml_gate_smoke.json
+    mkdir -p .research-runs
+    $V/python -u -m benchmarks.ml_gate.run_gate --smoke --out .research-runs/ml_gate_smoke.json
+    $V/python -m benchmarks.ml_gate.analyze_gate .research-runs/ml_gate_smoke.json
 
 The calibration and the gate are **not** to be run by the implementer.
 

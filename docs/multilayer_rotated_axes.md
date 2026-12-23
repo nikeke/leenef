@@ -472,8 +472,9 @@ Run from the repository root with the project environment active.
 export PYTHONPATH="$PWD/src:$PWD"
 p=results/ml_gate/pilots/2026-12-21_rotated
 python -u "$p/pilot.py" --check
-python -u "$p/pilot.py" --out /tmp/rotated.json
-python "$p/summarize.py" /tmp/rotated.json
+mkdir -p .research-runs/rotated
+python -u "$p/pilot.py" --out .research-runs/rotated/rotated.json
+python "$p/summarize.py" .research-runs/rotated/rotated.json
 ```
 
 The runner reserves a fresh output, then checkpoints every seed.
@@ -634,8 +635,9 @@ From the same environment and pilot directory variable as above, run
 
 ```bash
 python -u "$p/run_refine.py" --check
-python -u "$p/run_refine.py" --out /tmp/refine.json
-python "$p/refine_summary.py" /tmp/refine.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_refine.py" --out .research-runs/rotated/refine.json
+python "$p/refine_summary.py" .research-runs/rotated/refine.json
 ```
 
 ## Estimating the weights without a tree (off-protocol design)
@@ -720,8 +722,9 @@ With the same environment and directory variable as above, run
 
 ```bash
 python -u "$p/check_weight.py"
-python -u "$p/run_weight.py" --out /tmp/weight.json
-python "$p/weight_summary.py" /tmp/weight.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_weight.py" --out .research-runs/rotated/weight.json
+python "$p/weight_summary.py" .research-runs/rotated/weight.json
 ```
 
 ## Choosing polynomial components (off-protocol design)
@@ -847,8 +850,9 @@ From the repository root with the project environment active, run
 p=results/ml_gate/pilots/2026-12-21_rotated
 export PYTHONPATH="$PWD/src:$PWD"
 python -u "$p/check_space.py"
-python -u "$p/run_space.py" --out /tmp/space.json
-python "$p/space_summary.py" /tmp/space.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_space.py" --out .research-runs/rotated/space.json
+python "$p/space_summary.py" .research-runs/rotated/space.json
 ```
 
 ### Independent repeat of the selection comparison
@@ -865,8 +869,9 @@ seed win and tie counts and leave-one-seed-out range to check for
 rare large effects. No early stopping or further sample extensions.
 
 ```bash
-python -u "$p/repeat_space.py" --out /tmp/repeat.json
-python "$p/repeat_space.py" --summary /tmp/repeat.json
+mkdir -p .research-runs/rotated
+python -u "$p/repeat_space.py" --out .research-runs/rotated/repeat.json
+python "$p/repeat_space.py" --summary .research-runs/rotated/repeat.json
 ```
 
 ## Prediction-guided selection of ordinary neurons (off-protocol design)
@@ -991,8 +996,9 @@ With the environment and pilot directory variable above, run
 
 ```bash
 python -u "$p/check_ordinary.py"
-python -u "$p/run_ordinary.py" --out /tmp/ordinary.json
-python "$p/ordinary_summary.py" /tmp/ordinary.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_ordinary.py" --out .research-runs/rotated/ordinary.json
+python "$p/ordinary_summary.py" .research-runs/rotated/ordinary.json
 ```
 
 ## Neuron activities as measurements (off-protocol design)
@@ -1079,8 +1085,9 @@ Gram decoders. There is no multiple-comparison adjustment.
 
 ```bash
 python -u "$p/check_activity.py"
-python -u "$p/run_activity.py" --out /tmp/activity.json
-python "$p/activity_summary.py" /tmp/activity.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_activity.py" --out .research-runs/rotated/activity.json
+python "$p/activity_summary.py" .research-runs/rotated/activity.json
 ```
 
 ## Fixed-width neuron turnover (off-protocol design)
@@ -1174,8 +1181,9 @@ four two-thread workers and one atomic results writer.
 
 ```bash
 python -u "$p/check_growth.py"
-python -u "$p/run_growth.py" --out /tmp/growth.json
-python "$p/growth_summary.py" /tmp/growth.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_growth.py" --out .research-runs/rotated/growth.json
+python "$p/growth_summary.py" .research-runs/rotated/growth.json
 ```
 
 ## When to evolve a population (off-protocol design)
@@ -1282,8 +1290,9 @@ Use the preceding environment and directory. Run the checks first.
 ```bash
 python -u "$p/check_turnover_f.py"
 python -u "$p/check_stopping.py"
-python -u "$p/run_stopping.py" --out /tmp/stopping.json
-python "$p/stopping_summary.py" /tmp/stopping.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_stopping.py" --out .research-runs/rotated/stopping.json
+python "$p/stopping_summary.py" .research-runs/rotated/stopping.json
 ```
 
 ## Competing for a second layer (off-protocol design)
@@ -1426,8 +1435,9 @@ seeds outside the comparison.
 ```bash
 python -u "$p/check_compose_prune.py"
 python -u "$p/check_compose.py"
-python -u "$p/run_compose.py" --out /tmp/compose.json
-python "$p/compose_summary.py" /tmp/compose.json
+mkdir -p .research-runs/rotated
+python -u "$p/run_compose.py" --out .research-runs/rotated/compose.json
+python "$p/compose_summary.py" .research-runs/rotated/compose.json
 ```
 
 ## Composing after turnover (off-protocol design)
@@ -1533,8 +1543,9 @@ complete seed atomically and locks the directory during a run.
 python -u "$p/check_learned_core.py"
 python -u "$p/check_latent_audit.py"
 python -u "$p/check_survivors.py"
-python -u "$p/run_survivors.py" --out /tmp/survivors
-python "$p/survivor_summary.py" /tmp/survivors
+mkdir -p .research-runs/rotated
+python -u "$p/run_survivors.py" --out .research-runs/rotated/survivors
+python "$p/survivor_summary.py" .research-runs/rotated/survivors
 ```
 
 ## Direct activity as a mutation (off-protocol design)
@@ -1641,8 +1652,9 @@ at the same commit and environment.
 ```bash
 python -m pytest -q "$p/check_graph.py"
 python -u "$p/check_graph_run.py"
-python -u "$p/run_graph.py" --out /tmp/direct-activity
-python "$p/graph_summary.py" /tmp/direct-activity
+mkdir -p .research-runs/rotated
+python -u "$p/run_graph.py" --out .research-runs/rotated/direct-activity
+python "$p/graph_summary.py" .research-runs/rotated/direct-activity
 ```
 
 ## One extra neuron at a frozen population (off protocol)
@@ -1752,8 +1764,9 @@ Use the preceding environment with a fresh directory. Add
 python -m pytest -q "$p/check_marginal_data.py"
 python -u "$p/check_addition.py"
 python -u "$p/check_addition_run.py"
-python -u "$p/run_addition.py" --out /tmp/frozen-additions
-python "$p/addition_summary.py" /tmp/frozen-additions
+mkdir -p .research-runs/rotated
+python -u "$p/run_addition.py" --out .research-runs/rotated/frozen-additions
+python "$p/addition_summary.py" .research-runs/rotated/frozen-additions
 ```
 
 ## Choosing what to pass forward (off protocol)
@@ -1864,8 +1877,9 @@ Add `--resume` at the original commit to resume interrupted panels.
 p=results/ml_gate/pilots/2026-12-21_rotated
 export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m pytest -q "$p"/check_forward*.py
-python -u "$p/run_forward.py" --out /tmp/forward
-python "$p/forward_summary.py" /tmp/forward
+mkdir -p .research-runs/rotated
+python -u "$p/run_forward.py" --out .research-runs/rotated/forward
+python "$p/forward_summary.py" .research-runs/rotated/forward
 ```
 
 ## Mutating directions for the next layer (off protocol)
@@ -1948,16 +1962,17 @@ dataset hashes.
 p=results/ml_gate/pilots/2026-12-21_rotated
 export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m pytest -q "$p"/check_fitness*.py
-setsid python -u "$p/run_fitness.py" --out /tmp/mutation-fitness </dev/null >/tmp/mutation-fitness.log 2>&1 &
+mkdir -p .research-runs/rotated
+setsid python -u "$p/run_fitness.py" --out .research-runs/rotated/mutation-fitness </dev/null >>.research-runs/rotated/mutation-fitness.log 2>&1 &
 disown
-pgrep -af '[r]un_fitness.py --out /tmp/mutation-fitness( |$)'
+pgrep -af '[r]un_fitness.py --out .research-runs/rotated/mutation-fitness( |$)'
 ```
 
 Confirm one runner is listed. After it exits, read the verdict and
 diagnostics from the saved panels.
 
 ```bash
-python "$p/fitness_summary.py" /tmp/mutation-fitness
+python "$p/fitness_summary.py" .research-runs/rotated/mutation-fitness
 ```
 
 ## Exact banks and hidden supervision (off protocol)
@@ -2059,15 +2074,16 @@ records the launch Git revision.
 p=results/ml_gate/pilots/2026-12-21_rotated
 export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m pytest -q "$p/check_diagnosis.py"
-setsid python -u "$p/run_diagnosis.py" --out /tmp/rotated-diagnosis </dev/null >/tmp/rotated-diagnosis.log 2>&1 &
+mkdir -p .research-runs/rotated
+setsid python -u "$p/run_diagnosis.py" --out .research-runs/rotated/rotated-diagnosis </dev/null >>.research-runs/rotated/rotated-diagnosis.log 2>&1 &
 disown
-pgrep -af '[r]un_diagnosis.py --out /tmp/rotated-diagnosis( |$)'
+pgrep -af '[r]un_diagnosis.py --out .research-runs/rotated/rotated-diagnosis( |$)'
 ```
 
 Confirm a single runner. After it exits, read the saved results.
 
 ```bash
-python "$p/run_diagnosis.py" --out /tmp/rotated-diagnosis --summary
+python "$p/run_diagnosis.py" --out .research-runs/rotated/rotated-diagnosis --summary
 ```
 
 ## Scalar sensitivity feedback (off protocol)
@@ -2168,21 +2184,25 @@ Check in each stage that seed blocks, source and data hashes, and
 validation choices agree with the protocol. Investigate integrity
 failures before advancing. Pre-launch smoke checks use synthetic seeds
 995–998 and dummy Housing. The housing cache is read-only and the existing
-loader disables downloads.
+loader disables downloads. Use the [recovery instructions](../results/ml_gate/pilots/2026-12-21_rotated/scalar/reproduction.md)
+to set up the two cache filenames before running the example below.
 
 ```bash
 p=results/ml_gate/pilots/2026-12-21_rotated
 export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export SKLEARN_DATA="$PWD/../leenef/data/sklearn"
+export SCIKIT_LEARN_DATA="$PWD/.research-runs/scalar-cache"
+ulimit -v 8000000
 python -m pytest -q "$p/check_scalar_feedback.py"
-setsid python -u "$p/run_scalar_feedback.py" --out /tmp/scalar-feedback </dev/null >/tmp/scalar-feedback.log 2>&1 &
+mkdir -p .research-runs/rotated
+setsid python -u "$p/scalar/run_scalar_feedback_2workers.py" --out .research-runs/rotated/scalar-feedback </dev/null >>.research-runs/rotated/scalar-feedback.log 2>&1 &
 disown
-pgrep -af '[r]un_scalar_feedback.py --out /tmp/scalar-feedback( |$)'
+pgrep -af '[r]un_scalar_feedback_2workers.py --out .research-runs/rotated/scalar-feedback( |$)'
 ```
 
 Confirm a single writer. The archive saves one completed seed block at
 a time. Resume from the same commit and environment with `--resume`.
 
 ```bash
-python "$p/run_scalar_feedback.py" --out /tmp/scalar-feedback --summary
+python "$p/scalar/run_scalar_feedback_2workers.py" --out .research-runs/rotated/scalar-feedback --summary
 ```

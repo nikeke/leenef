@@ -234,7 +234,7 @@ Mean wall-clock seconds per arm on (MNIST, Fashion-MNIST, CIFAR-10):
 ## Idea F: quadratic identification (2026-12-19, off protocol)
 
 Exploratory, not G3 or a change to any gate. At `4db5dfe`, run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_quadratic/pilot.py --out /tmp/quad-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_quadratic/pilot.py --out .research-runs/quad-new.json`
 with an unused output path. The adjacent `pilot.json` and `pilot.log`
 retain 27 cells, gate source identity `722816f2…` plus the script SHA-256.
 CPU float64, seeds 777–779; **medians** over seeds, not intervals.
@@ -350,7 +350,7 @@ again. Raw: all cross-root coordinate products or an equally wide
 ## Idea F: scale and learned context directions (2026-12-19, off protocol)
 
 Paired follow-up, **not independent confirmation**. At `b4bfb67` run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/bank.py --out /tmp/bank-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/bank.py --out .research-runs/bank-new.json`
 with a new output path, or use `--check` instead of `--out` for the
 population fixtures and seed-999 smoke cells. Adjacent `bank.json` and
 `bank.log` retain 24 cells (gate identity `722816f2…` and both script
@@ -415,7 +415,7 @@ pass, so it differs from replay in the previous table.
 ## Idea F: blind wiring on eight blocks (2026-12-19, off protocol)
 
 At `4e56b1c`, run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/wiring.py --out /tmp/wiring-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/wiring.py --out .research-runs/wiring-new.json`
 with an unused output path, or use `--check` instead of `--out` for
 population and smoke cases. Adjacent `wiring.json` and `wiring.log`
 contain 132 cells, gate identity `722816f2…` plus three script hashes.
@@ -485,7 +485,7 @@ deliberately different pairings in both true halves.
 ## Idea F: discovering shape and depth (2026-12-19, off protocol)
 
 At `64b090b` run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/shape.py --out /tmp/shape-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/shape.py --out .research-runs/shape-new.json`
 with a new output path, or use `--check` instead of `--out` for
 population fixtures and a seed-999 smoke run. Adjacent `shape.json`
 and `shape.log` contain 280 cells (gate identity `722816f2…`, four
@@ -560,7 +560,7 @@ blocks. The fixed control changes both wiring and shape.
 ## Idea F: one merge from two label moments (2026-12-19, off protocol)
 
 At `f3ff136`, run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/uniform.py --out /tmp/uniform-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/uniform.py --out .research-runs/uniform-new.json`
 with an unused output path. `--check` instead checks conditional means
 at every node by sign cubature, associative regrouping, a product-root
 counterexample and seed-999 smoke cells. Adjacent `uniform.json` and
@@ -646,7 +646,7 @@ replacement for context probes when marginal signals vanish.
 ## Idea F: from individual coordinates (2026-12-19, off protocol)
 
 At `3ac9728`, run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/coordinates.py --out /tmp/coordinates-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/coordinates.py --out .research-runs/coordinates-new.json`
 with an unused path. `--check` runs exact sign cubature on interleaved
 groups with a null and a singleton, zero-moment rejections and three
 smoke cells. Adjacent `coordinates.json` and `coordinates.log` retain
@@ -748,7 +748,7 @@ These diagnostics use teacher information, not available to the fit.
 ## Idea F: evidence and variance in scalar trees (2026-12-19, off protocol)
 
 At `a77eea6`, run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/variance.py --out /tmp/variance-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/variance.py --out .research-runs/variance-new.json`
 with an unused path. `--check` covers sign cubature for all arms,
 binding, slack and infeasible budgets, signed rescaling, the archived
 seed-832 failure and smoke cells. Adjacent `variance.json` and
@@ -846,7 +846,7 @@ $1.55\times10^{-13}$. No cells were excluded.
 ## Idea F: independent replicate agreement (2026-12-19, off protocol)
 
 At `56860a2`, run
-`PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/confidence.py --out /tmp/confidence-new.json`
+`mkdir -p .research-runs && PYTHONPATH="$PWD/src:$PWD" python -u results/ml_gate/pilots/2026-12-19_tree/confidence.py --out .research-runs/confidence-new.json`
 with an unused path. `--check` exercises sign cubature of raw and
 capped increment Grams, independence at fixed topology, signed
 rescaling, control teachers, reference fits and shard merging.

@@ -11,7 +11,7 @@ the frozen runner's `*.py` source-hash glob.
 Run from the repository root. The example below uses a fresh output path to
 preserve the archived evidence. The commands assume `../leenef/venv` and the
 read-only California Housing cache are available, as in the archived run.
-A temporary sklearn cache directory is needed
+A local sklearn cache directory is needed
 because sklearn's `_pkl_filepath` resolves `cal_housing.pkz` to
 `cal_housing_py3.pkz` in this installed version. The first lookup stopped at
 Housing after all three synthetic archives had completed. The resumed run
@@ -23,7 +23,8 @@ unchanged.
 D=results/ml_gate/pilots/2026-12-21_rotated
 scalar_output="$PWD/$D/scalar/archive-reproduced"
 scalar_log="$PWD/$D/scalar-reproduced.log"
-scalar_cache=$(mktemp -d)
+scalar_cache="$PWD/.research-runs/scalar-cache"
+mkdir -p "$scalar_cache"
 ln -s "$PWD/../leenef/data/sklearn/cal_housing_py3.pkz" \
   "$scalar_cache/cal_housing.pkz"
 ln -s "$PWD/../leenef/data/sklearn/cal_housing_py3.pkz" \
@@ -67,7 +68,8 @@ of the squared error. The sensitivity calculation evaluates the original
 predictions with that row omitted from scoring. The archived results keep
 the full test split.
 
-Remove the temporary cache aliases after all the commands finish.
+The worktree cache aliases can stay in place for replays. To remove only
+the links created above after verification, run the following commands.
 
 ```bash
 unlink "$scalar_cache/cal_housing.pkz"
