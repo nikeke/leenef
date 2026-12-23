@@ -2711,3 +2711,85 @@ Keep Flat as a possible stopping choice. Use separate data to
 check the final choice if selection repeats. Preserve the weak
 visibility cases, where the first fit itself may have little
 signal, as a separate structural problem.
+
+## Idea F mutating directions for the next layer (2026-12-23, off protocol)
+
+The design and implementation were frozen at `4d9db8f`.
+See `fitness/{first,repeat,abs}.json`,
+`fitness.log` and `fitness_summary.py` under
+`results/ml_gate/pilots/2026-12-21_rotated/`. Each panel contains
+64 seeds × 12 rotated Abs and Wave tasks. Gate identity
+`722816f2433ab2fe9c5347d638cdaf72367580d5`.
+An independent audit checked the hashes, choices and mutation
+histories and reproduced seeds 2248, 2312 and 2376 exactly apart
+from timing.
+[Design and commands](multilayer_rotated_axes.md#mutating-directions-for-the-next-layer-off-protocol)
+
+Now and Next each evaluated 48 direction changes per six-neuron
+bank and task. Now ranked them by first-stage error. Next ranked
+them by second-stage error, fitting the second decoder for every
+child and using more compute at the same proposal budget. Frozen
+chose from Flat and the five fixed compositions. Now and Next
+each added their own two evolved compositions to that menu. All
+decoder fits used the same 2500 noisy examples. The mutation search
+reused 750 separate ranking examples for eight rounds, and the final
+choice used the last 750. The preceding forwarding pilot used a
+3000/1000 split. Each seed here tested its frozen choices on
+32000 independent clean examples.
+
+| Panel | Flat | Frozen | Now | Next |
+|---|---:|---:|---:|---:|
+| Fourier, 2248–2311 | .40586 | .44167 | .45857 | .47438 |
+| Fourier, 2312–2375 | .39660 | .43052 | .44599 | .46135 |
+| Absolute value, 2376–2439 | .40420 | .44524 | .46074 | .47424 |
+
+| Panel | Next minus Now, 90% interval | Next minus Frozen | Next minus Flat |
+|---|---:|---:|---:|
+| First | +.01581 [.01279, .01883] | +.03271 [.02833, .03708] | +.06852 [.06230, .07474] |
+| Repeat | +.01536 [.01195, .01877] | +.03083 [.02689, .03478] | +.06475 [.05885, .07065] |
+| Absolute value | +.01350 [.01053, .01646] | +.02899 [.02538, .03260] | +.07003 [.06451, .07555] |
+
+**Decision.** Both Fourier panels passed all three comparisons,
+triggering the absolute-value check, which also passed. The
+two-sided Student intervals use paired seed means over the 12
+tasks. Next beat Now on 57, 55 and 56 of 64 seed means. The two
+second-layer bases used different seeds, so their comparison is
+unpaired. The verdict applies to this task mixture and split.
+
+### What did the evolved banks learn?
+
+After freezing the final choices, we measured clean test $R^2$ for
+each evolved bank across all 12 tasks, including cases where the
+chooser picked another model. Each entry gives the first and
+second prediction in order. Both banks evolved by Next gave
+worse first predictions and better final predictions on all three
+panels.
+
+| Panel | Abs, Now first → final | Abs, Next first → final | Wave, Now first → final | Wave, Next first → final |
+|---|---:|---:|---:|---:|
+| First | .24780 → .31853 | .23064 → .35991 | .24048 → .28303 | .20502 → .28974 |
+| Repeat | .24187 → .31460 | .22489 → .35353 | .23224 → .27038 | .19587 → .27921 |
+| Absolute value | .25306 → .33165 | .23591 → .36685 | .24574 → .28855 | .21232 → .29561 |
+
+The final chooser selected Flat for 284, 297 and 264 of 768 cases
+under Next, compared with 304, 325 and 287 under Now. It selected
+an evolved composition in 350, 330 and 354 cases under Next and
+237, 225 and 240 under Now.
+
+The mean gain over Now was .02508–.02966 on rotated Abs teachers
+and .00143–.00196 on rotated Wave teachers. The post hoc paired
+90% intervals for Wave were [−.00198, +.00590], [−.00246, +.00532]
+and [−.00067, +.00449], using the six Wave tasks per seed.
+On the Fourier repeat, for the Abs teacher with a wave link the gain was .05063 at
+$v=0$, .07271 at $v=.3$ and .03082 at $v=1$. For the Wave teacher
+with a wave link and $v=1$, the gain was negative on every panel.
+These breakdowns are descriptive. The pooled advantage is
+concentrated on rotated Abs and leaves a general benefit on
+rotated Wave open.
+
+**Next question.** On the difficult rotated Wave tasks, how much
+does the same protocol gain when the first decoder gets the exact
+rotated bank, and how much does it gain when the second decoder
+gets the exact hidden scalar? Can these diagnostic references
+distinguish the limits of direction search, the supervised first
+readout and the outer approximation?
