@@ -1,0 +1,196 @@
+
+first, 64/64 seeds
+Mean final clean R² and mean squared hidden correlation
+turnedwave_wave_v0
+  ridge        0.03411 / 0.21842, R²>.9 0/64, R²≤0 1
+  initial      0.06373 / 0.41358, R²>.9 0/64, R²≤0 0
+  ridge_path   0.15688 / 0.33882, R²>.9 5/64, R²≤0 0
+  guided       0.68941 / 0.86100, R²>.9 39/64, R²≤0 0
+  random       0.16280 / 0.73214, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.65531 [+0.57453, +0.73608], wins 64/64
+  Guided - random  +0.52662 [+0.44231, +0.61092], wins 59/64
+turnedwave_wave_v03
+  ridge        0.26838 / 0.84689, R²>.9 0/64, R²≤0 0
+  initial      0.27240 / 0.85607, R²>.9 0/64, R²≤0 0
+  ridge_path   0.92556 / 0.96447, R²>.9 58/64, R²≤0 0
+  guided       0.98741 / 0.99744, R²>.9 62/64, R²≤0 0
+  random       0.31055 / 0.87756, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.71903 [+0.68577, +0.75228], wins 64/64
+  Guided - random  +0.67686 [+0.64557, +0.70815], wins 64/64
+turnedwave_wave_v1
+  ridge        0.89570 / 0.98558, R²>.9 40/64, R²≤0 0
+  initial      0.89570 / 0.98558, R²>.9 40/64, R²≤0 0
+  ridge_path   0.99986 / 1.00000, R²>.9 64/64, R²≤0 0
+  guided       0.99985 / 1.00000, R²>.9 64/64, R²≤0 0
+  random       0.89570 / 0.98558, R²>.9 40/64, R²≤0 0
+  Guided - ridge   +0.10415 [+0.08923, +0.11908], wins 64/64
+  Guided - random  +0.10415 [+0.08923, +0.11908], wins 64/64
+turnedwave_fold_v0
+  ridge        0.18200 / 0.18654, R²>.9 0/64, R²≤0 0
+  initial      0.36650 / 0.53221, R²>.9 0/64, R²≤0 0
+  ridge_path   0.60648 / 0.51678, R²>.9 31/64, R²≤0 0
+  guided       0.99858 / 0.99999, R²>.9 64/64, R²≤0 0
+  random       0.63514 / 0.80608, R²>.9 1/64, R²≤0 0
+  Guided - ridge   +0.81658 [+0.79124, +0.84193], wins 64/64
+  Guided - random  +0.36344 [+0.33555, +0.39134], wins 64/64
+turnedwave_fold_v03
+  ridge        0.66616 / 0.73585, R²>.9 4/64, R²≤0 0
+  initial      0.68749 / 0.77406, R²>.9 4/64, R²≤0 0
+  ridge_path   0.97462 / 0.95865, R²>.9 61/64, R²≤0 0
+  guided       0.99883 / 0.99998, R²>.9 64/64, R²≤0 0
+  random       0.76228 / 0.85086, R²>.9 5/64, R²≤0 0
+  Guided - ridge   +0.33267 [+0.29239, +0.37295], wins 64/64
+  Guided - random  +0.23655 [+0.21341, +0.25969], wins 64/64
+turnedwave_fold_v1
+  ridge        0.97005 / 0.96949, R²>.9 64/64, R²≤0 0
+  initial      0.97005 / 0.96949, R²>.9 64/64, R²≤0 0
+  ridge_path   0.99954 / 0.99998, R²>.9 64/64, R²≤0 0
+  guided       0.99953 / 0.99997, R²>.9 64/64, R²≤0 0
+  random       0.97005 / 0.96949, R²>.9 64/64, R²≤0 0
+  Guided - ridge   +0.02948 [+0.02563, +0.03333], wins 64/64
+  Guided - random  +0.02948 [+0.02563, +0.03333], wins 64/64
+all six
+  ridge        0.50273 / 0.65713, R²>.9 108/384, R²≤0 1
+  initial      0.54264 / 0.75517, R²>.9 108/384, R²≤0 0
+  ridge_path   0.77716 / 0.79645, R²>.9 283/384, R²≤0 0
+  guided       0.94560 / 0.97639, R²>.9 357/384, R²≤0 0
+  random       0.62275 / 0.87028, R²>.9 110/384, R²≤0 0
+  Guided - ridge   +0.44287 [+0.42626, +0.45948], wins 64/64
+  Guided - random  +0.32285 [+0.30456, +0.34114], wins 64/64
+Median selected Guided step 6.0, median six-task fit 3.612s
+
+repeat, 64/64 seeds
+Mean final clean R² and mean squared hidden correlation
+turnedwave_wave_v0
+  ridge        0.03687 / 0.24874, R²>.9 0/64, R²≤0 2
+  initial      0.07110 / 0.44791, R²>.9 0/64, R²≤0 0
+  ridge_path   0.17777 / 0.37544, R²>.9 7/64, R²≤0 0
+  guided       0.63958 / 0.85555, R²>.9 35/64, R²≤0 0
+  random       0.15766 / 0.71545, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.60271 [+0.51827, +0.68714], wins 64/64
+  Guided - random  +0.48191 [+0.40286, +0.56096], wins 59/64
+turnedwave_wave_v03
+  ridge        0.27515 / 0.85359, R²>.9 0/64, R²≤0 0
+  initial      0.27943 / 0.83955, R²>.9 0/64, R²≤0 0
+  ridge_path   0.95841 / 0.98311, R²>.9 60/64, R²≤0 0
+  guided       0.99335 / 0.99814, R²>.9 63/64, R²≤0 0
+  random       0.31398 / 0.87112, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.71820 [+0.68377, +0.75263], wins 64/64
+  Guided - random  +0.67937 [+0.64491, +0.71382], wins 64/64
+turnedwave_wave_v1
+  ridge        0.90388 / 0.98686, R²>.9 40/64, R²≤0 0
+  initial      0.90388 / 0.98686, R²>.9 40/64, R²≤0 0
+  ridge_path   0.99986 / 1.00000, R²>.9 64/64, R²≤0 0
+  guided       0.99985 / 1.00000, R²>.9 64/64, R²≤0 0
+  random       0.90388 / 0.98686, R²>.9 40/64, R²≤0 0
+  Guided - ridge   +0.09597 [+0.08370, +0.10824], wins 64/64
+  Guided - random  +0.09597 [+0.08370, +0.10824], wins 64/64
+turnedwave_fold_v0
+  ridge        0.19658 / 0.21145, R²>.9 0/64, R²≤0 0
+  initial      0.37500 / 0.52366, R²>.9 0/64, R²≤0 0
+  ridge_path   0.66518 / 0.60588, R²>.9 35/64, R²≤0 0
+  guided       0.99862 / 0.99999, R²>.9 64/64, R²≤0 0
+  random       0.64495 / 0.81607, R²>.9 1/64, R²≤0 0
+  Guided - ridge   +0.80205 [+0.77401, +0.83009], wins 64/64
+  Guided - random  +0.35368 [+0.32429, +0.38307], wins 64/64
+turnedwave_fold_v03
+  ridge        0.60755 / 0.67648, R²>.9 4/64, R²≤0 0
+  initial      0.64411 / 0.73455, R²>.9 4/64, R²≤0 0
+  ridge_path   0.98975 / 0.98449, R²>.9 63/64, R²≤0 0
+  guided       0.99885 / 0.99999, R²>.9 64/64, R²≤0 0
+  random       0.73861 / 0.84460, R²>.9 5/64, R²≤0 0
+  Guided - ridge   +0.39129 [+0.34809, +0.43449], wins 64/64
+  Guided - random  +0.26023 [+0.23175, +0.28872], wins 64/64
+turnedwave_fold_v1
+  ridge        0.96368 / 0.96374, R²>.9 64/64, R²≤0 0
+  initial      0.96368 / 0.96374, R²>.9 64/64, R²≤0 0
+  ridge_path   0.99955 / 0.99998, R²>.9 64/64, R²≤0 0
+  guided       0.99954 / 0.99997, R²>.9 64/64, R²≤0 0
+  random       0.96373 / 0.96356, R²>.9 64/64, R²≤0 0
+  Guided - ridge   +0.03586 [+0.03161, +0.04011], wins 64/64
+  Guided - random  +0.03581 [+0.03157, +0.04005], wins 64/64
+all six
+  ridge        0.49729 / 0.65681, R²>.9 108/384, R²≤0 2
+  initial      0.53953 / 0.74938, R²>.9 108/384, R²≤0 0
+  ridge_path   0.79842 / 0.82482, R²>.9 293/384, R²≤0 0
+  guided       0.93830 / 0.97561, R²>.9 354/384, R²≤0 0
+  random       0.62047 / 0.86628, R²>.9 110/384, R²≤0 0
+  Guided - ridge   +0.44101 [+0.42287, +0.45915], wins 64/64
+  Guided - random  +0.31783 [+0.30056, +0.33510], wins 64/64
+Median selected Guided step 7.0, median six-task fit 3.656s
+
+transfer, 64/64 seeds
+Mean final clean R² and mean squared hidden correlation
+turnedwave_wave_v0
+  ridge        0.03141 / 0.08715, R²>.9 0/64, R²≤0 0
+  initial      0.02986 / 0.09750, R²>.9 0/64, R²≤0 3
+  ridge_path   0.04074 / 0.10205, R²>.9 0/64, R²≤0 0
+  guided       0.05319 / 0.12951, R²>.9 0/64, R²≤0 1
+  random       0.03742 / 0.13610, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.02178, wins 47/64
+  Guided - random  +0.01576, wins 44/64
+turnedwave_wave_v03
+  ridge        0.08483 / 0.33853, R²>.9 0/64, R²≤0 0
+  initial      0.08471 / 0.34049, R²>.9 0/64, R²≤0 0
+  ridge_path   0.10536 / 0.34410, R²>.9 0/64, R²≤0 0
+  guided       0.11243 / 0.34336, R²>.9 0/64, R²≤0 0
+  random       0.08558 / 0.31816, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.02759, wins 51/64
+  Guided - random  +0.02684, wins 57/64
+turnedwave_wave_v1
+  ridge        0.34104 / 0.53576, R²>.9 0/64, R²≤0 0
+  initial      0.34104 / 0.53576, R²>.9 0/64, R²≤0 0
+  ridge_path   0.35854 / 0.52853, R²>.9 0/64, R²≤0 0
+  guided       0.36132 / 0.51148, R²>.9 0/64, R²≤0 0
+  random       0.34129 / 0.52989, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.02029, wins 52/64
+  Guided - random  +0.02003, wins 52/64
+turnedwave_fold_v0
+  ridge        0.28021 / 0.08773, R²>.9 0/64, R²≤0 0
+  initial      0.28012 / 0.08881, R²>.9 0/64, R²≤0 0
+  ridge_path   0.31150 / 0.10040, R²>.9 0/64, R²≤0 0
+  guided       0.32237 / 0.13498, R²>.9 0/64, R²≤0 0
+  random       0.28112 / 0.11023, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.04216, wins 52/64
+  Guided - random  +0.04125, wins 52/64
+turnedwave_fold_v03
+  ridge        0.39482 / 0.28244, R²>.9 0/64, R²≤0 0
+  initial      0.39599 / 0.28945, R²>.9 0/64, R²≤0 0
+  ridge_path   0.44578 / 0.31432, R²>.9 0/64, R²≤0 0
+  guided       0.45820 / 0.30293, R²>.9 0/64, R²≤0 0
+  random       0.40081 / 0.29126, R²>.9 0/64, R²≤0 0
+  Guided - ridge   +0.06338, wins 58/64
+  Guided - random  +0.05740, wins 59/64
+turnedwave_fold_v1
+  ridge        0.58680 / 0.49635, R²>.9 3/64, R²≤0 0
+  initial      0.58507 / 0.49495, R²>.9 3/64, R²≤0 0
+  ridge_path   0.61594 / 0.47825, R²>.9 4/64, R²≤0 0
+  guided       0.62455 / 0.46110, R²>.9 4/64, R²≤0 0
+  random       0.58830 / 0.48619, R²>.9 3/64, R²≤0 0
+  Guided - ridge   +0.03775, wins 57/64
+  Guided - random  +0.03625, wins 57/64
+all six
+  ridge        0.28652 / 0.30466, R²>.9 3/384, R²≤0 0
+  initial      0.28613 / 0.30783, R²>.9 3/384, R²≤0 3
+  ridge_path   0.31298 / 0.31127, R²>.9 4/384, R²≤0 0
+  guided       0.32201 / 0.31389, R²>.9 4/384, R²≤0 1
+  random       0.28909 / 0.31197, R²>.9 3/384, R²≤0 0
+  Guided - ridge   +0.03549, wins 63/64
+  Guided - random  +0.03292, wins 64/64
+Median selected Guided step 7.0, median six-task fit 3.770s
+
+housing, 10/10 seeds
+Exploratory Housing results across overlapping splits
+ridge        0.60082 [0.23294, 0.66133]
+  Guided difference +0.07818, wins 10/10
+initial      0.60082 [0.23294, 0.66133]
+ridge_path   0.67262 [0.65247, 0.70402]
+guided       0.67901 [0.65398, 0.70703]
+random       0.60082 [0.23294, 0.66133]
+  Guided difference +0.07818, wins 10/10
+linear       0.25374 [-2.90065, 0.62442]
+  Guided difference +0.42527, wins 10/10
+flat         0.71729 [0.67730, 0.75617]
+  Guided difference -0.03828, wins 2/10
+
+both passed: {'turnedwave_wave_v0': True, 'turnedwave_fold_v0': True}

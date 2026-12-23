@@ -2904,3 +2904,117 @@ labels. If that works with the exact bank, test it on evolved
 banks before asking how to discover neurons and represented
 variables jointly. Keep alternative representations and
 structural discovery open.
+
+## Idea F scalar sensitivity feedback (2026-12-23, off protocol)
+
+The [design and code](multilayer_rotated_axes.md#scalar-sensitivity-feedback-off-protocol)
+were frozen at `e1401fc`. On each rotated Wave task, the method fitted a
+one-dimensional nonlinear readout of a linear combination of six supplied
+activities. Guided took 12 local corrections along each of 12 initial
+directions, fitting a fresh outer readout at each iterate. The corrections
+used the 2500 noisy fit labels and the fitted readout's sensitivity. The
+chooser used a separate 750 noisy labels. A further 750 rows were reserved
+for mutation ranking on transfer. The hidden coordinate was used only to
+measure alignment on the independent 32000-row clean test set.
+
+### Exact banks
+
+Both zero-direct-weight tasks passed the frozen criterion on both Fourier
+panels. Entries are paired changes in final clean $R^2$ with marginal
+two-sided 90% Student intervals over 64 seeds per task and panel.
+
+| Link at zero direct weight | Seeds | Guided minus Ridge | Guided minus Random | Guided mean $R^2$ | Guided $R^2>.9$ |
+|---|---|---:|---:|---:|---:|
+| Wave | 2632–2695 | +.65531 [.57453, .73608] | +.52662 [.44231, .61092] | .68941 | 39/64 |
+| Wave | 2696–2759 | +.60271 [.51827, .68714] | +.48191 [.40286, .56096] | .63958 | 35/64 |
+| Fold | 2632–2695 | +.81658 [.79124, .84193] | +.36344 [.33555, .39134] | .99858 | 64/64 |
+| Fold | 2696–2759 | +.80205 [.77401, .83009] | +.35368 [.32429, .38307] | .99862 | 64/64 |
+
+Guided won every primary comparison against Ridge and every comparison
+against Random on Fold. It beat Random on 59/64 Wave seeds in each panel.
+Guided had zero scores at or below zero on either task. Random shared all 12
+initial directions and matched the 156 outer fits and validation candidates.
+Guided incurred the additional feedback solves. Zero direct weight still
+permits label–coordinate correlation, and squared Pearson alignment ignores
+sign.
+
+The Fold solution was reliable. Wave recovery was intermittent even with the
+exact activities. The 13-candidate Ridge path was useful, with Guided gaining
+a further .53253 and .46180 on Wave and .39211 and .33344 on Fold. Guided chose
+an updated non-ridge start on 60/64 and 53/64 Wave seeds and 60/64 and 56/64
+Fold seeds. The comparison supports using multiple starting directions under
+this search procedure. It also gives Guided more trajectories and outer fits
+than the Ridge path.
+
+| Panel, six-task means | Ridge | Initial | Ridge path | Guided | Random |
+|---|---:|---:|---:|---:|---:|
+| Exact first | .50273 | .54264 | .77716 | .94560 | .62275 |
+| Exact repeat | .49729 | .53953 | .79842 | .93830 | .62047 |
+| Evolved transfer | .28652 | .28613 | .31298 | .32201 | .28909 |
+
+### Evolved activities and Housing
+
+The exact-bank result triggered the Fourier transfer panel on seeds
+2760–2823. Guided gained .03549 over Ridge (63/64 seed means), .03292 over
+Random (64/64), and .00903 over Ridge path (44/64). At zero direct weight,
+Guided averaged .05319 on Wave and .32237 on Fold. Neither task had a score
+above .9, and mean squared hidden alignment was .12951 and .13498. The
+transfer uses fresh seeds and a different activity bank. The small gains
+leave discovery of useful activities together with the scalar as the main
+research question.
+
+The exploratory California Housing panel used fit-standardized coordinates
+and 10 overlapping splits, seeds 2824–2833. The ordinary Ridge arm uses the
+nonlinear outer readout on the ridge direction fitted to the observed labels.
+The single Ridge path recovered most of the gain from that direction.
+
+| Choice | Test $R^2$ mean [range] | Guided wins |
+|---|---:|---:|
+| Ridge, Initial and Random | .60082 [.23294, .66133] | 10/10 against each |
+| Ridge path | .67262 [.65247, .70402] | 6/10, 3 ties |
+| Guided | .67901 [.65398, .70703] | |
+| Straight linear ridge | .25374 [−2.90065, .62442] | 10/10 |
+| Flat 256-neuron NEF | .71729 [.67730, .75617] | 2/10 |
+
+The flat NEF led this panel. Straight linear ridge had a median $R^2$ of
+.60167, and split 2829 strongly depressed its mean. As a post hoc check, the
+archived linear fit reproduced $R^2=-2.90065$ on all 4128 held-out rows.
+Its worst prediction was −121.35 for a target of 1.375. That row's average
+occupancy was 1243.33, compared with a maximum of 63.75 in the fit split,
+and it accounted for 70.2% of the test squared error. The next-largest
+residual accounted for 12.3%. Scoring the same predictions with the worst
+row omitted gives $R^2=-.16159$. The panel retains every row and its original
+score. [Linear residual check](../results/ml_gate/pilots/2026-12-21_rotated/scalar/check_housing_linear.py)
+
+### Recovery and verification
+
+The first run completed its panels, but its temporary archives were lost
+when the Codex session was killed after running out of memory during
+verification. The recovery used a durable output directory, two workers, one
+thread per worker and an 8000000 KB virtual memory limit per process. An initial
+Housing cache lookup failed. Adding the installed loader's `_py3` filename
+alias and resuming completed Housing with the three synthetic archives
+byte-identical across the resume. The captured first run and recovery agree
+on every non-timing synthetic result in the summary and on the verdict. The
+original Housing completion log survived, and its scores were unavailable
+for cross-run comparison.
+
+The recovered archives contain 384 rows each for first, repeat and transfer,
+plus 10 Housing rows. They use the watched-source identity
+`722816f2433ab2fe9c5347d638cdaf72367580d5`. An independent reviewer
+recomputed the intervals and branch, checked source and data hashes and
+verified scalar selection against saved candidate losses. The Housing
+baseline rows retain each winning alpha and validation loss. Replays of
+seeds 2632, 2696, 2760 and 2824 matched all archived fields except timing.
+[Full summary and task breakdown](../results/ml_gate/pilots/2026-12-21_rotated/scalar/summary.txt),
+[archives](../results/ml_gate/pilots/2026-12-21_rotated/scalar/archive/),
+[run log](../results/ml_gate/pilots/2026-12-21_rotated/scalar.log),
+[reproduction and replay checks](../results/ml_gate/pilots/2026-12-21_rotated/scalar/reproduction.md).
+
+The next comparison should rank candidate neuron changes with a locally
+adjusted scalar while searching, against ranking proposals first and fitting
+the scalar afterward. Start from shared bank checkpoints and candidate
+batches. Match fit and selection data, candidate counts, widths and scalar
+budgets. Carry the Housing comparison alongside with an NEF activity bank,
+the single Ridge path and the flat NEF.
+[Research backlog](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer)

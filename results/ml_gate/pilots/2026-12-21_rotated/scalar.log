@@ -1,0 +1,264 @@
+first outer=fourier bank=exact pending=64
+first seed 2632 complete, 6 rows
+first seed 2633 complete, 12 rows
+first seed 2634 complete, 18 rows
+first seed 2635 complete, 24 rows
+first seed 2636 complete, 30 rows
+first seed 2637 complete, 36 rows
+first seed 2639 complete, 42 rows
+first seed 2638 complete, 48 rows
+first seed 2640 complete, 54 rows
+first seed 2641 complete, 60 rows
+first seed 2642 complete, 66 rows
+first seed 2643 complete, 72 rows
+first seed 2644 complete, 78 rows
+first seed 2645 complete, 84 rows
+first seed 2646 complete, 90 rows
+first seed 2647 complete, 96 rows
+first seed 2648 complete, 102 rows
+first seed 2649 complete, 108 rows
+first seed 2650 complete, 114 rows
+first seed 2651 complete, 120 rows
+first seed 2652 complete, 126 rows
+first seed 2653 complete, 132 rows
+first seed 2654 complete, 138 rows
+first seed 2655 complete, 144 rows
+first seed 2656 complete, 150 rows
+first seed 2657 complete, 156 rows
+first seed 2658 complete, 162 rows
+first seed 2659 complete, 168 rows
+first seed 2660 complete, 174 rows
+first seed 2661 complete, 180 rows
+first seed 2662 complete, 186 rows
+first seed 2663 complete, 192 rows
+first seed 2664 complete, 198 rows
+first seed 2665 complete, 204 rows
+first seed 2667 complete, 210 rows
+first seed 2666 complete, 216 rows
+first seed 2669 complete, 222 rows
+first seed 2668 complete, 228 rows
+first seed 2670 complete, 234 rows
+first seed 2671 complete, 240 rows
+first seed 2672 complete, 246 rows
+first seed 2673 complete, 252 rows
+first seed 2674 complete, 258 rows
+first seed 2675 complete, 264 rows
+first seed 2676 complete, 270 rows
+first seed 2677 complete, 276 rows
+first seed 2678 complete, 282 rows
+first seed 2679 complete, 288 rows
+first seed 2680 complete, 294 rows
+first seed 2681 complete, 300 rows
+first seed 2682 complete, 306 rows
+first seed 2683 complete, 312 rows
+first seed 2684 complete, 318 rows
+first seed 2685 complete, 324 rows
+first seed 2686 complete, 330 rows
+first seed 2687 complete, 336 rows
+first seed 2688 complete, 342 rows
+first seed 2689 complete, 348 rows
+first seed 2690 complete, 354 rows
+first seed 2691 complete, 360 rows
+first seed 2692 complete, 366 rows
+first seed 2693 complete, 372 rows
+first seed 2694 complete, 378 rows
+first seed 2695 complete, 384 rows
+first complete, next=repeat
+repeat outer=fourier bank=exact pending=64
+repeat seed 2697 complete, 6 rows
+repeat seed 2696 complete, 12 rows
+repeat seed 2698 complete, 18 rows
+repeat seed 2699 complete, 24 rows
+repeat seed 2701 complete, 30 rows
+repeat seed 2700 complete, 36 rows
+repeat seed 2702 complete, 42 rows
+repeat seed 2703 complete, 48 rows
+repeat seed 2704 complete, 54 rows
+repeat seed 2705 complete, 60 rows
+repeat seed 2706 complete, 66 rows
+repeat seed 2707 complete, 72 rows
+repeat seed 2709 complete, 78 rows
+repeat seed 2708 complete, 84 rows
+repeat seed 2710 complete, 90 rows
+repeat seed 2711 complete, 96 rows
+repeat seed 2712 complete, 102 rows
+repeat seed 2713 complete, 108 rows
+repeat seed 2714 complete, 114 rows
+repeat seed 2715 complete, 120 rows
+repeat seed 2716 complete, 126 rows
+repeat seed 2717 complete, 132 rows
+repeat seed 2718 complete, 138 rows
+repeat seed 2719 complete, 144 rows
+repeat seed 2720 complete, 150 rows
+repeat seed 2721 complete, 156 rows
+repeat seed 2722 complete, 162 rows
+repeat seed 2723 complete, 168 rows
+repeat seed 2724 complete, 174 rows
+repeat seed 2725 complete, 180 rows
+repeat seed 2727 complete, 186 rows
+repeat seed 2726 complete, 192 rows
+repeat seed 2728 complete, 198 rows
+repeat seed 2729 complete, 204 rows
+repeat seed 2731 complete, 210 rows
+repeat seed 2730 complete, 216 rows
+repeat seed 2733 complete, 222 rows
+repeat seed 2732 complete, 228 rows
+repeat seed 2735 complete, 234 rows
+repeat seed 2734 complete, 240 rows
+repeat seed 2736 complete, 246 rows
+repeat seed 2737 complete, 252 rows
+repeat seed 2738 complete, 258 rows
+repeat seed 2739 complete, 264 rows
+repeat seed 2740 complete, 270 rows
+repeat seed 2741 complete, 276 rows
+repeat seed 2742 complete, 282 rows
+repeat seed 2743 complete, 288 rows
+repeat seed 2744 complete, 294 rows
+repeat seed 2745 complete, 300 rows
+repeat seed 2746 complete, 306 rows
+repeat seed 2747 complete, 312 rows
+repeat seed 2748 complete, 318 rows
+repeat seed 2749 complete, 324 rows
+repeat seed 2750 complete, 330 rows
+repeat seed 2751 complete, 336 rows
+repeat seed 2752 complete, 342 rows
+repeat seed 2753 complete, 348 rows
+repeat seed 2754 complete, 354 rows
+repeat seed 2755 complete, 360 rows
+repeat seed 2756 complete, 366 rows
+repeat seed 2757 complete, 372 rows
+repeat seed 2758 complete, 378 rows
+repeat seed 2759 complete, 384 rows
+repeat complete, next=transfer
+transfer outer=fourier bank=evolved pending=64
+transfer seed 2760 complete, 6 rows
+transfer seed 2761 complete, 12 rows
+transfer seed 2762 complete, 18 rows
+transfer seed 2763 complete, 24 rows
+transfer seed 2764 complete, 30 rows
+transfer seed 2765 complete, 36 rows
+transfer seed 2766 complete, 42 rows
+transfer seed 2767 complete, 48 rows
+transfer seed 2768 complete, 54 rows
+transfer seed 2769 complete, 60 rows
+transfer seed 2770 complete, 66 rows
+transfer seed 2771 complete, 72 rows
+transfer seed 2772 complete, 78 rows
+transfer seed 2773 complete, 84 rows
+transfer seed 2774 complete, 90 rows
+transfer seed 2775 complete, 96 rows
+transfer seed 2776 complete, 102 rows
+transfer seed 2777 complete, 108 rows
+transfer seed 2778 complete, 114 rows
+transfer seed 2779 complete, 120 rows
+transfer seed 2780 complete, 126 rows
+transfer seed 2781 complete, 132 rows
+transfer seed 2782 complete, 138 rows
+transfer seed 2783 complete, 144 rows
+transfer seed 2784 complete, 150 rows
+transfer seed 2785 complete, 156 rows
+transfer seed 2787 complete, 162 rows
+transfer seed 2786 complete, 168 rows
+transfer seed 2788 complete, 174 rows
+transfer seed 2789 complete, 180 rows
+transfer seed 2790 complete, 186 rows
+transfer seed 2791 complete, 192 rows
+transfer seed 2792 complete, 198 rows
+transfer seed 2793 complete, 204 rows
+transfer seed 2794 complete, 210 rows
+transfer seed 2795 complete, 216 rows
+transfer seed 2796 complete, 222 rows
+transfer seed 2797 complete, 228 rows
+transfer seed 2798 complete, 234 rows
+transfer seed 2799 complete, 240 rows
+transfer seed 2800 complete, 246 rows
+transfer seed 2801 complete, 252 rows
+transfer seed 2802 complete, 258 rows
+transfer seed 2803 complete, 264 rows
+transfer seed 2804 complete, 270 rows
+transfer seed 2805 complete, 276 rows
+transfer seed 2806 complete, 282 rows
+transfer seed 2807 complete, 288 rows
+transfer seed 2808 complete, 294 rows
+transfer seed 2809 complete, 300 rows
+transfer seed 2810 complete, 306 rows
+transfer seed 2811 complete, 312 rows
+transfer seed 2812 complete, 318 rows
+transfer seed 2813 complete, 324 rows
+transfer seed 2814 complete, 330 rows
+transfer seed 2815 complete, 336 rows
+transfer seed 2816 complete, 342 rows
+transfer seed 2817 complete, 348 rows
+transfer seed 2818 complete, 354 rows
+transfer seed 2819 complete, 360 rows
+transfer seed 2820 complete, 366 rows
+transfer seed 2821 complete, 372 rows
+transfer seed 2822 complete, 378 rows
+transfer seed 2823 complete, 384 rows
+transfer complete, next=housing
+housing outer=fourier bank=coordinates pending=10
+multiprocessing.pool.RemoteTraceback:
+"""
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/results/ml_gate/pilots/2026-12-21_rotated/run_scalar_feedback.py", line 282, in batch
+    return data.housing(seed, identity)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/amnesia/Persistent/src/leenef/venv/lib/python3.13/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/results/ml_gate/pilots/2026-12-21_rotated/scalar_data.py", line 158, in housing
+    data = real_data.load_data(real_data.Cell(HOUSING, seed, (), smoke=smoke))
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/benchmarks/ml_gate/real_data.py", line 116, in load_data
+    x, y, xt, yt, meta = _load_california_housing(
+                         ~~~~~~~~~~~~~~~~~~~~~~~~^
+        cell.seed, standardize=False, download_if_missing=False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/benchmarks/sl_clean/_c7_housing_exp.py", line 49, in _load_california_housing
+    data = fetch_california_housing(download_if_missing=download_if_missing)
+  File "/home/amnesia/Persistent/src/leenef/venv/lib/python3.13/site-packages/sklearn/utils/_param_validation.py", line 218, in wrapper
+    return func(*args, **kwargs)
+  File "/home/amnesia/Persistent/src/leenef/venv/lib/python3.13/site-packages/sklearn/datasets/_california_housing.py", line 169, in fetch_california_housing
+    raise OSError("Data not found and `download_if_missing` is False")
+OSError: Data not found and `download_if_missing` is False
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/results/ml_gate/pilots/2026-12-21_rotated/scalar/run_scalar_feedback_2workers.py", line 21, in <module>
+    main()
+    ~~~~^^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/results/ml_gate/pilots/2026-12-21_rotated/scalar/run_scalar_feedback_2workers.py", line 17, in main
+    run.run(args.out, args.resume)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/results/ml_gate/pilots/2026-12-21_rotated/run_scalar_feedback.py", line 341, in run
+    panels[stage] = run_stage(directory, stage, pool, launch)
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/amnesia/Persistent/src/leenef-multi-layer-resumed/results/ml_gate/pilots/2026-12-21_rotated/run_scalar_feedback.py", line 299, in run_stage
+    for chunk in pool.imap_unordered(batch, jobs):
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+OSError: Data not found and `download_if_missing` is False
+first outer=fourier bank=exact pending=0
+first complete, next=repeat
+repeat outer=fourier bank=exact pending=0
+repeat complete, next=transfer
+transfer outer=fourier bank=evolved pending=0
+transfer complete, next=housing
+housing outer=fourier bank=coordinates pending=10
+housing seed 2824 complete, 1 rows
+housing seed 2825 complete, 2 rows
+housing seed 2826 complete, 3 rows
+housing seed 2827 complete, 4 rows
+housing seed 2828 complete, 5 rows
+housing seed 2829 complete, 6 rows
+housing seed 2830 complete, 7 rows
+housing seed 2831 complete, 8 rows
+housing seed 2832 complete, 9 rows
+housing seed 2833 complete, 10 rows
+housing complete, next=None

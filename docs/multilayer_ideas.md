@@ -148,10 +148,20 @@ direct weight. Using hidden supervision on the exact bank
 gained a further .48880, while using hidden supervision on the
 evolved bank improved alignment and lowered final $R^2$ by
 .03861. Rotated Abs gained from hidden supervision on the
-evolved bank. The next test will isolate learning scalar
-combinations from final prediction error on a supplied bank,
-with the hidden coordinate reserved for the diagnostics.
+evolved bank.
 [Exact bank and supervision pilot](multilayer_sweeps.md#idea-f-exact-banks-and-hidden-supervision-2026-12-23-off-protocol)
+
+With the exact Wave bank supplied, fitting the scalar by final prediction
+error beat ordinary ridge and a validation-candidate-matched random search
+on both zero-direct-weight tasks and both Fourier panels. Fold exceeded
+$.9$ in all 128 runs and Wave in 74/128. Multiple initial directions helped
+beyond corrections from the ordinary ridge start. On evolved activities
+the mean gain was small and alignment remained weak. On California Housing
+with raw coordinates, the single Ridge path nearly matched multistart
+feedback, and the flat NEF had the highest mean test score. Test whether
+scoring neuron changes with a locally adjusted scalar helps discover better
+activities, and carry a comparison on Housing with an NEF activity bank.
+[Scalar sensitivity feedback pilot](multilayer_sweeps.md#idea-f-scalar-sensitivity-feedback-2026-12-23-off-protocol)
 
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
@@ -989,8 +999,8 @@ Keep the following questions separate.
 | What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
-| Can final prediction error identify a scalar combination from ordinary labels? | Supply the exact rotated activities and evaluate scalar combinations through a one-dimensional nonlinear readout. The diagnostic found a strong bank-by-supervision interaction and a large gap at zero direct weight. [Exact bank and supervision pilot](multilayer_sweeps.md#idea-f-exact-banks-and-hidden-supervision-2026-12-23-off-protocol) | Keep $h$ hidden during fitting and selection. Compare with ordinary target ridge and keep Flat, using the hidden references to measure headroom. Check the zero-weight cases separately. If useful, apply the same test to evolved banks before jointly learning the activities and what they represent. |
-| Can evolution discover useful neurons and their represented variables together? | After isolating the effect of changing the scalar decoder on fixed banks, revisit direction search and structural discovery with train-only downstream comparisons. | Compare joint and staged search at matched budgets. Keep alternative representations, raw additions and shuffled controls live, and measure whether routes earn the cost of keeping their parents. |
+| Does adjusting the scalar while ranking neuron changes discover better activities? | Score each candidate activity change after locally correcting its scalar for downstream error. The [fixed-bank diagnostic](multilayer_sweeps.md#idea-f-scalar-sensitivity-feedback-2026-12-23-off-protocol) found strong effects on the exact activities and small gains on evolved activities. | Compare with ranking proposals by ordinary fitness and fitting the same scalar after the bank is frozen. Compare rankings on shared candidate batches from identical bank checkpoints. In full search, match proposal counts, width, scalar fit budget and access to fit and ranking rows. Reserve final validation and test rows, and keep the hidden coordinate available only for synthetic diagnostics. Retain flat proposals and account for outer fits, feedback solves and replay. |
+| Does the same approach help on a real-data activity bank? | Fit a scalar on Housing after mapping coordinates to a budgeted NEF activity bank. Carry the single Ridge path as the lower-cost scalar search, alongside multistart feedback. | Hold the splits and activity budget fixed. Compare with the flat NEF and the existing raw-coordinate scalar reference. Choose regularization and any other settings without test scores. Report paired split results and keep the interpretation descriptive because splits overlap. |
 | Can a candidate earn the cost of its parents? | Treat the last user of a parent as responsible for the space released when the connection is removed. Contrast a choice of raw or decoded input for the same template with fixed proposal quotas. | Count every activation once, including shared parents. Preserve the flat option and test dependence by removing routes and refitting. Keep simple forwarding and signed contributions distinct. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
