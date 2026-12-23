@@ -2069,3 +2069,120 @@ Confirm a single runner. After it exits, read the saved results.
 ```bash
 python "$p/run_diagnosis.py" --out /tmp/rotated-diagnosis --summary
 ```
+
+## Scalar sensitivity feedback (off protocol)
+
+The exact-bank diagnostic left a large gap between the scalar fit on noisy
+labels and the scalar supervised on the hidden coordinate. On the same six
+rotated Wave tasks, fit a scalar index using downstream prediction error.
+The two zero-direct-weight tasks are primary. The link can still induce
+correlation with the hidden coordinate at zero direct weight.
+
+### Fixed banks and readouts
+
+Supply the six exact Wave neuron activities as a fixed bank. For each seed,
+use the first 2500 examples to fit, reserve the next 750 for bank evolution
+in the conditional transfer panel, and use the last 750 to choose via noisy
+final mean squared error. Keep the selected fit-row readout as fitted.
+The scalar search receives only bank activities and ordinary noisy labels.
+Use the 32000 independent clean test examples and their hidden coordinates
+after selection to measure final $R^2$ and squared Pearson alignment.
+
+Standardize the six activity columns using fit rows. Let $A$ be this
+standardized fit design and rescale each coefficient vector $w$ so its
+centered scalar $z=Aw$ has unit fit-row RMS. For each scalar, fit the
+mutation-fitness pilot's outer readout, including the scalar skip and
+fit-row feature standardization. The outer trace ridge strength is
+$10^{-3}$.
+
+Start with the ordinary noisy-label ridge decoder $T_y$, with trace ridge
+strength $10^{-6}$. Add eleven independent standard normal coefficient
+vectors, shared across the six tasks of a seed before scalar
+normalization. For each of the 12 starts, make 12 corrections. Given the
+current fit residual $r=y-\hat y$ and analytic derivative
+$s_i=\partial\hat y_i/\partial z_i$ of the fitted outer readout, hold the
+readout and its feature normalizers fixed for the correction. The
+normalized index has Jacobian
+
+$$
+J=A-z(z^\top A/n), \qquad B=\operatorname{diag}(s)J.
+$$
+
+Use trace ridge strength $10^{-3}$ to solve $B\delta\approx r$. Subtract
+the radial component $w(z^\top A\delta/n)$ from $\delta$, cap the
+fit-row RMS of the resulting scalar change at .25, add the correction to
+$w$ and renormalize. The residual is from the ordinary in-sample fit.
+Fit a fresh outer readout after every update. Every iterate, including
+step zero, enters the validation choice.
+
+| Choice | Candidates |
+| --- | --- |
+| Ridge | The ordinary $T_y$ scalar and its fit-row outer readout |
+| Initial | The 12 initial scalars |
+| Ridge path | The 13 scalars from the ordinary ridge start |
+| Guided | All 156 scalars from the 12 trajectories |
+| Random | The same 12 initial scalars and 144 fresh independent standard normal directions, with 156 outer fits including the shared initial fits |
+
+Ties favor the earliest step and then the earliest start. Random ties
+follow draw order after the initial candidates. Saved indices start at
+zero, with start zero assigned to ordinary ridge. Record every candidate's
+validation error, the selected indices and model hashes, fit timing, clean
+test $R^2$ and squared hidden alignment. Random matches the number of
+outer fits and validation candidates. Guided also uses the feedback
+solves.
+
+### Panels and decision
+
+1. Run the Fourier outer basis on seeds 2632–2695. Run its independent
+   repeat on seeds 2696–2759 after integrity checks pass.
+2. For each zero-direct-weight task and each panel, compute separate
+   two-sided 90% Student intervals across seeds for the paired final
+   clean $R^2$ differences Guided minus Ridge and Guided minus Random.
+   A task passes if both lower endpoints are strictly positive on both
+   Fourier panels. One passing task is mixed evidence. Report effect
+   sizes, per-choice fractions above .9, counts at or below zero, and
+   paired wins. Report all six task means and their breakdown as
+   secondary comparisons. The intervals are marginal to each contrast.
+3. If either task passes, use the Fourier basis and the matching Next
+   evolved Wave group for all six tasks on seeds 2760–2823. Freeze the
+   group using the existing mutation procedure, with only the first
+   2500 examples for fit and the next 750 to rank mutations. Discard the
+   fitness chooser, whose unused calculation receives copies of fit rows.
+   If neither task passes, use the same fresh seeds with the exact bank
+   and absolute-value outer basis. Report paired descriptive results in
+   either case and stop synthetic comparisons.
+4. Run the independent exploratory California Housing panel on split
+   seeds 2824–2833 in either branch. Use the existing cached loader and
+   its fit, validation and test partitions with the eight fit-standardized
+   raw coordinates as the fixed bank. Use the same scalar search and
+   Fourier readout. Compare to ordinary linear ridge and a flat
+   256-neuron absolute-value NEF with seeded unit directions, training
+   centers and gains uniform on $[.5,2]$. For each baseline, choose trace
+   ridge strength on validation from
+   $\{10^{-6},10^{-5},10^{-4},10^{-3},10^{-2},10^{-1},1\}$. Fit all
+   parameters on fit rows. Report test $R^2$ means and ranges and Guided
+   win counts against Ridge, Random, linear ridge and the flat NEF.
+   Splits overlap, so these comparisons are descriptive.
+
+Check in each stage that seed blocks, source and data hashes, and
+validation choices agree with the protocol. Investigate integrity
+failures before advancing. Pre-launch smoke checks use synthetic seeds
+995–998 and dummy Housing. The housing cache is read-only and the existing
+loader disables downloads.
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export SKLEARN_DATA="$PWD/../leenef/data/sklearn"
+python -m pytest -q "$p/check_scalar_feedback.py"
+setsid python -u "$p/run_scalar_feedback.py" --out /tmp/scalar-feedback </dev/null >/tmp/scalar-feedback.log 2>&1 &
+disown
+pgrep -af '[r]un_scalar_feedback.py --out /tmp/scalar-feedback( |$)'
+```
+
+Confirm a single writer. The archive saves one completed seed block at
+a time. Resume from the same commit and environment with `--resume`.
+
+```bash
+python "$p/run_scalar_feedback.py" --out /tmp/scalar-feedback --summary
+```
