@@ -1867,3 +1867,95 @@ python -m pytest -q "$p"/check_forward*.py
 python -u "$p/run_forward.py" --out /tmp/forward
 python "$p/forward_summary.py" /tmp/forward
 ```
+
+## Mutating directions for the next layer (off protocol)
+
+Can downstream accuracy guide the search for better first-layer
+predictions when the candidate bank misses the teacher's directions?
+Use the 12 rotated tasks from the preceding forwarding experiment.
+They cross rotated Abs and Wave teachers with the wave and fold
+links and direct weights $v$ in $\{0, .3, 1\}$. Preserve the teachers,
+noise, calibration and independent clean test protocol. The learner
+receives the inputs, initial feature bank and noisy target columns.
+The rotation, hidden coordinates and clean targets are unavailable
+during fitting and selection.
+
+### Fits and mutation
+
+Fit all decoders and feature transforms using the first 2500 noisy
+examples. Compare mutations using the next 750 noisy examples.
+Reserve the last 750 noisy examples for one final choice per arm.
+Keep the preceding linear, quadratic, abs, wave and whole groups,
+the 49-activity Flat reference, and both trace ridge strengths.
+Every composition passes just the standardized first prediction
+to the second layer. Flat uses the direct readout.
+
+Separately for each target, start one search from the six absolute
+projections and one from the six wave projections. Keep the
+activation and slot gain fixed, including the alternating wave gains
+1.25 and 2.5. Run eight rounds per search. At each round propose six
+children from the current parent, one for each direction slot.
+Replace that direction with the normalized sum of the parent
+direction and 0.3 times a standard Gaussian vector. At rounds 4
+and 8 replace it with the normalized Gaussian vector itself.
+Draw a single stream of Gaussian innovations per seed, shared across
+targets, groups and arms by round and slot. Keep the parent or
+the best single child. Resolve ties in favor of the parent, then
+the earliest slot.
+
+**Now** compares the first-stage noisy ranking MSE and fits the
+second stage only for the final surviving bank. **Next** fits both
+stages and compares second-stage noisy ranking MSE. The two arms
+start from the same directions and have the same proposal budget.
+In either arm the first stage fits noisy labels, and the second
+stage uses the surviving or proposed first prediction as its input.
+The selected readouts are carried forward without refitting.
+
+### Final choice and decision
+
+**Frozen** chooses from Flat and the five unchanged compositions.
+Now and Next each add their own evolved Abs and Wave compositions
+to that same menu. All three arms minimize final validation MSE
+using the second prediction for compositions and the direct
+prediction for Flat. Ties go to Flat, then Linear, Quadratic, Abs,
+Wave, Whole, evolved Abs and evolved Wave, in that order.
+
+Test the frozen choices on 32000 independent clean examples per
+seed. Report first and final test $R^2$, first prediction's squared
+correlation with the hidden coordinate, both validation splits'
+errors, final choices and every round's mutation scores and winner.
+The summary breaks out selection of an evolved composition by
+teacher type, link and direct weight, and reports turnover over
+the full mixture. All 12 tasks enter the decision at equal weight.
+Only the comparison with Now isolates the mutation objective
+at equal search budgets.
+
+1. Run both Fourier panels on seeds 2248–2311 and 2312–2375.
+2. For each seed, average the 12 paired differences in final
+   clean test $R^2$ between Next and each of Now, Frozen and Flat.
+   A panel passes if the lower endpoint of each two-sided 90%
+   Student interval across seed means is strictly positive.
+3. If both Fourier panels pass, run the absolute-value second
+   layer on seeds 2376–2439, apply the same criterion and stop.
+   Partial panels cannot trigger the next stage.
+
+With the project environment active, write to a fresh output
+directory. Resume with `--resume` and the same commit and environment.
+A completed seed block is saved atomically with model, source and
+dataset hashes.
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q "$p"/check_fitness*.py
+setsid python -u "$p/run_fitness.py" --out /tmp/mutation-fitness </dev/null >/tmp/mutation-fitness.log 2>&1 &
+disown
+pgrep -af '[r]un_fitness.py --out /tmp/mutation-fitness( |$)'
+```
+
+Confirm one runner is listed. After it exits, read the verdict and
+diagnostics from the saved panels.
+
+```bash
+python "$p/fitness_summary.py" /tmp/mutation-fitness
+```
