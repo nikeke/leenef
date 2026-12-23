@@ -46,10 +46,19 @@ Use the user-level delegation rules for model selection and workflow.
 The following apply specifically to leenef experiments and papers.
 
 - **Experiment handoff.** Give the implementer the relevant spec, equations,
-  controls, seed and split assignments, and decision rule. Identify which
+  controls, seed and split assignments, and decision rule. Specify when
+  to repeat, run a conditional comparison, stop, or escalate. Identify which
   runs are exploratory and which count toward the verdict. Assign each
   concurrent runner distinct output paths so two processes cannot update
   the same result file.
+- **Experiment ownership.** For a substantial study, the lead designs the
+  experiment and interprets the results. Have Sol coordinate implementation,
+  tests, independent review, and fixes. After any required protocol freeze,
+  have Luna run the approved stages, monitor for stalls, and verify the
+  expected rows, identities, and reproducibility. The lead waits for a
+  decision point or completion. Request a compact table of effects and
+  uncertainty, checks, deviations, and artifact paths. Give the verdict
+  back to Sol for the sweep log and evidence review.
 - **Scientific review.** Before an expensive sweep, have an independent
   reviewer challenge the design. Check that the controls isolate the
   proposed mechanism, model selection cannot see held-out data, and the
