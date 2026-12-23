@@ -2206,3 +2206,176 @@ a time. Resume from the same commit and environment with `--resume`.
 ```bash
 python "$p/scalar/run_scalar_feedback_2workers.py" --out .research-runs/rotated/scalar-feedback --summary
 ```
+
+## Joint bank and scalar feedback (off protocol)
+
+Compare two ways to fit the six-neuron activity bank together with a
+scalar index. The first compares how candidate neuron substitutions are
+ranked during bank search. The second uses a local derivative of the
+predictor to correct the encoder directions and scalar coefficients at
+the same time. Both use ordinary noisy labels. The hidden coordinate
+and rotated directions are used only to generate the synthetic targets
+and to measure alignment after selection.
+
+### Mutation ranking and final scalar fit
+
+Use the six turned-Wave tasks from the earlier scalar feedback transfer.
+For each seed, fit on the first 2500 noisy examples, rank substitutions
+on the next 750, and choose the final model on the last 750 by noisy
+mean squared error. Use 32000 independent clean examples to measure test
+$R^2$ and squared Pearson alignment after all choices are fixed. The
+initial bank is the same six ordinary unrotated Wave neurons for every
+arm, with gain alternating between 1.25 and 2.5 and centers at zero.
+
+| Bank | Mutation rounds | Score used for mutation ranking |
+| --- | ---: | --- |
+| Frozen | 0 | |
+| Post8 | 8 | Ranking-set MSE of the ordinary ridge scalar and its Fourier readout, as in the earlier Next search |
+| During8 | 8 | Ranking-set MSE after exactly three scalar feedback corrections from each bank's own ridge start |
+| Post32 | 32 | A continuation of Post8 with the same scoring rule |
+
+At each round, propose one direction for each of six single-slot
+substitutions. Use the preceding direction plus 0.3 times the Gaussian
+innovation, renormalized to unit length. Every fourth round use the
+normalized innovation directly. The first eight innovations reproduce
+the previous stream and are shared across tasks and arms. The remaining
+24 come from a separate seed-derived stream. Carry forward the
+incumbent's stored score. Order it before the six substitutions when
+scores tie. The first slate of directions is identical for Post8 and
+During8. After different winners, the same increments can yield
+different candidate directions. Save ranking losses and winners and
+report first-round disagreements.
+
+Fit the final scalar and Fourier readout afresh on every bank with the
+fixed procedure from the scalar feedback study. The Ridge arm uses the
+ordinary ridge direction and its Fourier readout. Ridge path selects
+among the 13 iterates from that direction. Guided uses that path and 11
+Gaussian coefficient starts shared across all four banks. All 12
+paths include step zero and 12 corrections. The validation choice
+favors the earliest step and then the earliest start. Each bank uses
+156 Fourier fits and 144 scalar feedback solves for this final choice.
+The flat 49-feature ridge serves as an additional reference.
+
+During8 and Post8 match the number of proposal and initial scalar
+ridge fits. Including the initial parent once, their ranking requires
+196 and 49 Fourier fits per task respectively. Post32 uses 193 Fourier
+fits per task. During8 also requires 147 scalar feedback solves,
+while Post32 spends 144 more first-stage ridge fits comparing
+substitutions. Report the solve counts and elapsed fit times. The
+larger proposal search provides a comparison at a similar Fourier-fit
+budget.
+
+### Joint local correction
+
+Apply the joint correction from the Frozen and Post8 banks. Use the
+same initial directions, fit data, outer readout, coefficient starts
+and choices as Guided on the corresponding bank. For the current unit
+direction $e_j$, gain $g_j$ and fixed center $c_j$, let
+$p_{ij}=g_j(x_i-c_j)^\top e_j$, $a_{ij}=\phi(p_{ij})$, and
+$A_{ij}=(a_{ij}-\overline{a_j})/s_j$ where $s_j$ is the fit-row
+population standard deviation. For a direction increment $de_j$, use
+
+$$
+da_{ij}=\phi'(p_{ij})g_j(x_i-c_j)^\top(I-e_je_j^\top)de_j,
+\qquad
+dA_{ij}=\frac{da_{ij}-\overline{da_j}-A_{ij}\overline{A_j\,da_j}}{s_j}.
+$$
+
+Use the Fourier readout derivative with its parameters and
+normalizers held fixed, as in scalar feedback. With $z=Aw$
+normalized to unit fit RMS, concatenate the scalar coefficient
+columns $A$ and the direction columns $w_j\,dA_j/de_j$ in $U$, and
+form the normalized-index design $J=U-z(z^\top U/n)$. Multiply its
+rows by the corresponding readout derivatives. Solve jointly for
+the correction using the ordinary fit residual and trace ridge
+$10^{-3}$ in the full ambient coordinates. The nominal ridge
+strength is shared with Guided. The trace scaling uses the width
+and Gram trace of the method's own design, so the effective
+diagonal penalty can differ. Subtract
+$w(z^\top U\delta/n)$ from the coefficient step, project each
+direction step onto the tangent plane and scale the whole step so
+the linearized scalar change has RMS at most .25 and each direction
+step has norm at most .25. Retract to unit directions, recompute the
+fit activity standardization, normalize the updated scalar
+coefficients and refit the Fourier readout. This is a local
+derivative-based fit with no line search.
+
+### Panels and decision
+
+1. Run Wave on seeds 2834–2897. After the integrity checks pass, run
+   seeds 2898–2961 independently regardless of the effects.
+2. Average test $R^2$ differences over the six tasks for each seed
+   and report two-sided 90% paired Student intervals across seeds.
+   Replicated positive evidence requires a strictly positive lower
+   endpoint on both panels. Apply this separately to During8 Guided
+   minus Post8 Guided and During8 Guided minus Post32 Guided, and to
+   Joint Frozen minus Guided Frozen, Joint Post8 minus Guided
+   Post8 and Joint Frozen minus Post8 Guided. The intervals are
+   marginal. Also report task effects, both zero-direct-weight
+   tasks, wins, $R^2>.9$ and scores at or below zero. Squared
+   hidden alignment is secondary.
+3. If During8 Guided minus Post8 Guided or Joint Frozen minus
+   Guided Frozen replicates positive, run seeds 2962–3025 on the six
+   turned-Abs tasks with the ordinary six absolute-value neurons,
+   unit gains, zero centers and the same Fourier outer fit. Use
+   the sign subgradient, with zero at the cusp. Report this
+   transfer descriptively. Otherwise end the synthetic study
+   after the Wave repeat.
+4. In either case run California Housing on split seeds
+   3026–3035, using the cached loader and all 13512 fit, 3000
+   validation and 4128 test rows. There is no mutation search.
+   Use the ordinary bank of 32 absolute-value neurons from the
+   prefix of the flat 256-neuron bank, with fixed fit-row centers
+   and seeded gains and directions. Compare Ridge, Ridge path
+   and 12-start Guided. Joint starts from the ordinary ridge
+   direction and matches the 13-iterate choice budget of Ridge
+   path. Fit the raw-coordinate Ridge path and the
+   ordinary linear and flat 32- and 256-neuron controls.
+   The linear and flat controls choose their trace-scaled ridge
+   strength from $\{10^{-6},10^{-5},10^{-4},10^{-3},10^{-2},10^{-1},1\}$
+   using the same validation rows. The flat baselines use
+   unstandardized activities. Report means, medians,
+   ranges and paired wins. The Housing splits overlap and the
+   comparison is descriptive.
+
+Before advancing, check each seed checkpoint, ranking and final
+selection, and regenerate input and proposal fingerprints. Smoke checks
+use synthetic seeds 995–998 and dummy Housing. Use a durable run
+directory under `.research-runs/joint/` and the frozen code and
+environment. Resume using the same run directory and freeze. The
+California Housing loader disables downloads and reads from a
+worktree-local cache alias to the existing file.
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+run_root="$PWD/.research-runs/joint"
+run_dir="$run_root/frozen"
+mkdir -p "$run_root/cache"
+for cache_name in cal_housing.pkz cal_housing_py3.pkz; do
+  ln -s "$PWD/../leenef/data/sklearn/cal_housing_py3.pkz" "$run_root/cache/$cache_name"
+done
+export PATH="$PWD/../leenef/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/src:$PWD:$PWD/$p"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export SKLEARN_DATA="$PWD/../leenef/data/sklearn" SCIKIT_LEARN_DATA="$run_root/cache"
+ulimit -v 8000000
+freeze=$(git rev-parse HEAD)
+setsid python -u "$p/run_joint.py" --out "$run_dir" --frozen-head "$freeze" \
+  </dev/null >"$run_root/frozen.log" 2>&1 &
+disown
+pgrep -af '^[^ ]*python[^ ]* -u .*/run_joint.py --out .*/frozen( |$)'
+```
+
+Confirm one runner parent. The seed checkpoints are written atomically.
+After `done.json` is written, run the audits and summary sequentially
+in the same environment.
+
+```bash
+python "$p/run_joint.py" --out "$run_dir" --verify
+python "$p/run_joint.py" --out "$run_dir" --summary
+python "$p/run_joint.py" --out "$run_dir" --replay first 2834
+python "$p/run_joint.py" --out "$run_dir" --replay repeat 2898
+python "$p/run_joint.py" --out "$run_dir" --replay housing 3026
+```
+
+Replay transfer seed 2962 if that panel ran.
