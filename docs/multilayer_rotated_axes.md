@@ -1755,3 +1755,115 @@ python -u "$p/check_addition_run.py"
 python -u "$p/run_addition.py" --out /tmp/frozen-additions
 python "$p/addition_summary.py" /tmp/frozen-additions
 ```
+
+## Choosing what to pass forward (off protocol)
+
+**Question.** Given five predictions of the same target, can we
+identify a useful intermediate variable by testing what another
+layer learns from each prediction? Compare two ways of choosing
+among *identical fitted compositions*. This isolates the selection
+criterion. Choosing the feature groups themselves remains open.
+
+### Hidden coordinates and links
+
+Use the earlier three-dimensional standard Gaussian streams,
+4000 noisy examples, 32000 calibration inputs for teacher parameters
+only, and 32000 independent test examples. Center each target on
+calibration inputs. Add the same standard normal draw per example
+across tasks, scaled to 10% of each centered target's calibration
+RMS. A change in visibility also changes this absolute noise level.
+
+The first 21 activities comprise the three input coordinates, the
+six squares from the shell challenge, six absolute projections and
+six waves. Each of the last two groups uses independent random
+unit directions. Waves use cosine plus sine with gains alternating
+between 1.25 and 2.5. Redraw the bank and teachers per seed.
+
+Use six hidden coordinates in the primary comparison. Standardize
+each to mean zero and RMS one on calibration inputs.
+
+* Linear uses the first coordinate of a random orthonormal basis.
+* Ellipsoid and Saddle sum squared coordinates in that same basis,
+  with weights $(1,.55,.2)$ and $(1,-.8,.2)$ respectively.
+* Abs and Wave each use a random unit combination of the
+  corresponding six activities.
+* Mixed sums the standardized Linear, Ellipsoid, Abs and Wave
+  coordinates and standardizes the result.
+
+For each hidden coordinate $h$, cross two links
+$\cos(4.25h)+\sin(4.25h)$ and $|h|$ with three direct additions
+$v h$, where $v$ is 0, .3 or 1. These 36 tasks have equal weight.
+Zero direct contribution still allows correlation through the link.
+Each primary coordinate is an affine function of the 21 activities.
+A diagnostic set of 12 tasks rotates the inputs to the Abs and
+Wave teachers, keeping the learner's directions fixed. Finally,
+retain both earlier shell targets unchanged as separate controls.
+The two diagnostics have no vote in the decision.
+
+### Fit and selection
+
+Fit on the first 3000 examples. Compare predictions from Linear,
+Quadratic, Abs, Wave and Whole, the union of those four groups.
+Use standardized columns, the training mean intercept and trace
+ridge with $\alpha=10^{-6}$. Independently for each fit, pass its
+standardized scalar prediction $z$ to the next layer. Decode the
+same labels from $z$ and 28 nonlinear features of $z$. No other
+input crosses the boundary. Use 14 sine/cosine pairs with
+frequencies 0.4 through 5.6 in increments of 0.4. Use stronger
+trace ridge $\alpha=10^{-3}$ on the second layer to limit the
+unstable extrapolation seen on Rings. For a conditional check,
+replace the pairs by $|z-c|$ for 28 centers equally spaced from
+−3 through 3. Fit both stages on the same rows. All transforms
+use only fit statistics.
+
+Choose twice on the other 1000 noisy examples, breaking ties in
+the order above. **Now** minimizes the first prediction's mean
+squared error. **Next** minimizes the second prediction's mean
+squared error. Both deploy the *second* prediction from their
+chosen group without refitting. Record both stages' clean test
+$R^2$, the squared test correlation of each first prediction with
+the hidden coordinate, and the choices and validation errors.
+Hidden values and clean labels never enter the learner.
+
+* Flat decodes all 21 activities plus 14 sine/cosine pairs on
+  independent unit projections, one direction per frequency,
+  using first-stage ridge. The largest composition has the same
+  49 source and nonlinear activities including raw coordinates.
+  Smaller groups use fewer. Next evaluates five compositions at
+  fit time. Flat has no selection cost or validation adaptation.
+* Shuffle permutes the first 3000 labels only for the first
+  fits, retaining the correct labels for downstream fits and
+  validation. Repeat the Next choice independently. The same
+  permutation applies across groups and tasks. This diagnostic
+  tests what supervised direction fitting adds.
+
+This changes the bank, split, ridge and skip connections from the
+earlier shell references. The raw comparison here is a fixed bank,
+separate from the earlier experiment adding one neuron to an
+evolved population. Keep that comparison for a future integration
+with turnover.
+
+### Decision and conditional check
+
+1. Run Fourier features on seeds 2056–2119 and again on 2120–2183
+   regardless of the first result.
+2. Within each seed average the 36 primary paired test differences
+   in final $R^2$ against Now, each of the five fixed compositions
+   and Flat separately. A panel passes if all seven two-sided 90%
+   Student intervals across seeds have positive lower endpoints.
+   Require both panels to pass. This exploratory comparison is
+   specific to this task mixture.
+3. Only if both pass, run the absolute-value second layer on seeds
+   2184–2247. Apply the same criterion once as a robustness check
+   and stop. Never select a fitted predictor using test scores.
+
+With the project environment active, use a fresh output directory.
+Add `--resume` at the original commit to resume interrupted panels.
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+export PYTHONPATH="$PWD/src:$PWD:$PWD/$p" OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m pytest -q "$p"/check_forward*.py
+python -u "$p/run_forward.py" --out /tmp/forward
+python "$p/forward_summary.py" /tmp/forward
+```
