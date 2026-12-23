@@ -2793,3 +2793,114 @@ rotated bank, and how much does it gain when the second decoder
 gets the exact hidden scalar? Can these diagnostic references
 distinguish the limits of direction search, the supervised first
 readout and the outer approximation?
+
+## Idea F exact banks and hidden supervision (2026-12-23, off protocol)
+
+The protocol and code were frozen at `832fae6`. Each panel has
+64 seeds × 12 rotated tasks, with six Wave tasks primary and six
+Abs tasks secondary. The 2500/750/750 fit, mutation ranking and
+chooser split and the independent 32000-row clean test set follow
+the mutation-fitness pilot. Next chose from its ordinary menu
+before fitting any privileged reference. Flat and the selected
+Next are context. The factorial comparisons use the standalone
+six-neuron groups of the matching kind for every task and seed.
+[Design and commands](multilayer_rotated_axes.md#exact-banks-and-hidden-supervision-off-protocol)
+
+The four cells cross Next's frozen evolved bank ($E$) and the
+exact rotated bank ($T$) with a first ridge fit on noisy $y$ or
+the exact hidden scalar $h$. $H$ supplies $h$ directly.
+$T_{\mathrm{population}}$ fits the first decoder on 65536 clean
+examples drawn independently of the ordinary fits. Every final
+decoder uses the same 2500 noisy targets.
+
+| Wave contrast | Fourier 2440–2503 | Fourier 2504–2567 | Absolute value 2568–2631 |
+|---|---:|---:|---:|
+| $T_y-E_y$ | +.22162 [.20340, .23984] | +.20718 [.18703, .22733] | +.23192 [.20748, .25636] |
+| $T_h-T_y$ | +.49285 [.48327, .50243] | +.48880 [.47816, .49944] | +.47891 [.46704, .49078] |
+| $E_h-E_y$ | −.03640 [−.04545, −.02735] | −.03861 [−.04791, −.02931] | −.03668 [−.04457, −.02878] |
+| $T_h-E_h$ | +.75087 [.73072, .77101] | +.73459 [.71196, .75722] | +.74751 [.72408, .77094] |
+| $T_{\mathrm{population}}-T_y$ | +.01348 [.00649, .02047] | +.01105 [.00606, .01603] | +.01161 [.00718, .01604] |
+| $T_h-T_{\mathrm{population}}$ | +.47937 [.46795, .49079] | +.47775 [.46662, .48889] | +.46729 [.45515, .47944] |
+| $(T_h-T_y)-(E_h-E_y)$ | +.52925 [.51565, .54285] | +.52741 [.51271, .54211] | +.51559 [.50092, .53026] |
+
+**Decision.** All six primary contrasts replicated. Five were
+positive and $E_h-E_y$ was negative. The absolute-value check
+was eligible and gave the same six directions. Entries are final
+clean $R^2$ differences with two-sided 90% Student intervals
+over the 64 seed means of the six paired Wave tasks. The
+interaction describes how much the hidden-supervision effect
+depends on the bank. It had no vote in the decision.
+
+$H$ averaged .99949, .99948 and .99592 on Wave. Across all
+2304 seed–task results, $T_h$'s hidden-coordinate $R^2$
+and squared correlation exceeded .99999999, and its largest
+final $R^2$ gap from $H$ was $1.27\times10^{-6}$.
+With access to $h$, both tested outer bases were sufficient
+for these links under the same noisy final decoder fit.
+With the exact bank, fitting a first decoder to the larger,
+clean sample gave only .01105–.01348 mean gain on Wave. The
+remaining gap to $T_h$ was .46729–.47937. The reference
+approximates the clean-label projection with the same ridge
+policy. It changes noise, first-fit sample size and whether
+the two stages reuse examples. The contrast leaves open what
+other objectives can learn from ordinary labels.
+
+### Link and direct weight
+
+On the Fourier repeat, the five fitted scalars below show
+final clean $R^2$ / squared Pearson correlation with $h$.
+The last three columns give final clean $R^2$. Values average
+64 seeds per Wave task.
+
+| Link | Direct weight | $E_y$ | $T_y$ | $E_h$ | $T_h$ | $T_{\mathrm{population}}$ | $H$ | Next | Flat |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Wave | 0 | .04143 / .08048 | .03921 / .22792 | .03096 / .29523 | .99989 / 1.00000 | .05023 / .21330 | .99989 | .04971 | .04675 |
+| Wave | .3 | .08639 / .33136 | .27762 / .82960 | .08175 / .41783 | .99989 / 1.00000 | .30513 / .85075 | .99989 | .10761 | .09746 |
+| Wave | 1 | .34321 / .53129 | .88915 / .98471 | .33585 / .54238 | .99990 / 1.00000 | .90247 / .98667 | .99990 | .40563 | .36313 |
+| Fold | 0 | .30953 / .13699 | .22400 / .26445 | .19630 / .32545 | .99865 / 1.00000 | .22746 / .26154 | .99865 | .41804 | .39738 |
+| Fold | .3 | .43614 / .32167 | .66402 / .73884 | .37440 / .46375 | .99892 / 1.00000 | .67403 / .74761 | .99892 | .51213 | .45989 |
+| Fold | 1 | .60428 / .50330 | .97005 / .97087 | .57006 / .53042 | .99960 / 1.00000 | .97101 / .97171 | .99960 | .67931 | .61081 |
+
+The exact bank with ordinary noisy supervision helped for
+both links at $v=.3$ and $v=1$ in all three panels. At $v=0$,
+the wave link's descriptive intervals spanned zero, and the
+fold link lost .07559–.09849 on replacing the bank. Zero direct
+weight still allowed correlation with $h$. Fitting $E_h$ on a
+bank evolved for $E_y$ increased mean alignment on each Wave
+task while lowering mean final $R^2$. On the repeat, mean
+alignment increased from .31751 to .42918. The mean final
+loss was .06973 for fold links and .00749 for wave links.
+The evolved bank was selected using downstream prediction of
+$y$. This comparison leaves search with a different scalar
+objective open. Next selected the matching evolved Wave
+composition in 109 of 384 repeat cases.
+
+Rotated Abs teachers showed a different pattern. On the
+three panels $E_h-E_y$ was +.05699, +.05605 and +.06167, and
+$T_y-E_y$ was −.01575, −.00421 and −.01886. Its repeat
+interval was [−.01767, .00925]. The interaction remained
+positive, from .36668 to .37965. These comparisons are
+descriptive. The summary command prints per-task first-stage
+$R^2$ in fitted target units and squared hidden correlation
+for both teacher types.
+
+The shared benchmark identity was
+`722816f2433ab2fe9c5347d638cdaf72367580d5`.
+The run completed as registered. Verification checked all 57
+source hashes and regenerated raw and processed dataset hashes
+for all 192 seeds. Replaying seeds 2440, 2504 and 2568 reproduced
+their rows apart from timing. A separate reviewer independently
+recomputed the paired intervals, checked controls and traced
+the task breakdowns. [First](../results/ml_gate/pilots/2026-12-21_rotated/diagnosis/first.json),
+[repeat](../results/ml_gate/pilots/2026-12-21_rotated/diagnosis/repeat.json),
+[absolute value](../results/ml_gate/pilots/2026-12-21_rotated/diagnosis/abs.json),
+[run log](../results/ml_gate/pilots/2026-12-21_rotated/diagnosis.log).
+
+**Next question.** Can final predictive error guide the choice
+of a scalar linear combination in the supplied exact bank
+with $h$ hidden, especially at $v=0$? Fit a one-dimensional
+nonlinear readout to assess candidate combinations on ordinary
+labels. If that works with the exact bank, test it on evolved
+banks before asking how to discover neurons and represented
+variables jointly. Keep alternative representations and
+structural discovery open.

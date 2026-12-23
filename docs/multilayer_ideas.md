@@ -137,9 +137,21 @@ lost to a flat decoder on average.
 Ranking direction mutations by downstream error improved final
 test $R^2$ by .01350–.01581 over immediate ranking at equal proposal
 counts, with more decoder fits. The gain was concentrated on
-rotated Abs teachers. For rotated Wave teachers, would supplying
-the rotated bank or the hidden scalar expose where the prediction
-breaks down? [Mutation fitness pilot](multilayer_sweeps.md#idea-f-mutating-directions-for-the-next-layer-2026-12-23-off-protocol)
+rotated Abs teachers.
+[Mutation fitness pilot](multilayer_sweeps.md#idea-f-mutating-directions-for-the-next-layer-2026-12-23-off-protocol)
+
+On the rotated Wave Fourier repeat, replacing the evolved bank
+with the exact bank gained .20718 in final test $R^2$ when the
+first decoder fit noisy labels. The exact bank helped at
+nonzero direct weight and lost on the fold link with zero
+direct weight. Using hidden supervision on the exact bank
+gained a further .48880, while using hidden supervision on the
+evolved bank improved alignment and lowered final $R^2$ by
+.03861. Rotated Abs gained from hidden supervision on the
+evolved bank. The next test will isolate learning scalar
+combinations from final prediction error on a supplied bank,
+with the hidden coordinate reserved for the diagnostics.
+[Exact bank and supervision pilot](multilayer_sweeps.md#idea-f-exact-banks-and-hidden-supervision-2026-12-23-off-protocol)
 
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
@@ -977,7 +989,8 @@ Keep the following questions separate.
 | What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
-| What limits the forwarded prediction on rotated Wave tasks? | Downstream ranking helped direction mutation on the rotated mixture, with small gains on Wave teachers. [Mutation fitness pilot](multilayer_sweeps.md#idea-f-mutating-directions-for-the-next-layer-2026-12-23-off-protocol) | Could exact rotated activities and the exact hidden scalar, supplied separately under the same protocol, distinguish direction search, the first supervised readout and outer approximation? Retain the full bank, flat fallback and held-out chooser. Raw additions and shuffled controls remain open. |
+| Can final prediction error identify a scalar combination from ordinary labels? | Supply the exact rotated activities and evaluate scalar combinations through a one-dimensional nonlinear readout. The diagnostic found a strong bank-by-supervision interaction and a large gap at zero direct weight. [Exact bank and supervision pilot](multilayer_sweeps.md#idea-f-exact-banks-and-hidden-supervision-2026-12-23-off-protocol) | Keep $h$ hidden during fitting and selection. Compare with ordinary target ridge and keep Flat, using the hidden references to measure headroom. Check the zero-weight cases separately. If useful, apply the same test to evolved banks before jointly learning the activities and what they represent. |
+| Can evolution discover useful neurons and their represented variables together? | After isolating the effect of changing the scalar decoder on fixed banks, revisit direction search and structural discovery with train-only downstream comparisons. | Compare joint and staged search at matched budgets. Keep alternative representations, raw additions and shuffled controls live, and measure whether routes earn the cost of keeping their parents. |
 | Can a candidate earn the cost of its parents? | Treat the last user of a parent as responsible for the space released when the connection is removed. Contrast a choice of raw or decoded input for the same template with fixed proposal quotas. | Count every activation once, including shared parents. Preserve the flat option and test dependence by removing routes and refitting. Keep simple forwarding and signed contributions distinct. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)
