@@ -47,6 +47,32 @@ def breakdown(rows):
             print(" | ".join([name, label, *(str(counts[arm]) for arm in s.GROUPS)]))
 
 
+def diagnostics(rows):
+    """Compare choices to a hindsight bound, never used to make a decision."""
+    primary = [r for r in rows if r["family"] in s.fd.PRIMARY]
+    transfer = [r for r in rows if r["family"] in s.fd.TRANSFER]
+    groups = {
+        "Primary": primary,
+        "Transfer": transfer,
+        "Turned wave": [r for r in transfer if r["family"].startswith("turnedwave_")],
+        "Linear fold v0": [r for r in primary if r["family"] == "linear_fold_v0"],
+    }
+    for link in s.fd.LINKS:
+        for level in s.fd.LEVELS:
+            suffix = f"{link}_{level}"
+            groups[suffix] = [r for r in primary if r["family"].endswith(suffix)]
+    print("Post hoc diagnostics, final test R² and squared correlation with the hidden coordinate")
+    print(
+        "Subset | Now | Next | Flat | Best of five on test | Next alignment | Next quadratic count"
+    )
+    for name, subset in groups.items():
+        scores = [mean(s.second_score(r, arm) for r in subset) for arm in ("now", "next", "flat")]
+        scores.append(mean(max(f["second"] for f in r["fits"].values()) for r in subset))
+        scores.append(mean(r["fits"][r["next"]]["alignment"] for r in subset))
+        count = sum(r["next"] == "quadratic" for r in subset)
+        print(" | ".join([name, *(f"{v:.6f}" for v in scores), f"{count}/{len(subset)}"]))
+
+
 def summarize(directory):
     stage_passes = {}
     for stage, rows in s.read_stages(directory).items():
@@ -68,6 +94,7 @@ def summarize(directory):
             print("Incomplete, no decision")
             return
         stage_passes[stage] = s.passing(stage, rows)
+        diagnostics(rows)
         verdict = "pass" if stage_passes[stage] else "fail"
         print(f"{stage} verdict {verdict}")
     if "abs" in stage_passes:

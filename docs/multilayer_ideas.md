@@ -127,6 +127,13 @@ Fourier features at the same width as flat evolution. Removing
 the direct term left that two-stage fit unreliable. Discovering
 the intermediate variable and paying for dependencies remain
 distinct problems.
+[Choosing the intermediate prediction](multilayer_sweeps.md#idea-f-choosing-what-to-pass-forward-2026-12-23-off-protocol)
+by how well a second layer predicted on validation examples
+improved final test accuracy in three panels, even as first-stage
+accuracy fell. Five supplied groups included the full bank.
+On rotated wave teachers even the best of the five in hindsight
+lost to a flat decoder on average. Finding better candidates is
+now the priority for this approach.
 There is no established sample advantage over replay on the learned leaves.
 See the [sweep log](multilayer_sweeps.md).
 Every finding, positive or negative, is indexed with its evidence in
@@ -963,7 +970,7 @@ Keep the following questions separate.
 | What should happen after the first check passes? | The [stopping pilot](multilayer_rotated_axes.md#when-to-evolve-a-population-off-protocol-design) supports a single check. Test whether the initial excess explained variance can set a budget or whether a second independent batch should confirm a stop. | Preserve the single check and fixed rounds. Include graded effects, especially waves. Count every batch inspected and separate evidence for a missing feature from the cost of replacing existing units. |
 | Can growth use fewer historical labels? | Precompute sums for a larger candidate pool, or fit new candidates on an independent later stream. | Compare with full replay and a wider unpruned decoder, charging all measurements. A genuinely new neuron generally needs label moments outside the original span. |
 | Can a prediction guide proposals beyond local mutation? | Vary both the source of parents and the perturbation rule. Preserve simple mutation and fresh draws as controls. | Hold the number of evaluated candidates fixed. Distinguish a useful proposal from improvements due to OBS survival. |
-| Which prediction should become an input? | [One extra neuron](multilayer_rotated_axes.md#one-extra-neuron-at-a-frozen-population-off-protocol) favors Whole on evolved Rotated banks. The shell challenge suggests that restricting the first predictor can expose a useful variable. | Put the same outer functions on full and restricted predictions. Choose by downstream benefit using only training data. Test unseen quadratic forms, with and without a visible linear path. Keep raw additions, Whole and shuffled intermediate labels. |
+| Which prediction should become an input? | [Choosing what to pass forward](multilayer_rotated_axes.md#choosing-what-to-pass-forward-off-protocol) nearly reached the best of five in hindsight. Rotated waves exposed missing candidates. | Compare proposed features by immediate and downstream prediction at equal budgets. Include the full population, a flat stopping choice, and separate validation for repeated selection. Keep raw additions and shuffled controls. |
 | Can a candidate earn the cost of its parents? | Treat the last user of a parent as responsible for the space released when the connection is removed. Contrast a choice of raw or decoded input for the same template with fixed proposal quotas. | Count every activation once, including shared parents. Preserve the flat option and test dependence by removing routes and refitting. Keep simple forwarding and signed contributions distinct. |
 
 **First test beyond polynomials.** The [pilot](multilayer_sweeps.md#idea-f-prediction-guided-neuron-selection-2026-12-22-off-protocol)

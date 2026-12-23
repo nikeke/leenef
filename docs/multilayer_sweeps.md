@@ -2610,3 +2610,103 @@ map and neuron budget, with a training-only selection criterion.
 Keep both shell tasks and add unknown quadratic forms. Preserve
 the separate question of whether repeated additions justify the
 cost of keeping their inputs.
+
+## Idea F choosing what to pass forward (2026-12-23, off protocol)
+
+[Design and commands](multilayer_rotated_axes.md#choosing-what-to-pass-forward-off-protocol)
+frozen at `b0bc9f3`. See `forward/{first,repeat,abs}.json`,
+`forward.log` and `forward_summary.py` under
+`results/ml_gate/pilots/2026-12-21_rotated/`. Each panel contains
+64 seeds × 50 tasks. Gate identity
+`722816f2433ab2fe9c5347d638cdaf72367580d5`. The separate audit
+checked source hashes, regenerated all data hashes, checked
+validation choices and decisions and reproduced seeds 2056, 2120
+and 2184 exactly apart from timing. No design deviations. The
+post hoc diagnostics were added to the summary after the run.
+
+### Does the best first prediction make the best input?
+
+Fit five predictions of the target on 3000 examples, each followed
+by its own nonlinear decoder of the predicted scalar. On 1000
+other training examples, Now picks the group with the least
+first-stage error. Next picks the group with the least second-stage
+error. Both use that group's second predictor for the final answer.
+The candidates and fit data are identical. All figures below are
+mean clean test $R^2$ unless indicated.
+
+| Panel | Now first | Next first | Now final | Next final | Whole final | Flat | Shuffle |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fourier, 2056–2119 | .50737 | .44894 | .61960 | .68533 | .60578 | .56359 | .20143 |
+| Fourier, 2120–2183 | .50704 | .45108 | .61417 | .68180 | .60390 | .56074 | .20058 |
+| Absolute value, 2184–2247 | .50591 | .44977 | .62528 | .69039 | .60829 | .56071 | .20286 |
+
+Next sacrificed immediate accuracy and improved the final answer
+on average. Whole was the best fixed group on every panel. On
+the repeat, Now chose Whole on 2118 of 2304 primary cases, Next
+on 886. The shuffled control still fits the second layer and
+selects the group using correct labels.
+
+| Panel | Next minus Now, 90% interval | Next minus Whole | Next minus Flat |
+|---|---:|---:|---:|
+| First | +.06573 [.06205, .06941] | +.07955 [.07695, .08216] | +.12173 [.11570, .12777] |
+| Repeat | +.06763 [.06485, .07041] | +.07789 [.07537, .08041] | +.12106 [.11627, .12584] |
+| Absolute value | +.06511 [.06101, .06920] | +.08210 [.07936, .08483] | +.12968 [.12505, .13431] |
+
+**Decision.** Both Fourier panels passed all seven comparisons,
+triggering the absolute-value check, which also passed. For each
+comparator every seed's mean difference over the 36 primary tasks
+was positive. Individual tasks can favor a different choice.
+The intervals use paired seed means. Each primary hidden coordinate
+is an affine function of the supplied bank. Next evaluates five
+compositions, while Flat fits one 49-activity decoder. The cleanest
+comparison is Next against Now. The two types of second layer ran
+on different seeds, precluding a paired comparison between them.
+
+### Where does this work?
+
+| Diagnostic | First Now | First Next | Repeat Now | Repeat Next | Abs Now | Abs Next |
+|---|---:|---:|---:|---:|---:|---:|
+| Rings | .18228 | .35283 | .18210 | .34810 | .17547 | .36534 |
+| Visible Rings | .59796 | .97285 | .59676 | .97165 | .59423 | .96265 |
+| Rotated Abs and Wave teachers | .39935 | .42015 | .38360 | .39904 | .38554 | .41144 |
+
+On Visible Rings, Now always chose Whole and Next always chose
+Quadratic. On Rings, Next chose Quadratic on 42, 39 and 46 seeds,
+respectively. Identifying the useful group still leaves the need
+to estimate its coefficients accurately. The earlier shell pilot
+used different skips, fits and regularization.
+
+**Post hoc observations.** The following breakdowns have no vote
+in the decision.
+
+* On the Fourier repeat, with a wave link and a direct contribution
+  of $0.3h$, Next raised final accuracy from .33076 to .53085.
+  With the wave alone, the improvement was from .08588 to .15450.
+  With $|h|$ alone, Next reached .70410 and Flat reached .74453.
+  Averaging over links conceals substantial differences.
+* For the absolute value of a standardized linear coordinate with
+  no direct term, Next chose Quadratic on 63, 64 and 63 seeds.
+  On the repeat, mean squared correlation of its first prediction
+  with the signed coordinate was .000135, yet final $R^2$ was
+  .99652. A homogeneous quadratic plus intercept gives the same
+  answer for $x$ and $-x$. The sign discarded by that symmetry is
+  largely irrelevant here. Calibration centering can shift the
+  fold slightly. Recovering the teacher's internal variable is
+  unnecessary for an accurate answer.
+* As a hindsight bound, take the highest test score among the
+  five fitted compositions separately for every task and seed.
+  On the primary tasks this averaged .68599, .68254 and .69092,
+  less than .001 above Next on each panel. Test scores were
+  used only for this diagnostic. On the rotated Wave teachers
+  even the mean hindsight scores (.31018, .28743, .27977) trailed Flat
+  (.35842, .33277, .31212). Choosing among these five predictions
+  more accurately cannot close this gap.
+
+**Next question.** Can the same downstream check guide the
+creation of better predictions? Start with the missing directions
+in rotated waves. Compare evolving the input features for
+immediate and downstream accuracy at equal proposal budgets.
+Keep Flat as a possible stopping choice. Use separate data to
+check the final choice if selection repeats. Preserve the weak
+visibility cases, where the first fit itself may have little
+signal, as a separate structural problem.
