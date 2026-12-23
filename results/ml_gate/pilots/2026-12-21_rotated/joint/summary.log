@@ -1,0 +1,475 @@
+Frozen HEAD 5e7c0ee2a86e37002a52c0da5311c38694d32993 code identity 722816f2433ab2fe9c5347d638cdaf72367580d5
+
+first 64/64 seeds
+Family / method / mean test R² / count >.9 / count <=0 / mean squared alignment
+all                        frozen.ridge        0.14263   1   6 0.14840
+all                        frozen.ridge_path   0.17880   3   4 0.15012
+all                        frozen.guided       0.20458   4   1 0.14976
+all                        post8.ridge         0.29705   3   1 0.31173
+all                        post8.ridge_path    0.32106   5   1 0.31699
+all                        post8.guided        0.32583   5   0 0.32121
+all                        during8.ridge       0.26823   2   2 0.28943
+all                        during8.ridge_path  0.33001   6   1 0.30506
+all                        during8.guided      0.33227   6   1 0.30890
+all                        post32.ridge        0.43128  21   1 0.44459
+all                        post32.ridge_path   0.45799  29   0 0.46035
+all                        post32.guided       0.46009  29   0 0.46768
+all                        frozen.joint        0.45942  47   4 0.39729
+all                        post8.joint         0.53087  77   0 0.51034
+all                        flat49              0.34730
+turnedwave_wave_v0         frozen.ridge        0.01716   0   5 0.05400
+turnedwave_wave_v0         frozen.ridge_path   0.02674   0   4 0.06283
+turnedwave_wave_v0         frozen.guided       0.05099   0   0 0.09783
+turnedwave_wave_v0         post8.ridge         0.04377   0   0 0.09941
+turnedwave_wave_v0         post8.ridge_path    0.04933   0   0 0.10537
+turnedwave_wave_v0         post8.guided        0.05869   0   0 0.11327
+turnedwave_wave_v0         during8.ridge       0.03021   0   2 0.08170
+turnedwave_wave_v0         during8.ridge_path  0.05227   0   1 0.10484
+turnedwave_wave_v0         during8.guided      0.05786   0   0 0.11594
+turnedwave_wave_v0         post32.ridge        0.05956   0   1 0.12902
+turnedwave_wave_v0         post32.ridge_path   0.06791   0   0 0.13970
+turnedwave_wave_v0         post32.guided       0.07222   0   0 0.16596
+turnedwave_wave_v0         frozen.joint        0.07940   1   3 0.12678
+turnedwave_wave_v0         post8.joint         0.08638   0   0 0.15561
+turnedwave_wave_v0         flat49              0.05447
+turnedwave_wave_v03        frozen.ridge        0.04265   0   1 0.15961
+turnedwave_wave_v03        frozen.ridge_path   0.06408   0   0 0.16919
+turnedwave_wave_v03        frozen.guided       0.07363   0   1 0.13187
+turnedwave_wave_v03        post8.ridge         0.08804   0   1 0.32276
+turnedwave_wave_v03        post8.ridge_path    0.10956   0   1 0.32739
+turnedwave_wave_v03        post8.guided        0.11481   0   0 0.32617
+turnedwave_wave_v03        during8.ridge       0.07365   0   0 0.29683
+turnedwave_wave_v03        during8.ridge_path  0.12140   0   0 0.31233
+turnedwave_wave_v03        during8.guided      0.12351   0   1 0.31259
+turnedwave_wave_v03        post32.ridge        0.14206   0   0 0.41193
+turnedwave_wave_v03        post32.ridge_path   0.16497   0   0 0.42750
+turnedwave_wave_v03        post32.guided       0.16754   0   0 0.42488
+turnedwave_wave_v03        frozen.joint        0.12435   1   1 0.21107
+turnedwave_wave_v03        post8.joint         0.19565   1   0 0.42688
+turnedwave_wave_v03        flat49              0.10479
+turnedwave_wave_v1         frozen.ridge        0.16450   0   0 0.24133
+turnedwave_wave_v1         frozen.ridge_path   0.18881   1   0 0.22708
+turnedwave_wave_v1         frozen.guided       0.20792   1   0 0.18183
+turnedwave_wave_v1         post8.ridge         0.34753   0   0 0.55021
+turnedwave_wave_v1         post8.ridge_path    0.36404   1   0 0.54533
+turnedwave_wave_v1         post8.guided        0.36474   1   0 0.53007
+turnedwave_wave_v1         during8.ridge       0.31829   0   0 0.48907
+turnedwave_wave_v1         during8.ridge_path  0.35160   1   0 0.47882
+turnedwave_wave_v1         during8.guided      0.35113   1   0 0.47129
+turnedwave_wave_v1         post32.ridge        0.56780   1   0 0.80554
+turnedwave_wave_v1         post32.ridge_path   0.59361   1   0 0.80893
+turnedwave_wave_v1         post32.guided       0.59217   1   0 0.80383
+turnedwave_wave_v1         frozen.joint        0.55300   6   0 0.64888
+turnedwave_wave_v1         post8.joint         0.69141  16   0 0.82044
+turnedwave_wave_v1         flat49              0.37983
+turnedwave_fold_v0         frozen.ridge        0.14531   0   0 0.06409
+turnedwave_fold_v0         frozen.ridge_path   0.18899   0   0 0.07693
+turnedwave_fold_v0         frozen.guided       0.23769   1   0 0.14351
+turnedwave_fold_v0         post8.ridge         0.28226   0   0 0.08058
+turnedwave_fold_v0         post8.ridge_path    0.31086   0   0 0.08311
+turnedwave_fold_v0         post8.guided        0.32066   0   0 0.11751
+turnedwave_fold_v0         during8.ridge       0.24582   0   0 0.10923
+turnedwave_fold_v0         during8.ridge_path  0.33872   0   0 0.14437
+turnedwave_fold_v0         during8.guided      0.34373   0   0 0.17399
+turnedwave_fold_v0         post32.ridge        0.39708   0   0 0.09815
+turnedwave_fold_v0         post32.ridge_path   0.42665   0   0 0.09967
+turnedwave_fold_v0         post32.guided       0.43352   0   0 0.12064
+turnedwave_fold_v0         frozen.joint        0.51157   4   0 0.26658
+turnedwave_fold_v0         post8.joint         0.56156   5   0 0.31181
+turnedwave_fold_v0         flat49              0.42014
+turnedwave_fold_v03        frozen.ridge        0.20058   0   0 0.13989
+turnedwave_fold_v03        frozen.ridge_path   0.26505   1   0 0.15682
+turnedwave_fold_v03        frozen.guided       0.29185   1   0 0.16041
+turnedwave_fold_v03        post8.ridge         0.42529   0   0 0.30880
+turnedwave_fold_v03        post8.ridge_path    0.47326   0   0 0.34173
+turnedwave_fold_v03        post8.guided        0.47464   0   0 0.34420
+turnedwave_fold_v03        during8.ridge       0.37715   0   0 0.27533
+turnedwave_fold_v03        during8.ridge_path  0.49091   1   0 0.32685
+turnedwave_fold_v03        during8.guided      0.49282   1   0 0.32046
+turnedwave_fold_v03        post32.ridge        0.59663   0   0 0.46099
+turnedwave_fold_v03        post32.ridge_path   0.65319   2   0 0.51457
+turnedwave_fold_v03        post32.guided       0.65424   2   0 0.52058
+turnedwave_fold_v03        frozen.joint        0.65620   7   0 0.44072
+turnedwave_fold_v03        post8.joint         0.74669  16   0 0.53610
+turnedwave_fold_v03        flat49              0.48241
+turnedwave_fold_v1         frozen.ridge        0.28556   1   0 0.23149
+turnedwave_fold_v1         frozen.ridge_path   0.33915   1   0 0.20789
+turnedwave_fold_v1         frozen.guided       0.36540   1   0 0.18312
+turnedwave_fold_v1         post8.ridge         0.59542   3   0 0.50863
+turnedwave_fold_v1         post8.ridge_path    0.61928   4   0 0.49900
+turnedwave_fold_v1         post8.guided        0.62145   4   0 0.49604
+turnedwave_fold_v1         during8.ridge       0.56427   2   0 0.48440
+turnedwave_fold_v1         during8.ridge_path  0.62516   4   0 0.46318
+turnedwave_fold_v1         during8.guided      0.62456   4   0 0.45915
+turnedwave_fold_v1         post32.ridge        0.82454  20   0 0.76194
+turnedwave_fold_v1         post32.ridge_path   0.84161  26   0 0.77174
+turnedwave_fold_v1         post32.guided       0.84085  26   0 0.77023
+turnedwave_fold_v1         frozen.joint        0.83203  28   0 0.68971
+turnedwave_fold_v1         post8.joint         0.90353  39   0 0.81123
+turnedwave_fold_v1         flat49              0.64214
+Paired differences, marginal two-sided 90% interval, wins/seed counts
+during_vs_post8            all                        +0.00644 [+0.00020, +0.01267]  36/64
+during_vs_post8            turnedwave_wave_v0         -0.00083 [-0.01561, +0.01394]  31/64
+during_vs_post8            turnedwave_wave_v03        +0.00869 [-0.00091, +0.01829]  40/64
+during_vs_post8            turnedwave_wave_v1         -0.01360 [-0.02311, -0.00410]  27/64
+during_vs_post8            turnedwave_fold_v0         +0.02307 [+0.00765, +0.03850]  40/64
+during_vs_post8            turnedwave_fold_v03        +0.01819 [-0.00446, +0.04083]  39/64
+during_vs_post8            turnedwave_fold_v1         +0.00311 [-0.00989, +0.01611]  33/64
+during_vs_post32           all                        -0.12782 [-0.14174, -0.11390]  2/64
+during_vs_post32           turnedwave_wave_v0         -0.01436 [-0.02360, -0.00511]  21/64
+during_vs_post32           turnedwave_wave_v03        -0.04403 [-0.06505, -0.02302]  16/64
+during_vs_post32           turnedwave_wave_v1         -0.24104 [-0.26928, -0.21280]  2/64
+during_vs_post32           turnedwave_fold_v0         -0.08979 [-0.11220, -0.06737]  11/64
+during_vs_post32           turnedwave_fold_v03        -0.16142 [-0.19400, -0.12883]  7/64
+during_vs_post32           turnedwave_fold_v1         -0.21629 [-0.24469, -0.18789]  2/64
+joint_frozen_vs_frozen     all                        +0.25484 [+0.23400, +0.27568]  64/64
+joint_frozen_vs_frozen     turnedwave_wave_v0         +0.02841 [+0.01841, +0.03842]  48/64
+joint_frozen_vs_frozen     turnedwave_wave_v03        +0.05073 [+0.03348, +0.06798]  50/64
+joint_frozen_vs_frozen     turnedwave_wave_v1         +0.34507 [+0.30240, +0.38774]  64/64
+joint_frozen_vs_frozen     turnedwave_fold_v0         +0.27387 [+0.24312, +0.30463]  64/64
+joint_frozen_vs_frozen     turnedwave_fold_v03        +0.36435 [+0.32827, +0.40043]  64/64
+joint_frozen_vs_frozen     turnedwave_fold_v1         +0.46663 [+0.42841, +0.50485]  64/64
+joint_post8_vs_post8       all                        +0.20504 [+0.18972, +0.22036]  64/64
+joint_post8_vs_post8       turnedwave_wave_v0         +0.02769 [+0.01610, +0.03928]  54/64
+joint_post8_vs_post8       turnedwave_wave_v03        +0.08084 [+0.05510, +0.10658]  58/64
+joint_post8_vs_post8       turnedwave_wave_v1         +0.32667 [+0.28739, +0.36595]  64/64
+joint_post8_vs_post8       turnedwave_fold_v0         +0.24090 [+0.20667, +0.27513]  64/64
+joint_post8_vs_post8       turnedwave_fold_v03        +0.27206 [+0.24029, +0.30382]  64/64
+joint_post8_vs_post8       turnedwave_fold_v1         +0.28209 [+0.25436, +0.30981]  64/64
+joint_frozen_vs_post8      all                        +0.13359 [+0.11640, +0.15079]  62/64
+joint_frozen_vs_post8      turnedwave_wave_v0         +0.02071 [+0.00571, +0.03571]  38/64
+joint_frozen_vs_post8      turnedwave_wave_v03        +0.00954 [-0.00985, +0.02893]  30/64
+joint_frozen_vs_post8      turnedwave_wave_v1         +0.18826 [+0.14641, +0.23010]  54/64
+joint_frozen_vs_post8      turnedwave_fold_v0         +0.19091 [+0.15753, +0.22428]  60/64
+joint_frozen_vs_post8      turnedwave_fold_v03        +0.18156 [+0.15380, +0.20932]  59/64
+joint_frozen_vs_post8      turnedwave_fold_v1         +0.21058 [+0.18016, +0.24101]  59/64
+Shared first-slate winners differ on 178/384 tasks
+Total accepted per arm {'post8.accepted': 2520, 'during8.accepted': 2357, 'post32.accepted': 7272}
+Ranking solves per task, including initial parent {'post8': {'proposal_ridge': 49, 'feedback': 0, 'outer': 49}, 'during8': {'proposal_ridge': 49, 'feedback': 147, 'outer': 196}, 'post32': {'proposal_ridge': 193, 'feedback': 0, 'outer': 193}}
+Mean banking seconds per six-task batch {'post8': 0.5254315202497537, 'post32': 2.091222687718414, 'during8': 1.9503238093121809}
+Mean guided seconds per six-task batch {'frozen': 2.1317361212805963, 'post8': 2.0359685963435368, 'during8': 1.9725762333119974, 'post32': 1.97980245609358}
+Mean joint seconds per six-task batch {'frozen': 3.3227079277027087, 'post8': 3.353371418562233}
+
+repeat 64/64 seeds
+Family / method / mean test R² / count >.9 / count <=0 / mean squared alignment
+all                        frozen.ridge        0.12515   0   5 0.13363
+all                        frozen.ridge_path   0.15923   0   4 0.13406
+all                        frozen.guided       0.18219   0   1 0.13212
+all                        post8.ridge         0.27939   0   1 0.28039
+all                        post8.ridge_path    0.30630   2   1 0.28523
+all                        post8.guided        0.30932   2   1 0.28590
+all                        during8.ridge       0.25057   1   1 0.26900
+all                        during8.ridge_path  0.31851   2   2 0.28171
+all                        during8.guided      0.32160   2   1 0.28486
+all                        post32.ridge        0.42791  22   2 0.43021
+all                        post32.ridge_path   0.45271  27   2 0.44300
+all                        post32.guided       0.45479  27   0 0.44288
+all                        frozen.joint        0.42258  31   5 0.34770
+all                        post8.joint         0.51243  71   3 0.44288
+all                        flat49              0.32896
+turnedwave_wave_v0         frozen.ridge        0.01523   0   5 0.05151
+turnedwave_wave_v0         frozen.ridge_path   0.02202   0   4 0.05937
+turnedwave_wave_v0         frozen.guided       0.03582   0   0 0.08770
+turnedwave_wave_v0         post8.ridge         0.03714   0   1 0.06422
+turnedwave_wave_v0         post8.ridge_path    0.04668   0   1 0.07964
+turnedwave_wave_v0         post8.guided        0.05449   0   1 0.08942
+turnedwave_wave_v0         during8.ridge       0.03267   0   1 0.07656
+turnedwave_wave_v0         during8.ridge_path  0.05320   0   2 0.10346
+turnedwave_wave_v0         during8.guided      0.05674   0   1 0.13573
+turnedwave_wave_v0         post32.ridge        0.05434   0   2 0.09337
+turnedwave_wave_v0         post32.ridge_path   0.06228   0   2 0.11152
+turnedwave_wave_v0         post32.guided       0.06963   0   0 0.12082
+turnedwave_wave_v0         frozen.joint        0.05595   0   4 0.10272
+turnedwave_wave_v0         post8.joint         0.07801   0   3 0.12004
+turnedwave_wave_v0         flat49              0.04568
+turnedwave_wave_v03        frozen.ridge        0.03827   0   0 0.15365
+turnedwave_wave_v03        frozen.ridge_path   0.05099   0   0 0.15583
+turnedwave_wave_v03        frozen.guided       0.05899   0   1 0.13614
+turnedwave_wave_v03        post8.ridge         0.08515   0   0 0.30346
+turnedwave_wave_v03        post8.ridge_path    0.10286   0   0 0.30657
+turnedwave_wave_v03        post8.guided        0.10189   0   0 0.28339
+turnedwave_wave_v03        during8.ridge       0.06908   0   0 0.29201
+turnedwave_wave_v03        during8.ridge_path  0.10831   0   0 0.30061
+turnedwave_wave_v03        during8.guided      0.10886   0   0 0.28241
+turnedwave_wave_v03        post32.ridge        0.15101   0   0 0.42560
+turnedwave_wave_v03        post32.ridge_path   0.17706   0   0 0.43015
+turnedwave_wave_v03        post32.guided       0.17558   0   0 0.40837
+turnedwave_wave_v03        frozen.joint        0.10418   0   1 0.19445
+turnedwave_wave_v03        post8.joint         0.19800   2   0 0.35382
+turnedwave_wave_v03        flat49              0.09307
+turnedwave_wave_v1         frozen.ridge        0.14965   0   0 0.22346
+turnedwave_wave_v1         frozen.ridge_path   0.17568   0   0 0.20641
+turnedwave_wave_v1         frozen.guided       0.19615   0   0 0.16510
+turnedwave_wave_v1         post8.ridge         0.32885   0   0 0.50467
+turnedwave_wave_v1         post8.ridge_path    0.34853   0   0 0.49730
+turnedwave_wave_v1         post8.guided        0.34977   0   0 0.48036
+turnedwave_wave_v1         during8.ridge       0.30954   0   0 0.46909
+turnedwave_wave_v1         during8.ridge_path  0.34763   0   0 0.45406
+turnedwave_wave_v1         during8.guided      0.34653   0   0 0.44159
+turnedwave_wave_v1         post32.ridge        0.53902   0   0 0.76184
+turnedwave_wave_v1         post32.ridge_path   0.56248   0   0 0.76365
+turnedwave_wave_v1         post32.guided       0.56359   0   0 0.75718
+turnedwave_wave_v1         frozen.joint        0.50902   4   0 0.59017
+turnedwave_wave_v1         post8.joint         0.63570  13   0 0.73637
+turnedwave_wave_v1         flat49              0.36786
+turnedwave_fold_v0         frozen.ridge        0.12911   0   0 0.05376
+turnedwave_fold_v0         frozen.ridge_path   0.17698   0   0 0.06422
+turnedwave_fold_v0         frozen.guided       0.21115   0   0 0.11539
+turnedwave_fold_v0         post8.ridge         0.27956   0   0 0.08461
+turnedwave_fold_v0         post8.ridge_path    0.32064   0   0 0.09485
+turnedwave_fold_v0         post8.guided        0.33079   0   0 0.13574
+turnedwave_fold_v0         during8.ridge       0.23166   0   0 0.10237
+turnedwave_fold_v0         during8.ridge_path  0.34582   0   0 0.14586
+turnedwave_fold_v0         during8.guided      0.35521   0   0 0.18227
+turnedwave_fold_v0         post32.ridge        0.41005   0   0 0.10525
+turnedwave_fold_v0         post32.ridge_path   0.44329   0   0 0.11534
+turnedwave_fold_v0         post32.guided       0.44915   0   0 0.13440
+turnedwave_fold_v0         frozen.joint        0.49417   3   0 0.28214
+turnedwave_fold_v0         post8.joint         0.55337   7   0 0.26034
+turnedwave_fold_v0         flat49              0.39013
+turnedwave_fold_v03        frozen.ridge        0.16674   0   0 0.10872
+turnedwave_fold_v03        frozen.ridge_path   0.22118   0   0 0.12710
+turnedwave_fold_v03        frozen.guided       0.25158   0   0 0.13583
+turnedwave_fold_v03        post8.ridge         0.38294   0   0 0.25085
+turnedwave_fold_v03        post8.ridge_path    0.42603   0   0 0.26729
+turnedwave_fold_v03        post8.guided        0.42538   0   0 0.27055
+turnedwave_fold_v03        during8.ridge       0.35121   0   0 0.24942
+turnedwave_fold_v03        during8.ridge_path  0.46088   0   0 0.28598
+turnedwave_fold_v03        during8.guided      0.46554   0   0 0.28170
+turnedwave_fold_v03        post32.ridge        0.60118   0   0 0.44461
+turnedwave_fold_v03        post32.ridge_path   0.64219   2   0 0.47948
+turnedwave_fold_v03        post32.guided       0.64205   2   0 0.48424
+turnedwave_fold_v03        frozen.joint        0.58606   3   0 0.33301
+turnedwave_fold_v03        post8.joint         0.72433  14   0 0.50012
+turnedwave_fold_v03        flat49              0.45405
+turnedwave_fold_v1         frozen.ridge        0.25188   0   0 0.21070
+turnedwave_fold_v1         frozen.ridge_path   0.30853   0   0 0.19142
+turnedwave_fold_v1         frozen.guided       0.33945   0   0 0.15259
+turnedwave_fold_v1         post8.ridge         0.56267   0   0 0.47452
+turnedwave_fold_v1         post8.ridge_path    0.59305   2   0 0.46575
+turnedwave_fold_v1         post8.guided        0.59360   2   0 0.45598
+turnedwave_fold_v1         during8.ridge       0.50928   1   0 0.42455
+turnedwave_fold_v1         during8.ridge_path  0.59522   2   0 0.40032
+turnedwave_fold_v1         during8.guided      0.59673   2   0 0.38547
+turnedwave_fold_v1         post32.ridge        0.81186  22   0 0.75059
+turnedwave_fold_v1         post32.ridge_path   0.82898  25   0 0.75789
+turnedwave_fold_v1         post32.guided       0.82875  25   0 0.75224
+turnedwave_fold_v1         frozen.joint        0.78610  21   0 0.58370
+turnedwave_fold_v1         post8.joint         0.88515  35   0 0.68659
+turnedwave_fold_v1         flat49              0.62298
+Paired differences, marginal two-sided 90% interval, wins/seed counts
+during_vs_post8            all                        +0.01228 [+0.00722, +0.01735]  44/64
+during_vs_post8            turnedwave_wave_v0         +0.00225 [-0.00335, +0.00785]  34/64
+during_vs_post8            turnedwave_wave_v03        +0.00697 [-0.00005, +0.01400]  36/64
+during_vs_post8            turnedwave_wave_v1         -0.00324 [-0.01161, +0.00512]  30/64
+during_vs_post8            turnedwave_fold_v0         +0.02443 [+0.01024, +0.03861]  37/64
+during_vs_post8            turnedwave_fold_v03        +0.04016 [+0.02795, +0.05238]  48/64
+during_vs_post8            turnedwave_fold_v1         +0.00313 [-0.01117, +0.01744]  37/64
+during_vs_post32           all                        -0.13319 [-0.14755, -0.11883]  0/64
+during_vs_post32           turnedwave_wave_v0         -0.01289 [-0.02303, -0.00274]  23/64
+during_vs_post32           turnedwave_wave_v03        -0.06672 [-0.08947, -0.04398]  14/64
+during_vs_post32           turnedwave_wave_v1         -0.21706 [-0.24615, -0.18798]  2/64
+during_vs_post32           turnedwave_fold_v0         -0.09393 [-0.12084, -0.06703]  13/64
+during_vs_post32           turnedwave_fold_v03        -0.17651 [-0.20943, -0.14359]  5/64
+during_vs_post32           turnedwave_fold_v1         -0.23202 [-0.26554, -0.19850]  3/64
+joint_frozen_vs_frozen     all                        +0.24039 [+0.22119, +0.25959]  64/64
+joint_frozen_vs_frozen     turnedwave_wave_v0         +0.02013 [+0.01235, +0.02791]  42/64
+joint_frozen_vs_frozen     turnedwave_wave_v03        +0.04519 [+0.03074, +0.05964]  56/64
+joint_frozen_vs_frozen     turnedwave_wave_v1         +0.31287 [+0.27095, +0.35478]  64/64
+joint_frozen_vs_frozen     turnedwave_fold_v0         +0.28302 [+0.25139, +0.31464]  64/64
+joint_frozen_vs_frozen     turnedwave_fold_v03        +0.33447 [+0.29955, +0.36940]  64/64
+joint_frozen_vs_frozen     turnedwave_fold_v1         +0.44666 [+0.41358, +0.47973]  64/64
+joint_post8_vs_post8       all                        +0.20311 [+0.18810, +0.21811]  64/64
+joint_post8_vs_post8       turnedwave_wave_v0         +0.02352 [+0.01415, +0.03290]  48/64
+joint_post8_vs_post8       turnedwave_wave_v03        +0.09611 [+0.06381, +0.12840]  59/64
+joint_post8_vs_post8       turnedwave_wave_v1         +0.28594 [+0.25206, +0.31981]  64/64
+joint_post8_vs_post8       turnedwave_fold_v0         +0.22258 [+0.19017, +0.25498]  64/64
+joint_post8_vs_post8       turnedwave_fold_v03        +0.29895 [+0.26322, +0.33469]  64/64
+joint_post8_vs_post8       turnedwave_fold_v1         +0.29155 [+0.26241, +0.32069]  64/64
+joint_frozen_vs_post8      all                        +0.11326 [+0.09685, +0.12967]  60/64
+joint_frozen_vs_post8      turnedwave_wave_v0         +0.00146 [-0.00662, +0.00955]  31/64
+joint_frozen_vs_post8      turnedwave_wave_v03        +0.00229 [-0.01384, +0.01842]  35/64
+joint_frozen_vs_post8      turnedwave_wave_v1         +0.15925 [+0.12200, +0.19650]  50/64
+joint_frozen_vs_post8      turnedwave_fold_v0         +0.16338 [+0.13434, +0.19242]  58/64
+joint_frozen_vs_post8      turnedwave_fold_v03        +0.16068 [+0.12766, +0.19370]  58/64
+joint_frozen_vs_post8      turnedwave_fold_v1         +0.19251 [+0.16204, +0.22297]  58/64
+Shared first-slate winners differ on 190/384 tasks
+Total accepted per arm {'post8.accepted': 2517, 'during8.accepted': 2397, 'post32.accepted': 7216}
+Ranking solves per task, including initial parent {'post8': {'proposal_ridge': 49, 'feedback': 0, 'outer': 49}, 'during8': {'proposal_ridge': 49, 'feedback': 147, 'outer': 196}, 'post32': {'proposal_ridge': 193, 'feedback': 0, 'outer': 193}}
+Mean banking seconds per six-task batch {'post8': 0.4987036237970415, 'post32': 1.9643087924376914, 'during8': 1.9001574650319526}
+Mean guided seconds per six-task batch {'frozen': 1.9817457004689913, 'post8': 1.9005737294692153, 'during8': 1.8621180456403863, 'post32': 1.8669329483595902}
+Mean joint seconds per six-task batch {'frozen': 3.3108570430156306, 'post8': 3.3184403758590406}
+
+transfer 64/64 seeds
+Family / method / mean test R² / count >.9 / count <=0 / mean squared alignment
+all                        frozen.ridge        0.38475  12   3 0.51756
+all                        frozen.ridge_path   0.49345  20   1 0.57797
+all                        frozen.guided       0.54458  20   0 0.61430
+all                        post8.ridge         0.57338  61   1 0.64831
+all                        post8.ridge_path    0.64136  88   1 0.69191
+all                        post8.guided        0.67167  89   0 0.77473
+all                        during8.ridge       0.50684  49   1 0.64404
+all                        during8.ridge_path  0.69608 121   0 0.75035
+all                        during8.guided      0.71347 121   0 0.80442
+all                        post32.ridge        0.67116 120   0 0.68185
+all                        post32.ridge_path   0.72003 143   0 0.70925
+all                        post32.guided       0.75003 155   0 0.83745
+all                        frozen.joint        0.83659 263   0 0.85603
+all                        post8.joint         0.88989 299   0 0.90412
+all                        flat49              0.49870
+turnedabs_wave_v0          frozen.ridge        0.03965   0   3 0.22675
+turnedabs_wave_v0          frozen.ridge_path   0.12097   0   1 0.33349
+turnedabs_wave_v0          frozen.guided       0.22588   0   0 0.48560
+turnedabs_wave_v0          post8.ridge         0.11627   0   1 0.31531
+turnedabs_wave_v0          post8.ridge_path    0.20959   0   1 0.39467
+turnedabs_wave_v0          post8.guided        0.28937   0   0 0.58785
+turnedabs_wave_v0          during8.ridge       0.07157   0   1 0.31213
+turnedabs_wave_v0          during8.ridge_path  0.29981   0   0 0.48027
+turnedabs_wave_v0          during8.guided      0.35607   0   0 0.63636
+turnedabs_wave_v0          post32.ridge        0.18699   0   0 0.34463
+turnedabs_wave_v0          post32.ridge_path   0.25839   0   0 0.39139
+turnedabs_wave_v0          post32.guided       0.32953   0   0 0.64382
+turnedabs_wave_v0          frozen.joint        0.44962   5   0 0.55184
+turnedabs_wave_v0          post8.joint         0.56644  17   0 0.67271
+turnedabs_wave_v0          flat49              0.04934
+turnedabs_wave_v03         frozen.ridge        0.13102   0   0 0.61444
+turnedabs_wave_v03         frozen.ridge_path   0.26259   0   0 0.61921
+turnedabs_wave_v03         frozen.guided       0.29520   0   0 0.59258
+turnedabs_wave_v03         post8.ridge         0.30960   0   0 0.76373
+turnedabs_wave_v03         post8.ridge_path    0.44206   0   0 0.79536
+turnedabs_wave_v03         post8.guided        0.45103   0   0 0.81728
+turnedabs_wave_v03         during8.ridge       0.23504   0   0 0.75374
+turnedabs_wave_v03         during8.ridge_path  0.51417   0   0 0.83209
+turnedabs_wave_v03         during8.guided      0.51813   0   0 0.83937
+turnedabs_wave_v03         post32.ridge        0.46577   0   0 0.80799
+turnedabs_wave_v03         post32.ridge_path   0.57485   2   0 0.84228
+turnedabs_wave_v03         post32.guided       0.59653   2   0 0.87373
+turnedabs_wave_v03         frozen.joint        0.65952  20   0 0.77398
+turnedabs_wave_v03         post8.joint         0.82674  34   0 0.90583
+turnedabs_wave_v03         flat49              0.10818
+turnedabs_wave_v1          frozen.ridge        0.45620   0   0 0.75078
+turnedabs_wave_v1          frozen.ridge_path   0.51532   0   0 0.72001
+turnedabs_wave_v1          frozen.guided       0.52895   0   0 0.65775
+turnedabs_wave_v1          post8.ridge         0.71229   1   0 0.91677
+turnedabs_wave_v1          post8.ridge_path    0.75086   3   0 0.92176
+turnedabs_wave_v1          post8.guided        0.75356   3   0 0.91164
+turnedabs_wave_v1          during8.ridge       0.66786   1   0 0.89176
+turnedabs_wave_v1          during8.ridge_path  0.76033   4   0 0.88838
+turnedabs_wave_v1          during8.guided      0.75942   4   0 0.88729
+turnedabs_wave_v1          post32.ridge        0.85639  23   0 0.96642
+turnedabs_wave_v1          post32.ridge_path   0.88844  33   0 0.97367
+turnedabs_wave_v1          post32.guided       0.88912  33   0 0.97429
+turnedabs_wave_v1          frozen.joint        0.95650  55   0 0.98517
+turnedabs_wave_v1          post8.joint         0.97891  62   0 0.98713
+turnedabs_wave_v1          flat49              0.48727
+turnedabs_fold_v0          frozen.ridge        0.45509   0   0 0.40482
+turnedabs_fold_v0          frozen.ridge_path   0.63019   0   0 0.55547
+turnedabs_fold_v0          frozen.guided       0.69469   0   0 0.65490
+turnedabs_fold_v0          post8.ridge         0.69393   1   0 0.52368
+turnedabs_fold_v0          post8.ridge_path    0.75507   5   0 0.57904
+turnedabs_fold_v0          post8.guided        0.77358   5   0 0.67435
+turnedabs_fold_v0          during8.ridge       0.56842   0   0 0.51227
+turnedabs_fold_v0          during8.ridge_path  0.83183  26   0 0.67404
+turnedabs_fold_v0          during8.guided      0.84357  26   0 0.76054
+turnedabs_fold_v0          post32.ridge        0.79135   5   0 0.55644
+turnedabs_fold_v0          post32.ridge_path   0.82972  12   0 0.58590
+turnedabs_fold_v0          post32.guided       0.85381  22   0 0.83617
+turnedabs_fold_v0          frozen.joint        0.97479  59   0 0.91674
+turnedabs_fold_v0          post8.joint         0.98217  60   0 0.92673
+turnedabs_fold_v0          flat49              0.71166
+turnedabs_fold_v03         frozen.ridge        0.48660   1   0 0.39982
+turnedabs_fold_v03         frozen.ridge_path   0.63823   5   0 0.53543
+turnedabs_fold_v03         frozen.guided       0.71960   5   0 0.65051
+turnedabs_fold_v03         post8.ridge         0.67953   7   0 0.49043
+turnedabs_fold_v03         post8.ridge_path    0.73911  22   0 0.54953
+turnedabs_fold_v03         post8.guided        0.81134  24   0 0.74621
+turnedabs_fold_v03         during8.ridge       0.59386   3   0 0.52400
+turnedabs_fold_v03         during8.ridge_path  0.81854  32   0 0.72696
+turnedabs_fold_v03         during8.guided      0.85198  32   0 0.80230
+turnedabs_fold_v03         post32.ridge        0.76248  29   0 0.51449
+turnedabs_fold_v03         post32.ridge_path   0.79271  32   0 0.53318
+turnedabs_fold_v03         post32.guided       0.85521  34   0 0.76541
+turnedabs_fold_v03         frozen.joint        0.98235  60   0 0.92793
+turnedabs_fold_v03         post8.joint         0.98720  62   0 0.94547
+turnedabs_fold_v03         flat49              0.75424
+turnedabs_fold_v1          frozen.ridge        0.73994  11   0 0.70876
+turnedabs_fold_v1          frozen.ridge_path   0.79340  15   0 0.70422
+turnedabs_fold_v1          frozen.guided       0.80318  15   0 0.64447
+turnedabs_fold_v1          post8.ridge         0.92864  52   0 0.87996
+turnedabs_fold_v1          post8.ridge_path    0.95148  58   0 0.91111
+turnedabs_fold_v1          post8.guided        0.95116  57   0 0.91104
+turnedabs_fold_v1          during8.ridge       0.90429  45   0 0.87034
+turnedabs_fold_v1          during8.ridge_path  0.95178  59   0 0.90033
+turnedabs_fold_v1          during8.guided      0.95165  59   0 0.90064
+turnedabs_fold_v1          post32.ridge        0.96396  63   0 0.90115
+turnedabs_fold_v1          post32.ridge_path   0.97607  64   0 0.92906
+turnedabs_fold_v1          post32.guided       0.97599  64   0 0.93131
+turnedabs_fold_v1          frozen.joint        0.99674  64   0 0.98050
+turnedabs_fold_v1          post8.joint         0.99789  64   0 0.98684
+turnedabs_fold_v1          flat49              0.88153
+Paired differences, marginal two-sided 90% interval, wins/seed counts
+during_vs_post8            all                        +0.04180 [+0.03276, +0.05084]  53/64
+during_vs_post8            turnedabs_wave_v0          +0.06670 [+0.03454, +0.09886]  43/64
+during_vs_post8            turnedabs_wave_v03         +0.06710 [+0.04353, +0.09067]  46/64
+during_vs_post8            turnedabs_wave_v1          +0.00586 [-0.00468, +0.01640]  37/64
+during_vs_post8            turnedabs_fold_v0          +0.06999 [+0.04657, +0.09340]  47/64
+during_vs_post8            turnedabs_fold_v03         +0.04064 [+0.01972, +0.06156]  47/64
+during_vs_post8            turnedabs_fold_v1          +0.00049 [-0.00600, +0.00698]  38/64
+during_vs_post32           all                        -0.03656 [-0.05032, -0.02280]  20/64
+during_vs_post32           turnedabs_wave_v0          +0.02655 [-0.00664, +0.05973]  32/64
+during_vs_post32           turnedabs_wave_v03         -0.07840 [-0.11438, -0.04242]  20/64
+during_vs_post32           turnedabs_wave_v1          -0.12970 [-0.14800, -0.11140]  8/64
+during_vs_post32           turnedabs_fold_v0          -0.01024 [-0.03784, +0.01736]  33/64
+during_vs_post32           turnedabs_fold_v03         -0.00323 [-0.02792, +0.02146]  31/64
+during_vs_post32           turnedabs_fold_v1          -0.02434 [-0.03212, -0.01656]  8/64
+joint_frozen_vs_frozen     all                        +0.29200 [+0.27353, +0.31048]  64/64
+joint_frozen_vs_frozen     turnedabs_wave_v0          +0.22375 [+0.17970, +0.26780]  59/64
+joint_frozen_vs_frozen     turnedabs_wave_v03         +0.36432 [+0.31264, +0.41600]  61/64
+joint_frozen_vs_frozen     turnedabs_wave_v1          +0.42755 [+0.40519, +0.44991]  64/64
+joint_frozen_vs_frozen     turnedabs_fold_v0          +0.28010 [+0.25600, +0.30420]  64/64
+joint_frozen_vs_frozen     turnedabs_fold_v03         +0.26275 [+0.23392, +0.29158]  64/64
+joint_frozen_vs_frozen     turnedabs_fold_v1          +0.19356 [+0.16942, +0.21770]  64/64
+joint_post8_vs_post8       all                        +0.21822 [+0.20658, +0.22985]  64/64
+joint_post8_vs_post8       turnedabs_wave_v0          +0.27707 [+0.22978, +0.32435]  61/64
+joint_post8_vs_post8       turnedabs_wave_v03         +0.37571 [+0.34598, +0.40544]  64/64
+joint_post8_vs_post8       turnedabs_wave_v1          +0.22536 [+0.20666, +0.24405]  64/64
+joint_post8_vs_post8       turnedabs_fold_v0          +0.20859 [+0.18673, +0.23045]  64/64
+joint_post8_vs_post8       turnedabs_fold_v03         +0.17585 [+0.14661, +0.20510]  64/64
+joint_post8_vs_post8       turnedabs_fold_v1          +0.04673 [+0.04044, +0.05302]  64/64
+joint_frozen_vs_post8      all                        +0.16492 [+0.14764, +0.18219]  64/64
+joint_frozen_vs_post8      turnedabs_wave_v0          +0.16026 [+0.11712, +0.20339]  51/64
+joint_frozen_vs_post8      turnedabs_wave_v03         +0.20850 [+0.15265, +0.26435]  48/64
+joint_frozen_vs_post8      turnedabs_wave_v1          +0.20295 [+0.18363, +0.22227]  63/64
+joint_frozen_vs_post8      turnedabs_fold_v0          +0.20121 [+0.17828, +0.22414]  64/64
+joint_frozen_vs_post8      turnedabs_fold_v03         +0.17101 [+0.14179, +0.20022]  63/64
+joint_frozen_vs_post8      turnedabs_fold_v1          +0.04558 [+0.03925, +0.05191]  64/64
+Shared first-slate winners differ on 180/384 tasks
+Total accepted per arm {'post8.accepted': 2439, 'during8.accepted': 2498, 'post32.accepted': 6580}
+Ranking solves per task, including initial parent {'post8': {'proposal_ridge': 49, 'feedback': 0, 'outer': 49}, 'during8': {'proposal_ridge': 49, 'feedback': 147, 'outer': 196}, 'post32': {'proposal_ridge': 193, 'feedback': 0, 'outer': 193}}
+Mean banking seconds per six-task batch {'post8': 0.5062913038117358, 'post32': 1.9952741891556798, 'during8': 1.9392714031401965}
+Mean guided seconds per six-task batch {'frozen': 2.1786477907342032, 'post8': 1.9940774563439163, 'during8': 1.9295333727030766, 'post32': 1.941392161405929}
+Mean joint seconds per six-task batch {'frozen': 3.256602690390423, 'post8': 3.242334885562286}
+
+housing 10/10 seeds
+Choice / mean / median [minimum, maximum]
+bank.ridge                0.63001  0.62938 [ 0.61520,  0.65170]
+bank.ridge_path           0.63622  0.63412 [ 0.62230,  0.66947]
+bank.guided               0.63964  0.63988 [ 0.62230,  0.67027]
+joint                     0.77601  0.77649 [ 0.76696,  0.78706]
+coordinates.ridge_path    0.67026  0.66813 [ 0.65454,  0.69812]
+linear                    0.60358  0.60502 [ 0.58365,  0.62054]
+flat32                    0.59496  0.60370 [ 0.52013,  0.62205]
+flat256                   0.72965  0.73005 [ 0.70944,  0.74758]
+Paired descriptive differences / mean / median [minimum, maximum] / wins / ties
+joint               - bank.ridge_path         +0.13979 +0.13986 [+0.10316, +0.16269] 10/10 0
+bank.guided         - bank.ridge_path         +0.00342 +0.00072 [-0.00467, +0.02014] 6/10 2
+joint               - bank.guided             +0.13637 +0.13784 [+0.10236, +0.16269] 10/10 0
+joint               - coordinates.ridge_path  +0.10575 +0.10670 [+0.08895, +0.12023] 10/10 0
+joint               - flat32                  +0.18105 +0.17302 [+0.15724, +0.26693] 10/10 0
+joint               - flat256                 +0.04636 +0.04698 [+0.03054, +0.06988] 10/10 0
+joint               - linear                  +0.17243 +0.17031 [+0.15641, +0.20341] 10/10 0
+bank.guided         - flat32                  +0.04467 +0.03475 [+0.01857, +0.12868] 10/10 0
+bank.guided         - flat256                 -0.09002 -0.08808 [-0.12528, -0.06440] 0/10 0
+bank.guided         - linear                  +0.03606 +0.02762 [+0.00176, +0.06960] 10/10 0
+
+Replicated positive contrasts {'during_vs_post8': True, 'during_vs_post32': False, 'joint_frozen_vs_frozen': True, 'joint_post8_vs_post8': True, 'joint_frozen_vs_post8': True}

@@ -1,0 +1,70 @@
+Verified freeze 5e7c0ee2a86e37002a52c0da5311c38694d32993 identity 722816f2433ab2fe9c5347d638cdaf72367580d5 138 source hashes against Git
+Audit Python 3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0] NumPy 2.4.2 SciPy 1.17.1 torch 2.10.0+cu128
+first 64 checkpoints 384 rows verified; logs confirm verify and non-timing replay 2834
+repeat 64 checkpoints 384 rows verified; logs confirm verify and non-timing replay 2898
+transfer 64 checkpoints 384 rows verified; logs confirm verify and non-timing replay 2962
+housing 10 checkpoints 10 rows verified; logs confirm verify and non-timing replay 3026
+Checkpoint bytes SHA256 concatenated in seed order 6652ed98c5fe9e914316e21a24e9942110c281ce977e1cad499411745802f833
+{'validation choices': 16198, 'ranking slates': 46080, 'baseline choices': 30}
+Each synthetic line shows paired R2 gap [marginal 90% Student limits] wins/64 for six-task seed averages, wave-v0 and fold-v0. Last three contrasts and transfer descriptive.
+first mean R2 during8.guided=0.332269 flat49=0.347296 frozen.guided=0.204580 frozen.joint=0.459425 post32.guided=0.460090 post8.guided=0.325832 post8.joint=0.530871
+during_vs_post8               +0.006438 [+0.000202,+0.012674] 36 -0.000835 [-0.015607,+0.013937] 31 +0.023072 [+0.007648,+0.038497] 40
+during_vs_post32              -0.127820 [-0.141736,-0.113905]  2 -0.014357 [-0.023605,-0.005110] 21 -0.089787 [-0.112205,-0.067370] 11
+joint_frozen_vs_frozen        +0.254845 [+0.234005,+0.275684] 64 +0.028412 [+0.018406,+0.038418] 48 +0.273874 [+0.243123,+0.304626] 64
+joint_post8_vs_post8          +0.205040 [+0.189715,+0.220364] 64 +0.027690 [+0.016103,+0.039277] 54 +0.240899 [+0.206669,+0.275130] 64
+joint_frozen_vs_post8         +0.133593 [+0.116396,+0.150790] 62 +0.020706 [+0.005707,+0.035706] 38 +0.190907 [+0.157533,+0.224282] 60
+joint_post8_vs_joint_frozen   +0.071447 [+0.053837,+0.089057] 53 +0.006984 [-0.015718,+0.029685] 42 +0.049992 [+0.014449,+0.085535] 40
+joint_frozen_vs_flat49        +0.112128 [+0.084281,+0.139975] 52 +0.024928 [-0.001805,+0.051662] 35 +0.091428 [+0.050377,+0.132479] 44
+joint_post8_vs_flat49         +0.183575 [+0.159342,+0.207808] 62 +0.031912 [+0.018857,+0.044968] 41 +0.141420 [+0.099696,+0.183144] 51
+Mean seconds per six-task batch banking.post8=0.525, banking.post32=2.091, banking.during8=1.950, guided.frozen=2.132, guided.post8=2.036, guided.during8=1.973, guided.post32=1.980, joint.frozen=3.323, joint.post8=3.353
+First round disagreements 178 /384
+repeat mean R2 during8.guided=0.321602 flat49=0.328963 frozen.guided=0.182191 frozen.joint=0.422580 post32.guided=0.454790 post8.guided=0.309318 post8.joint=0.512426
+during_vs_post8               +0.012283 [+0.007215,+0.017352] 44 +0.002250 [-0.003354,+0.007854] 34 +0.024425 [+0.010240,+0.038610] 37
+during_vs_post32              -0.133188 [-0.147548,-0.118829]  0 -0.012886 [-0.023034,-0.002738] 23 -0.093933 [-0.120836,-0.067029] 13
+joint_frozen_vs_frozen        +0.240389 [+0.221189,+0.259589] 64 +0.020130 [+0.012353,+0.027907] 42 +0.283018 [+0.251392,+0.314643] 64
+joint_post8_vs_post8          +0.203108 [+0.188104,+0.218113] 64 +0.023524 [+0.014151,+0.032897] 48 +0.222576 [+0.190168,+0.254984] 64
+joint_frozen_vs_post8         +0.113262 [+0.096850,+0.129675] 60 +0.001463 [-0.006619,+0.009546] 31 +0.163383 [+0.134344,+0.192422] 58
+joint_post8_vs_joint_frozen   +0.089846 [+0.069535,+0.110157] 55 +0.022061 [+0.009603,+0.034519] 44 +0.059193 [+0.017906,+0.100480] 37
+joint_frozen_vs_flat49        +0.093618 [+0.072075,+0.115160] 53 +0.010269 [+0.001013,+0.019526] 37 +0.104039 [+0.069712,+0.138366] 45
+joint_post8_vs_flat49         +0.183464 [+0.158399,+0.208529] 61 +0.032330 [+0.018647,+0.046014] 46 +0.163232 [+0.125203,+0.201261] 53
+Mean seconds per six-task batch banking.post8=0.499, banking.post32=1.964, banking.during8=1.900, guided.frozen=1.982, guided.post8=1.901, guided.during8=1.862, guided.post32=1.867, joint.frozen=3.311, joint.post8=3.318
+First round disagreements 190 /384
+transfer mean R2 during8.guided=0.713470 flat49=0.498703 frozen.guided=0.544585 frozen.joint=0.836589 post32.guided=0.750031 post8.guided=0.671673 post8.joint=0.889890
+during_vs_post8               +0.041798 [+0.032758,+0.050837] 53 +0.066703 [+0.034544,+0.098863] 43 +0.069988 [+0.046572,+0.093404] 47
+during_vs_post32              -0.036560 [-0.050319,-0.022802] 20 +0.026545 [-0.006640,+0.059730] 32 -0.010242 [-0.037843,+0.017359] 33
+joint_frozen_vs_frozen        +0.292005 [+0.273534,+0.310475] 64 +0.223749 [+0.179698,+0.267800] 59 +0.280099 [+0.256004,+0.304195] 64
+joint_post8_vs_post8          +0.218217 [+0.206580,+0.229854] 64 +0.277068 [+0.229782,+0.324355] 61 +0.208587 [+0.186728,+0.230446] 64
+joint_frozen_vs_post8         +0.164916 [+0.147644,+0.182189] 64 +0.160256 [+0.117119,+0.203393] 51 +0.201210 [+0.178277,+0.224143] 64
+joint_post8_vs_joint_frozen   +0.053301 [+0.037792,+0.068810] 45 +0.116813 [+0.064727,+0.168898] 40 +0.007377 [-0.002908,+0.017662] 32
+joint_frozen_vs_flat49        +0.337886 [+0.318250,+0.357522] 64 +0.400286 [+0.347713,+0.452859] 64 +0.263133 [+0.246364,+0.279902] 64
+joint_post8_vs_flat49         +0.391186 [+0.374057,+0.408315] 64 +0.517098 [+0.458029,+0.576168] 64 +0.270510 [+0.254335,+0.286684] 64
+Mean seconds per six-task batch banking.post8=0.506, banking.post32=1.995, banking.during8=1.939, guided.frozen=2.179, guided.post8=1.994, guided.during8=1.930, guided.post32=1.941, joint.frozen=3.257, joint.post8=3.242
+First round disagreements 180 /384
+Wave replicated positive {'during_vs_post8': True, 'during_vs_post32': False, 'joint_frozen_vs_frozen': True, 'joint_post8_vs_post8': True, 'joint_frozen_vs_post8': True}
+Transfer eligible. Overlapping Housing splits, descriptive only. Mean, median, range, paired wins and ties
+bank.ridge               0.630007 0.629385 0.615200 0.651705
+bank.ridge_path          0.636218 0.634124 0.622299 0.669471
+bank.guided              0.639636 0.639876 0.622299 0.670269
+joint                    0.776009 0.776489 0.766957 0.787064
+coordinates.ridge_path   0.670260 0.668127 0.654538 0.698119
+linear                   0.603578 0.605017 0.583650 0.620536
+flat32                   0.594961 0.603704 0.520129 0.622055
+flat256                  0.729653 0.730050 0.709440 0.747582
+joint        - bank.ridge               +0.146003 +0.145729 +0.120925 +0.169561 10 0
+joint        - bank.ridge_path          +0.139791 +0.139857 +0.103159 +0.162687 10 0
+joint        - bank.guided              +0.136373 +0.137838 +0.102361 +0.162687 10 0
+joint        - coordinates.ridge_path   +0.105749 +0.106695 +0.088945 +0.120229 10 0
+joint        - linear                   +0.172431 +0.170307 +0.156412 +0.203414 10 0
+joint        - flat32                   +0.181048 +0.173020 +0.157241 +0.266935 10 0
+joint        - flat256                  +0.046356 +0.046981 +0.030537 +0.069882 10 0
+bank.guided  - bank.ridge               +0.009629 +0.007513 +0.001655 +0.021875 10 0
+bank.guided  - bank.ridge_path          +0.003418 +0.000719 -0.004673 +0.020136 6 2
+bank.guided  - joint                    -0.136373 -0.137838 -0.162687 -0.102361 0 0
+bank.guided  - coordinates.ridge_path   -0.030624 -0.027854 -0.056048 -0.003347 0 0
+bank.guided  - linear                   +0.036058 +0.027615 +0.001762 +0.069595 10 0
+bank.guided  - flat32                   +0.044675 +0.034745 +0.018566 +0.128682 10 0
+bank.guided  - flat256                  -0.090017 -0.088075 -0.125283 -0.064395 0 0
+Housing mean elapsed fit seconds {'guided': 2.4067, 'joint': 1.6125, 'coordinates': 0.0959, 'baselines': 0.0679}
+PASS. All 105 synthetic contrast summaries and 8 Housing methods and 10 registered Housing paired summaries match reported rounding. No fits rerun.
+During8 and Post8 compare 49 banks each. During8 uses 196 Fourier fits and 147 corrections vs 193 Fourier fits and zero corrections on Post32. Final 12-start choices each use 156 fits. Post32 time includes Post8. Times are component costs, not end-to-end.
+Joint changes design width and effective ridge. Joint Frozen versus Post8 Guided compares strategies using different ranking labels. Housing Joint vs bank Ridge path matches the 13-iterate budget. Housing splits overlap. Marginal intervals do not support simultaneous inference.

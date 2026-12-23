@@ -3018,3 +3018,110 @@ batches. Match fit and selection data, candidate counts, widths and scalar
 budgets. Carry the Housing comparison alongside with an NEF activity bank,
 the single Ridge path and the flat NEF.
 [Research backlog](multilayer_ideas.md#idea-f--decode-a-contribution-not-a-marginal-answer)
+
+## Idea F joint bank and scalar feedback (2026-12-23, off protocol)
+
+The [design](multilayer_rotated_axes.md#joint-bank-and-scalar-feedback-off-protocol)
+froze at `5e7c0ee`. The search started from six ordinary, unrotated
+neurons on each synthetic task. Post8 ranked substitutions by the
+ordinary ridge scalar's Fourier readout. During8 ranked the same
+number of proposals after three scalar corrections per bank. Post32
+continued the Post8 search. Each frozen bank then used the same
+156-candidate Guided search. Joint used the same choice budget on the
+Frozen and Post8 banks and fitted local corrections to encoder
+directions as well as scalar coefficients.
+
+### Replicated Wave comparisons
+
+Entries are paired changes in clean test $R^2$, averaged over six
+tasks per seed, with marginal two-sided 90% Student intervals.
+Each panel has 64 seeds. Both positive lower endpoints were required
+for replicated positive evidence.
+
+| Contrast | Seeds 2834–2897 | Wins | Seeds 2898–2961 | Wins |
+|---|---:|---:|---:|---:|
+| During8 Guided − Post8 Guided | +.00644 [.00020, .01267] | 36/64 | +.01228 [.00722, .01735] | 44/64 |
+| During8 Guided − Post32 Guided | −.12782 [−.14174, −.11390] | 2/64 | −.13319 [−.14755, −.11883] | 0/64 |
+| Joint Frozen − Guided Frozen | +.25484 [.23400, .27568] | 64/64 | +.24039 [.22119, .25959] | 64/64 |
+| Joint Post8 − Guided Post8 | +.20504 [.18972, .22036] | 64/64 | +.20311 [.18810, .21811] | 64/64 |
+| Joint Frozen − Post8 Guided | +.13359 [.11640, .15079] | 62/64 | +.11326 [.09685, .12967] | 60/64 |
+
+Adjusting the scalar during ranking helped at equal proposal counts.
+The first interval cleared zero by .00020, and both Wave-link
+zero-direct-weight intervals spanned zero. During8 beat Post8 on
+the zero-direct-weight Fold link by .02307 and .02443. The two
+ranking rules chose different winners from their shared first slate
+on 178/384 and 190/384 tasks. At the comparable Fourier-fit budget,
+the wider Post32 search led on all six task means in both panels.
+The study favors more proposals at this budget.
+
+Joint improved over Guided on each starting bank. At zero direct
+weight, Joint Frozen gained .02841 and .02013 on Wave and .27387 and
+.28302 on Fold. In the respective Wave panels Joint Post8 averaged
+.08638 and .07801 at zero direct weight on Wave, and .56156 and
+.55337 on Fold. Only one Joint fit reached $R^2>.9$ on the
+zero-direct-weight Wave link across both banks and panels. The
+matched comparisons establish the effect of the joint procedure,
+whose wider design also changes the effective trace-scaled penalty.
+
+Joint Post8 gained .07145 and .08985 over Joint Frozen, winning
+53/64 and 55/64 seed means. This descriptive comparison supports
+keeping evolution as a promising initializer. It uses additional
+ranking labels and computation. Mean $R^2$ for Joint Frozen and
+Joint Post8 was .45942 and .53087 on the first panel, and .42258
+and .51243 on the repeat. The respective flat49 references were
+.34730 and .32896.
+
+### Abs transfer and Housing
+
+Both triggers passed, so the six turned-Abs tasks ran on seeds
+2962–3025. The descriptive mean $R^2$ values were .54458 for Frozen
+Guided, .67167 for Post8 Guided, .71347 for During8 Guided, .75003
+for Post32 Guided, .83659 for Joint Frozen, and .88989 for Joint
+Post8. Flat49 averaged .49870. Joint Post8 exceeded .9 on 299/384
+tasks. At zero direct weight its mean was .56644 on Wave and
+.98217 on Fold, with 17/64 and 60/64 scores above .9, respectively.
+
+The California Housing panel used all held-out rows on 10 overlapping
+splits. The 32-neuron Joint and Ridge path started at the same ridge
+direction with the same 13-iterate choice budget. Joint won all ten
+splits against each reported comparator. The paired mean changes were
++.13979 against Ridge path and +.04636 against the flat 256-neuron
+reference. The corresponding paired ranges were [.10316, .16269]
+and [.03054, .06988]. The fits are descriptive.
+
+| Housing choice | Mean test $R^2$ | Median | Range |
+|---|---:|---:|---:|
+| 32-neuron Ridge | .63001 | .62938 | [.61520, .65170] |
+| 32-neuron Ridge path | .63622 | .63412 | [.62230, .66947] |
+| 32-neuron Guided | .63964 | .63988 | [.62230, .67027] |
+| 32-neuron Joint | .77601 | .77649 | [.76696, .78706] |
+| Raw-coordinate Ridge path | .67026 | .66813 | [.65454, .69812] |
+| Linear ridge | .60358 | .60502 | [.58365, .62054] |
+| Flat 32-neuron NEF | .59496 | .60370 | [.52013, .62205] |
+| Flat 256-neuron NEF | .72965 | .73005 | [.70944, .74758] |
+
+The Housing comparison motivates isolating the value of the
+nonlinear outer readout when the encoder directions can adapt.
+
+### Cost and verification
+
+Post8 spent 49 ridge and 49 Fourier fits per task on ranking.
+During8 spent 49 ridge fits, 196 Fourier fits and 147 feedback
+solves. Post32 spent 193 ridge and 193 Fourier fits. Mean Wave
+ranking time per six-task batch was .51 s for Post8, 1.93 s for
+During8 and 2.03 s for Post32. Joint final fitting used
+3.32–3.34 s per batch compared with 1.92–2.06 s for Guided.
+The two-worker end-to-end wall-clock time was 32m11s.
+
+The run completed without deviations. The full verification checked
+384 rows in each synthetic panel and 10 Housing rows. Representative
+replays of seeds 2834, 2898, 2962 and 3026 reproduced every non-timing
+field. An independent audit checked all 138 source hashes, seed pairing,
+branch decisions and selection from the archived losses. The compressed
+archive preserves the original seed checkpoints and launch settings.
+
+[Compact report](../results/ml_gate/pilots/2026-12-21_rotated/joint/compact_report.txt) ·
+[Checkpoints](../results/ml_gate/pilots/2026-12-21_rotated/joint/checkpoints.tar.gz) ·
+[Independent audit](../results/ml_gate/pilots/2026-12-21_rotated/joint/independent-audit/audit.log) ·
+[Reproduction](../results/ml_gate/pilots/2026-12-21_rotated/joint/reproduction.md)
