@@ -2379,3 +2379,104 @@ python "$p/run_joint.py" --out "$run_dir" --replay housing 3026
 ```
 
 Replay transfer seed 2962 if that panel ran.
+
+## Outer readout ablation for joint feedback (off protocol)
+
+The [joint feedback study](multilayer_sweeps.md#idea-f-joint-bank-and-scalar-feedback-2026-12-23-off-protocol)
+found a descriptive advantage on California Housing for a jointly
+fitted 32-neuron model with a Fourier readout. The first-layer
+directions and the outer function both affect the fitted predictor.
+This separate exploratory comparison asks how much of the prediction
+depends on the nonlinear outer readout when the first-layer directions
+can adapt. It has no threshold or branch condition.
+
+### Matched fits
+
+Use the same Joint correction, unit directions, fixed gains and
+centers, standardized activities, unit-RMS scalar and fixed coefficient
+starts as in the joint study. Compare two paths from each shared
+initial state.
+
+| Fit | Outer design and update |
+| --- | --- |
+| Fourier Joint | The scalar skip and the same 14 cosine–sine pairs as in the joint study |
+| Linear Joint | The scalar $z$ alone, with the same fit-row standardization and centered target |
+
+Both outer fits use trace ridge $10^{-3}$ at every iterate, including
+step zero. Linear Joint differentiates the fitted linear readout
+as its standardized slope divided by its feature scale. The target
+mean supplies the intercept after feature centering. The linear path
+uses this derivative in the same joint update, with the same trace
+ridge, tangent projection, two step caps of .25, retraction and
+normalization. Its first-layer activities can still be nonlinear.
+
+Choose the best iterate by noisy validation MSE for each path, with
+ties resolved by earliest step and then earliest start. Hold the
+Fourier-selected upstream weights, directions and normalizers fixed
+and refit only the linear readout on its fit-row scalar. Score this
+refit on test with the same selected upstream state. The validation
+choice remains the one made by the Fourier path. Fourier Joint versus
+Linear Joint compares the full fitted procedures. The readout dimension,
+effective trace penalty, feedback and selected trajectory can all differ.
+The fixed-representation comparison measures the contribution of the
+Fourier readout at prediction conditional on the representation selected
+for that readout. Neither comparison isolates depth in general.
+
+### Panels and summaries
+
+1. Use fresh California Housing split seeds 3036–3045, with the
+   same cached loader and 13512 fit, 3000 validation and 4128 test
+   rows. Start from the 32 ordinary absolute-value neurons in the
+   shared flat256 prefix, with fixed fit-row centers. Use a single
+   ordinary ridge start and 13 iterates for each path. Include flat256
+   with its validation-tuned ridge grid from the joint study.
+   Report mean, median, range, and paired test $R^2$ differences
+   and wins. Keep every held-out row. The overlapping splits are
+   descriptive.
+2. Use synthetic positive controls on fresh turned-Wave seeds
+   3046–3077 and turned-Abs seeds 3078–3109, with six tasks for
+   each group. Use the matching six ordinary unrotated neurons
+   and no evolution. Fit on the first 2500 noisy examples, leave
+   the following 750 unused, and choose on the last 750 noisy
+   examples. Use the shared 12 starts and 13 iterates per start
+   for each outer design. Score 32000 independent clean test
+   examples after selection. For Fourier Joint versus Linear Joint
+   and Fourier Joint versus the frozen-representation refit,
+   report per-task effects and the six-task seed-averaged effects
+   with two-sided 90% paired Student intervals separately for
+   each group. The report is descriptive.
+
+Check frozen source identities, split fingerprints and validation choices,
+and replay one completed seed per panel. Prelaunch checks use only smoke
+seeds 995–998 and dummy Housing. Verify the Fourier path against the
+joint study implementation and the linear derivative by finite differences.
+Use a fresh durable run directory under `.research-runs/joint-depth/`,
+two workers, one intra-op and one inter-op thread, a per-process virtual
+memory limit of 8000000 KB and the worktree-local read-only cache aliases.
+
+```bash
+p=results/ml_gate/pilots/2026-12-21_rotated
+root="$PWD/.research-runs/joint-depth"
+mkdir -p "$root/cache"
+for name in cal_housing.pkz cal_housing_py3.pkz; do
+  ln -s "$PWD/../leenef/data/sklearn/cal_housing_py3.pkz" "$root/cache/$name"
+done
+export PATH="$PWD/../leenef/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1
+export PYTHONPATH="$PWD/src:$PWD:$PWD/$p:$PWD/$p/depth_check"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export SKLEARN_DATA="$PWD/../leenef/data/sklearn" SCIKIT_LEARN_DATA="$root/cache"
+ulimit -v 8000000
+freeze=$(git rev-parse HEAD)
+setsid python -u "$PWD/$p/depth_check/run_depth.py" --out "$root/frozen" --frozen-head "$freeze" \
+  </dev/null >"$root/frozen.log" 2>&1 &
+disown
+pgrep -af '^[^ ]*python[^ ]* -u .*/run_depth.py --out .*/frozen( |$)'
+```
+
+Confirm one writer. The launcher checks the committed sources, protocol,
+thread counts and memory limit. Resume with `--resume` from the same
+environment and freeze, appending to the log with `>>`. After the
+completion marker, run `--verify`, `--summary`
+and the representative `--replay` commands sequentially using the
+same output directory. Use Housing seed 3036, Wave seed 3046, and
+Abs seed 3078 for the replays.
